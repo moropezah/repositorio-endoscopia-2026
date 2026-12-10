@@ -5,7 +5,7 @@
     {
       "nombre": "Bases del procedimiento",
       "bloques": [
-        {"id": "b0", "num": 0, "titulo": "Calidad, sistemática de examen, documentación y manejo periprocedimiento", "corto": "Calidad · sistemática · antitrombóticos", "archivo": "b00_calidad.html"},
+        {"id": "b0", "num": 0, "titulo": "Indicaciones, calidad, sistemática de examen, documentación y manejo periprocedimiento", "corto": "Indicaciones · calidad · antitrombóticos", "archivo": "b00_calidad.html"},
         {"id": "b1", "num": 1, "titulo": "Sedación y preparación (alta, colon y cápsula)", "corto": "Sedación · preparación · simeticona", "archivo": "b01_sedacion_prep.html"}
       ]
     },

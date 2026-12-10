@@ -12,7 +12,7 @@ Paleta índigo `#2b2a6b` y azafrán `#b7791f`; tipografía Newsreader (títulos)
 |---|---|
 | 01 · Guía de estudio (`guia-2026.html`) | 8 bloques de semiología endoscópica por segmento, con «qué cambió», algoritmos, perlas, casos, flashcards y preguntas |
 | 02 · Consulta rápida (`index.html#rapida`) | 18 tarjetas: antitrombóticos, ayuno y GLP-1, dosis de sedación, preparación, simeticona, Boston, Los Ángeles/Lyon, Barrett, EoE, várices, ACHED 2025, HDA, cápsula, técnica de polipectomía, intervalos, EII, HDB, calidad |
-| 03 · Atlas de clasificaciones (`index.html#atlas`) | 45 clasificaciones por segmento, con tabla, uso clínico, trampas, referencia, esquemas propios (mapa por segmento, Sydney, Seattle y Praga, Kimura, Borrmann, París, LST, cromoendoscopia) y enlaces a la guía y a la calculadora |
+| 03 · Atlas de clasificaciones (`index.html#atlas`) | 45 clasificaciones por segmento (18 con esquema), con tabla, uso clínico, trampas, referencia, esquemas propios (mapa por segmento, Sydney, Seattle y Praga, Kimura, Borrmann, París, LST, cromoendoscopia, Los Ángeles, Hill, Forrest, NICE, JNET, Kudo, Haggitt y Kikuchi, Mayo, Boston) y enlaces a la guía y a la calculadora |
 | 04 · Calculadoras (`calc/`) | Sedación por peso, edad y ASA; plan de preparación; Boston; Aldrete; antitrombóticos; Barrett; ACHED 2025 vs MAPS III; Glasgow-Blatchford; Rockall; Spigelman; post-polipectomía USMSTF/ESGE; SMSA; Oakland |
 | 05 · Informes (`informes/`) | 14 plantillas de informe (5 de EDA, 9 de colonoscopía) con selectores de scores, vista previa, copiar por campo e imprimir |
 | 06 · Quiz (`quiz/`) | 103 casos clínicos con explicación de cada distractor, modo estudio y examen, flashcards, progreso y exportación |
