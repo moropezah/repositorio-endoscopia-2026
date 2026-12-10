@@ -1,0 +1,1698 @@
+{
+ "actualizado": "diciembre 2026",
+ "segmentos": [
+  [
+   "gen",
+   "Bases y sedación"
+  ],
+  [
+   "eso",
+   "Esófago"
+  ],
+  [
+   "est",
+   "Estómago"
+  ],
+  [
+   "duo",
+   "Duodeno y hemorragia alta"
+  ],
+  [
+   "del",
+   "Intestino delgado"
+  ],
+  [
+   "col",
+   "Colon y recto"
+  ]
+ ],
+ "clasif": [
+  {
+   "id": "asa",
+   "n": "ASA (estado físico)",
+   "seg": "gen",
+   "b": "b1",
+   "que": "Riesgo anestésico global antes de la sedación.",
+   "h": [
+    "Clase",
+    "Definición",
+    "Ejemplo"
+   ],
+   "r": [
+    [
+     "I",
+     "Sano",
+     "Sin enfermedad"
+    ],
+    [
+     "II",
+     "Enfermedad sistémica leve",
+     "HTA o DM2 controladas, obesidad IMC 30–40, fumador"
+    ],
+    [
+     "III",
+     "Enfermedad sistémica grave",
+     "DM mal controlada, EPOC, IMC ≥ 40, cirrosis compensada, diálisis"
+    ],
+    [
+     "IV",
+     "Grave con amenaza constante para la vida",
+     "Infarto o ACV &lt; 3 meses, sepsis, insuficiencia cardíaca descompensada"
+    ],
+    [
+     "V",
+     "Moribundo",
+     "Hemorragia masiva con shock refractario"
+    ],
+    [
+     "VI",
+     "Donante con muerte encefálica",
+     "—"
+    ]
+   ],
+   "uso": "ASA ≥ III aumenta los eventos de la sedación; ASA IV o III con vía aérea difícil: anestesiólogo. Sufijo E = urgencia.",
+   "ojo": "Clasifica el estado del paciente, no el riesgo del procedimiento.",
+   "ref": "ASA Physical Status Classification System (actualización 2020).",
+   "calc": "sedacion",
+   "k": "anestesia riesgo"
+  },
+  {
+   "id": "mallampati",
+   "n": "Mallampati modificado",
+   "seg": "gen",
+   "b": "b1",
+   "que": "Predicción de vía aérea difícil por visualización orofaríngea.",
+   "h": [
+    "Clase",
+    "Se ve"
+   ],
+   "r": [
+    [
+     "I",
+     "Paladar blando, fauces, úvula completa, pilares"
+    ],
+    [
+     "II",
+     "Paladar blando, fauces, úvula"
+    ],
+    [
+     "III",
+     "Paladar blando y base de la úvula"
+    ],
+    [
+     "IV",
+     "Solo paladar duro"
+    ]
+   ],
+   "uso": "III–IV con obesidad o apnea del sueño: considerar anestesiólogo para propofol o procedimientos largos.",
+   "ojo": "Paciente sentado, boca abierta al máximo, lengua afuera, sin fonar.",
+   "ref": "Samsoon GL, Young JR. Anaesthesia 1987;42:487-490.",
+   "k": "vía aérea"
+  },
+  {
+   "id": "aldrete",
+   "n": "Aldrete modificado (alta de recuperación)",
+   "seg": "gen",
+   "b": "b1",
+   "que": "Puntaje de recuperación post-sedación (0–10).",
+   "h": [
+    "Ítem",
+    "2",
+    "1",
+    "0"
+   ],
+   "r": [
+    [
+     "Actividad",
+     "Mueve 4 extremidades",
+     "Mueve 2",
+     "No mueve"
+    ],
+    [
+     "Respiración",
+     "Respira profundo y tose",
+     "Disnea o respiración limitada",
+     "Apnea"
+    ],
+    [
+     "Circulación (PA)",
+     "± 20 % del basal",
+     "± 20–49 %",
+     "± ≥ 50 %"
+    ],
+    [
+     "Conciencia",
+     "Despierto",
+     "Despierta al llamado",
+     "No responde"
+    ],
+    [
+     "SpO₂",
+     "&gt; 92 % al aire",
+     "Requiere O₂ para &gt; 90 %",
+     "&lt; 90 % con O₂"
+    ]
+   ],
+   "uso": "≥ 9 permite el alta de la sala de recuperación; el alta a domicilio exige además acompañante e instrucciones escritas (ESGE/ESGENA 2026).",
+   "ojo": "No evalúa dolor, náuseas ni sangrado: complementar con PADSS o lista local.",
+   "ref": "Aldrete JA. J Clin Anesth 1995;7:89-91.",
+   "k": "recuperación alta",
+   "calc": "aldrete"
+  },
+  {
+   "id": "boston",
+   "n": "Escala de Boston (BBPS)",
+   "seg": "gen",
+   "b": "b1",
+   "que": "Limpieza del colon por segmento tras lavado y aspiración.",
+   "h": [
+    "Puntaje",
+    "Por segmento (derecho, transverso, izquierdo)"
+   ],
+   "r": [
+    [
+     "0",
+     "No preparado: heces sólidas que no se pueden limpiar"
+    ],
+    [
+     "1",
+     "Parte de la mucosa no visible (tinción, heces, líquido opaco)"
+    ],
+    [
+     "2",
+     "Restos menores; mucosa bien visible"
+    ],
+    [
+     "3",
+     "Toda la mucosa bien visible"
+    ]
+   ],
+   "uso": "Adecuada: total ≥ 6 y cada segmento ≥ 2. Inadecuada → repetir dentro de 1 año con esquema intensificado.",
+   "ojo": "Se puntúa después de lavar; no por el aspecto al entrar.",
+   "ref": "Lai EJ et al. Gastrointest Endosc 2009;69:620-625 · USMSTF 2025.",
+   "calc": "boston",
+   "k": "preparación limpieza bbps"
+  },
+  {
+   "id": "la",
+   "n": "Los Ángeles (esofagitis erosiva)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Gravedad de la esofagitis por reflujo.",
+   "h": [
+    "Grado",
+    "Definición",
+    "Lyon 2.0"
+   ],
+   "r": [
+    [
+     "A",
+     "≥ 1 erosión ≤ 5 mm, sin continuidad entre crestas de pliegues",
+     "No concluyente"
+    ],
+    [
+     "B",
+     "≥ 1 erosión &gt; 5 mm, sin continuidad entre pliegues",
+     "Concluyente"
+    ],
+    [
+     "C",
+     "Continuas entre ≥ 2 pliegues, &lt; 75 % de la circunferencia",
+     "Concluyente"
+    ],
+    [
+     "D",
+     "≥ 75 % de la circunferencia",
+     "Concluyente"
+    ]
+   ],
+   "uso": "Documentarla en ≥ 98 % de las esofagitis (ACG/ASGE 2025). C/D: repetir EDA tras 8–12 semanas de IBP para descartar Barrett.",
+   "ojo": "Lyon 2.0 (2023): B ya es ERGE concluyente.",
+   "ref": "Lundell LR et al. Gut 1999;45:172-180 · Gyawali CP et al. Gut 2024;73:361-371.",
+   "k": "reflujo erge lyon"
+  },
+  {
+   "id": "praga",
+   "n": "Praga C y M (Barrett)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Extensión del esófago de Barrett.",
+   "h": [
+    "Medida",
+    "Definición"
+   ],
+   "r": [
+    [
+     "C",
+     "Extensión circunferencial (cm) sobre la unión esofagogástrica"
+    ],
+    [
+     "M",
+     "Extensión máxima (cm), incluidas las lenguas"
+    ],
+    [
+     "Unión EG",
+     "Extremo proximal de los pliegues gástricos"
+    ],
+    [
+     "Islotes",
+     "Se describen aparte; no suman a M"
+    ]
+   ],
+   "uso": "Intervalo ESGE 2023 por M: 1–3 cm cada 5 años; 3–10 cm cada 3 años; ≥ 10 cm centro experto; &lt; 1 cm sin vigilancia.",
+   "ojo": "Registrar también la unión escamocolumnar y el hiato.",
+   "ref": "Sharma P et al. Gastroenterology 2006;131:1392-1399 · ESGE 2023.",
+   "svg": "<svg viewBox='0 0 300 190' role='img' aria-label='Esquema de Praga C y M' font-family='var(--ff-b)'><rect x='110' y='10' width='80' height='150' rx='10' fill='var(--panel-2)' stroke='var(--line-2)'/><rect x='110' y='100' width='80' height='60' fill='var(--acento)' fill-opacity='.55'/><path d='M150 100 L150 40 L172 40 L172 100 Z' fill='var(--acento)' fill-opacity='.55'/><path d='M100 160 H200' stroke='var(--marino)' stroke-width='3'/><text x='205' y='164' font-size='10' fill='var(--marino)'>unión EG (pliegues)</text><path d='M95 100 V160' stroke='var(--fg)' stroke-width='2'/><text x='40' y='134' font-size='12' font-weight='700' fill='var(--fg)'>C = 3</text><path d='M205 40 V160' stroke='var(--fg)' stroke-width='2' stroke-dasharray='4 3'/><text x='212' y='96' font-size='12' font-weight='700' fill='var(--fg)'>M = 6</text><text x='150' y='182' text-anchor='middle' font-size='10' fill='var(--fg-3)'>Informe: C3M6 · islotes no cuentan en M</text></svg>",
+   "calc": "barrett",
+   "k": "barrett metaplasia"
+  },
+  {
+   "id": "hill",
+   "n": "Hill (válvula gastroesofágica)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Integridad de la barrera antirreflujo en retroflexión.",
+   "h": [
+    "Grado",
+    "Aspecto"
+   ],
+   "r": [
+    [
+     "I",
+     "Pliegue tisular prominente que abraza el endoscopio"
+    ],
+    [
+     "II",
+     "Pliegue menos marcado; se abre con la respiración"
+    ],
+    [
+     "III",
+     "Pliegue ausente; hiato abierto"
+    ],
+    [
+     "IV",
+     "Sin pliegue, hiato abierto y hernia hiatal"
+    ]
+   ],
+   "uso": "III–IV se asocian a reflujo patológico.",
+   "ojo": "Evaluar con insuflación moderada, 2–3 cm bajo la unión en retroflexión.",
+   "ref": "Hill LD et al. Gastrointest Endosc 1996;44:541-547.",
+   "k": "hernia hiatal"
+  },
+  {
+   "id": "erefs",
+   "n": "EREFS (esofagitis eosinofílica)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Hallazgos endoscópicos de la esofagitis eosinofílica.",
+   "h": [
+    "Componente",
+    "Puntaje"
+   ],
+   "r": [
+    [
+     "Edema (pérdida del patrón vascular)",
+     "0–1"
+    ],
+    [
+     "Anillos (Rings)",
+     "0 ausentes · 1 leves · 2 moderados · 3 graves (no pasa el endoscopio)"
+    ],
+    [
+     "Exudados",
+     "0 · 1 &lt; 10 % · 2 &gt; 10 % de la superficie"
+    ],
+    [
+     "Surcos (Furrows)",
+     "0–1"
+    ],
+    [
+     "Estenosis",
+     "0–1"
+    ]
+   ],
+   "uso": "Documentar en toda sospecha (≥ 95 %). Biopsias: ≥ 6 de 2 niveles.",
+   "ojo": "La mucosa puede ser normal hasta en 10–30 %.",
+   "ref": "Hirano I et al. Gut 2013;62:489-495.",
+   "k": "eoe eosinofílica disfagia"
+  },
+  {
+   "id": "zargar",
+   "n": "Zargar (lesión por cáusticos)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Gravedad de la lesión esofágica y gástrica por cáusticos.",
+   "h": [
+    "Grado",
+    "Hallazgo",
+    "Pronóstico"
+   ],
+   "r": [
+    [
+     "0",
+     "Normal",
+     "Excelente"
+    ],
+    [
+     "1",
+     "Edema, hiperemia",
+     "Excelente"
+    ],
+    [
+     "2a",
+     "Friabilidad, erosiones, úlceras superficiales",
+     "Bajo riesgo de estenosis"
+    ],
+    [
+     "2b",
+     "2a + úlceras profundas o circunferenciales",
+     "Estenosis ≈ 70 %"
+    ],
+    [
+     "3a",
+     "Necrosis focal",
+     "Estenosis frecuente"
+    ],
+    [
+     "3b",
+     "Necrosis extensa",
+     "Alta mortalidad; considerar cirugía"
+    ],
+    [
+     "4",
+     "Perforación",
+     "Cirugía"
+    ]
+   ],
+   "uso": "EDA entre 12 y 48 h; evitar días 5–15.",
+   "ojo": "La TC predice mejor la necrosis transmural en casos graves.",
+   "ref": "Zargar SA et al. Gastrointest Endosc 1991;37:165-169.",
+   "k": "cáusticos corrosivos"
+  },
+  {
+   "id": "kodsi",
+   "n": "Kodsi (candidiasis esofágica)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Extensión de la candidiasis esofágica.",
+   "h": [
+    "Grado",
+    "Hallazgo"
+   ],
+   "r": [
+    [
+     "I",
+     "Pocas placas elevadas &lt; 2 mm, sin edema ni úlcera"
+    ],
+    [
+     "II",
+     "Múltiples placas &gt; 2 mm, con edema, sin úlcera"
+    ],
+    [
+     "III",
+     "Placas confluentes lineales o nodulares con hiperemia y úlcera"
+    ],
+    [
+     "IV",
+     "III + friabilidad y a veces estrechez luminal"
+    ]
+   ],
+   "uso": "Tratar con fluconazol; buscar inmunosupresión o corticoides inhalados.",
+   "ojo": "—",
+   "ref": "Kodsi BE et al. Gastroenterology 1976;71:715-719.",
+   "k": "cándida hongos"
+  },
+  {
+   "id": "varices",
+   "n": "Várices esofágicas y gástricas (Baveno · Sarin)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Tamaño, signos de riesgo y tipo de várices.",
+   "h": [
+    "Descriptor",
+    "Categorías",
+    "Conducta"
+   ],
+   "r": [
+    [
+     "Tamaño (Baveno)",
+     "Pequeñas &lt; 5 mm · grandes &gt; 5 mm",
+     "Grandes, o pequeñas con signos rojos o Child C: profilaxis primaria"
+    ],
+    [
+     "Signos rojos",
+     "Marcas en látigo, puntos rojo cereza, manchas hematoquísticas",
+     "Mayor riesgo de sangrado"
+    ],
+    [
+     "GOV1",
+     "Esofagogástricas hacia la curvatura menor",
+     "Como esofágicas (ligadura)"
+    ],
+    [
+     "GOV2",
+     "Esofagogástricas hacia el fondo",
+     "Cianoacrilato, TIPS o BRTO"
+    ],
+    [
+     "IGV1",
+     "Aisladas del fondo",
+     "Cianoacrilato, TIPS o BRTO; descartar trombosis esplénica"
+    ],
+    [
+     "IGV2",
+     "Ectópicas en el estómago",
+     "Individualizar"
+    ]
+   ],
+   "uso": "Baveno VII: betabloqueador no selectivo (carvedilol) preferido en profilaxis primaria; ligadura si no se puede.",
+   "ojo": "Medir con el esófago insuflado.",
+   "ref": "de Franchis R et al. J Hepatol 2022;76:959-974 · Sarin SK et al. Hepatology 1992;16:1343-1349.",
+   "k": "hipertensión portal cirrosis"
+  },
+  {
+   "id": "jes",
+   "n": "Japan Esophageal Society (neoplasia escamosa, magnificación)",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Profundidad estimada del carcinoma escamoso superficial por los IPCL.",
+   "h": [
+    "Tipo",
+    "Vasos",
+    "Profundidad"
+   ],
+   "r": [
+    [
+     "A",
+     "IPCL normales o levemente alterados",
+     "No neoplasia / baja displasia"
+    ],
+    [
+     "B1",
+     "Asas dilatadas, tortuosas, de calibre variable",
+     "EP / LPM"
+    ],
+    [
+     "B2",
+     "Vasos sin asa, en red",
+     "MM / SM1"
+    ],
+    [
+     "B3",
+     "Vasos muy gruesos (&gt; 60 µm)",
+     "SM2 o más"
+    ]
+   ],
+   "uso": "B1: ESD estándar; B2: indicación relativa; B3: estadificar.",
+   "ojo": "Requiere magnificación con NBI o BLI.",
+   "ref": "Oyama T et al. Esophagus 2017;14:105-112.",
+   "k": "escamoso ipcl lugol"
+  },
+  {
+   "id": "kyoto",
+   "n": "Kyoto (gastritis)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Riesgo endoscópico de cáncer e infección por H. pylori.",
+   "h": [
+    "Hallazgo",
+    "Puntaje"
+   ],
+   "r": [
+    [
+     "Atrofia",
+     "0 C0–C1 · 1 C2–C3 · 2 O1–O3"
+    ],
+    [
+     "Metaplasia intestinal",
+     "0 ninguna · 1 antro · 2 antro y cuerpo"
+    ],
+    [
+     "Pliegues engrosados",
+     "0–1"
+    ],
+    [
+     "Nodularidad",
+     "0–1"
+    ],
+    [
+     "Enrojecimiento difuso",
+     "0 no · 1 leve o con RAC · 2 intenso"
+    ]
+   ],
+   "uso": "Total 0–8: ≥ 2 sugiere infección por H. pylori; ≥ 4 mayor riesgo de cáncer.",
+   "ojo": "RAC presente casi descarta infección.",
+   "ref": "Kamada T et al. Nihon Shokakibyo Gakkai Zasshi 2015;112:982-993.",
+   "k": "helicobacter"
+  },
+  {
+   "id": "kimura",
+   "n": "Kimura-Takemoto (atrofia)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Extensión endoscópica de la atrofia por el borde atrófico.",
+   "h": [
+    "Tipo",
+    "Borde atrófico"
+   ],
+   "r": [
+    [
+     "C1",
+     "Limitado al antro"
+    ],
+    [
+     "C2",
+     "Curvatura menor baja del cuerpo"
+    ],
+    [
+     "C3",
+     "Curvatura menor alta del cuerpo"
+    ],
+    [
+     "O1",
+     "Entre curvatura menor y pared anterior"
+    ],
+    [
+     "O2",
+     "Pared anterior del cuerpo"
+    ],
+    [
+     "O3",
+     "Todo el cuerpo (atrofia extensa)"
+    ]
+   ],
+   "uso": "≥ C3 = alto riesgo: vigilancia cada 2 años (ACHED 2025) o 3 años (MAPS III).",
+   "ojo": "Requiere buena insuflación y limpieza.",
+   "ref": "Kimura K, Takemoto T. Endoscopy 1969;1:87-97 · ACHED 2025.",
+   "calc": "ached",
+   "k": "atrofia gástrica"
+  },
+  {
+   "id": "eggim",
+   "n": "EGGIM (metaplasia intestinal)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Extensión endoscópica de la metaplasia con cromoendoscopía virtual.",
+   "h": [
+    "Área (5)",
+    "0",
+    "1",
+    "2"
+   ],
+   "r": [
+    [
+     "Antro curvatura menor",
+     "Sin MI",
+     "≤ 30 %",
+     "&gt; 30 %"
+    ],
+    [
+     "Antro curvatura mayor",
+     "Sin MI",
+     "≤ 30 %",
+     "&gt; 30 %"
+    ],
+    [
+     "Incisura",
+     "Sin MI",
+     "≤ 30 %",
+     "&gt; 30 %"
+    ],
+    [
+     "Cuerpo curvatura menor",
+     "Sin MI",
+     "≤ 30 %",
+     "&gt; 30 %"
+    ],
+    [
+     "Cuerpo curvatura mayor",
+     "Sin MI",
+     "≤ 30 %",
+     "&gt; 30 %"
+    ]
+   ],
+   "uso": "Total 0–10; &gt; 4 = alto riesgo (equivale a OLGIM III–IV).",
+   "ojo": "Requiere NBI/BLI y entrenamiento.",
+   "ref": "Esposito G et al. Endoscopy 2019;51:515-521.",
+   "calc": "ached",
+   "k": "metaplasia nbi"
+  },
+  {
+   "id": "olga",
+   "n": "OLGA / OLGIM (estadificación histológica)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Estadio de atrofia (OLGA) o metaplasia (OLGIM) según antro e incisura frente a cuerpo.",
+   "h": [
+    "Antro \\ Cuerpo",
+    "Sin",
+    "Leve",
+    "Moderada",
+    "Grave"
+   ],
+   "r": [
+    [
+     "Sin",
+     "0",
+     "I",
+     "II",
+     "II"
+    ],
+    [
+     "Leve",
+     "I",
+     "I",
+     "II",
+     "III"
+    ],
+    [
+     "Moderada",
+     "II",
+     "II",
+     "III",
+     "IV"
+    ],
+    [
+     "Grave",
+     "III",
+     "III",
+     "IV",
+     "IV"
+    ]
+   ],
+   "uso": "ACHED 2025: II → EDA cada 4 años; III–IV → cada 2 años.",
+   "ojo": "Requiere biopsias según Sydney en frascos separados.",
+   "ref": "Rugge M et al. Gut 2007;56:631-636 · Capelle LG et al. Gastrointest Endosc 2010;71:1150-1158.",
+   "calc": "ached",
+   "k": "sydney atrofia metaplasia"
+  },
+  {
+   "id": "ached",
+   "n": "Categorías de riesgo ACHED 2025",
+   "seg": "est",
+   "b": "b3",
+   "que": "Riesgo de cáncer gástrico en toda EDA diagnóstica.",
+   "h": [
+    "Categoría",
+    "Definición",
+    "Conducta"
+   ],
+   "r": [
+    [
+     "1 · Bajo",
+     "Sin infección actual o pasada, sin atrofia, metaplasia, neoplasia ni familiar de primer grado",
+     "Sin vigilancia"
+    ],
+    [
+     "2 · Reversible",
+     "H. pylori sin atrofia ni metaplasia",
+     "Erradicar y confirmar; luego sin vigilancia"
+    ],
+    [
+     "3 · Persistente",
+     "Atrofia o metaplasia con o sin H. pylori",
+     "Vigilancia del subgrupo de mayor riesgo (II cada 4 años; III–IV, C3 o EGGIM &gt; 4 cada 2 años)"
+    ]
+   ],
+   "uso": "Toda EDA diagnóstica en adultos es tamizaje oportunista (recomendación 3.1).",
+   "ojo": "Familiar de primer grado sin condición premaligna: cada 5 años.",
+   "ref": "Latorre G et al. Gastroenterol Hepatol 2025 (ACHED).",
+   "calc": "ached",
+   "k": "chile cáncer gástrico vigilancia"
+  },
+  {
+   "id": "mesda",
+   "n": "MESDA-G / sistema VS",
+   "seg": "est",
+   "b": "b3",
+   "que": "Diagnóstico de cáncer gástrico incipiente con magnificación.",
+   "h": [
+    "Paso",
+    "Criterio"
+   ],
+   "r": [
+    [
+     "1",
+     "¿Línea de demarcación entre lesión y fondo? No → no cáncer"
+    ],
+    [
+     "2",
+     "Patrón microvascular (V) irregular, o"
+    ],
+    [
+     "3",
+     "Patrón de microsuperficie (S) irregular"
+    ],
+    [
+     "Resultado",
+     "Línea de demarcación + V o S irregular = cáncer"
+    ]
+   ],
+   "uso": "Define bordes para ESD y orienta las biopsias.",
+   "ojo": "Requiere magnificación y entrenamiento.",
+   "ref": "Muto M et al. Dig Endosc 2016;28:379-393.",
+   "k": "cáncer gástrico incipiente magnificación"
+  },
+  {
+   "id": "bormann",
+   "n": "Borrmann (cáncer gástrico avanzado)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Morfología macroscópica del cáncer avanzado.",
+   "h": [
+    "Tipo",
+    "Aspecto"
+   ],
+   "r": [
+    [
+     "1",
+     "Polipoide"
+    ],
+    [
+     "2",
+     "Ulcerado de bordes netos"
+    ],
+    [
+     "3",
+     "Ulcerado infiltrante"
+    ],
+    [
+     "4",
+     "Infiltrante difuso (linitis plástica)"
+    ],
+    [
+     "5",
+     "No clasificable"
+    ]
+   ],
+   "uso": "El tipo 4 se subestima en la EDA: pared rígida, poca distensión; biopsias profundas o endosonografía.",
+   "ojo": "—",
+   "ref": "Japanese Gastric Cancer Association, 15th ed.",
+   "k": "avanzado linitis"
+  },
+  {
+   "id": "sakita",
+   "n": "Sakita-Miwa (etapas de la úlcera)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Etapa evolutiva de la úlcera péptica.",
+   "h": [
+    "Etapa",
+    "Aspecto"
+   ],
+   "r": [
+    [
+     "A1",
+     "Activa: fondo con fibrina gruesa, bordes edematosos"
+    ],
+    [
+     "A2",
+     "Activa: edema menor, borde definido"
+    ],
+    [
+     "H1",
+     "Cicatrizando: epitelio regenerativo, fibrina &lt; 50 %"
+    ],
+    [
+     "H2",
+     "Cicatrizando: úlcera casi cubierta"
+    ],
+    [
+     "S1",
+     "Cicatriz roja"
+    ],
+    [
+     "S2",
+     "Cicatriz blanca"
+    ]
+   ],
+   "uso": "Toda úlcera gástrica requiere biopsias o control para descartar cáncer.",
+   "ojo": "—",
+   "ref": "Sakita T, Miwa T. 1973.",
+   "k": "úlcera péptica"
+  },
+  {
+   "id": "gastropatia",
+   "n": "Gastropatía portal (McCormack) frente a ectasia vascular antral",
+   "seg": "est",
+   "b": "b3",
+   "que": "Lesiones vasculares gástricas de la cirrosis.",
+   "h": [
+    "Entidad",
+    "Aspecto",
+    "Tratamiento"
+   ],
+   "r": [
+    [
+     "Gastropatía portal leve",
+     "Mosaico fino (piel de serpiente), enrojecimiento superficial; fondo y cuerpo",
+     "Betabloqueador"
+    ],
+    [
+     "Gastropatía portal grave",
+     "Manchas rojas, sangrado difuso",
+     "Betabloqueador; TIPS si refractaria"
+    ],
+    [
+     "Ectasia vascular antral",
+     "Bandas rojas longitudinales (sandía) o puntos difusos en el antro",
+     "Argón, ligadura con banda o radiofrecuencia"
+    ]
+   ],
+   "uso": "La gastropatía no responde a terapia endoscópica; la ectasia sí.",
+   "ojo": "La ectasia no mejora con betabloqueador ni TIPS.",
+   "ref": "McCormack TT et al. Gut 1985;26:1226-1232.",
+   "k": "cirrosis gave"
+  },
+  {
+   "id": "tnegastrico",
+   "n": "Tumores neuroendocrinos gástricos",
+   "seg": "est",
+   "b": "b3",
+   "que": "Tipo según contexto y conducta.",
+   "h": [
+    "Tipo",
+    "Contexto",
+    "Conducta"
+   ],
+   "r": [
+    [
+     "1 (70–80 %)",
+     "Gastritis atrófica autoinmune, gastrina alta; múltiples, &lt; 1 cm",
+     "Vigilancia o resección endoscópica"
+    ],
+    [
+     "2 (5 %)",
+     "Zollinger-Ellison en MEN1",
+     "Tratar el gastrinoma; resección endoscópica"
+    ],
+    [
+     "3 (15–20 %)",
+     "Esporádico, gastrina normal, único, &gt; 1–2 cm",
+     "Como adenocarcinoma: estadificar y resecar"
+    ]
+   ],
+   "uso": "Medir gastrina y pH gástrico; Ki-67.",
+   "ojo": "—",
+   "ref": "ENETS 2023.",
+   "k": "carcinoide"
+  },
+  {
+   "id": "forrest",
+   "n": "Forrest (úlcera sangrante)",
+   "seg": "duo",
+   "b": "b4",
+   "que": "Estigmas de hemorragia y riesgo de resangrado.",
+   "h": [
+    "Forrest",
+    "Hallazgo",
+    "Resangrado sin tratamiento",
+    "Tratamiento endoscópico"
+   ],
+   "r": [
+    [
+     "Ia",
+     "Chorro",
+     "≈ 55 % (con Ib)",
+     "Sí"
+    ],
+    [
+     "Ib",
+     "Napa",
+     "—",
+     "Sí"
+    ],
+    [
+     "IIa",
+     "Vaso visible no sangrante",
+     "≈ 43 %",
+     "Sí"
+    ],
+    [
+     "IIb",
+     "Coágulo adherido",
+     "≈ 22 %",
+     "Remover y tratar si hay competencia"
+    ],
+    [
+     "IIc",
+     "Mancha pigmentada plana",
+     "≈ 10 %",
+     "No"
+    ],
+    [
+     "III",
+     "Fondo limpio",
+     "≈ 5 %",
+     "No"
+    ]
+   ],
+   "uso": "ESGE 2026: OTSC en monoterapia posible en Ia/Ib; adrenalina nunca sola.",
+   "ojo": "Lavar el fondo antes de clasificar.",
+   "ref": "Forrest JA et al. Lancet 1974;2:394-397 · Laine L, Peterson WL. NEJM 1994 · ESGE 2026.",
+   "calc": "gbs",
+   "k": "hemorragia digestiva alta úlcera"
+  },
+  {
+   "id": "gbs",
+   "n": "Glasgow-Blatchford",
+   "seg": "duo",
+   "b": "b4",
+   "que": "Necesidad de intervención en hemorragia alta antes de la EDA.",
+   "h": [
+    "Variable",
+    "Puntos"
+   ],
+   "r": [
+    [
+     "Urea (mmol/L) 6,5–8 · 8–10 · 10–25 · &gt; 25",
+     "2 · 3 · 4 · 6"
+    ],
+    [
+     "Hb hombre 12–13 · 10–12 · &lt; 10",
+     "1 · 3 · 6"
+    ],
+    [
+     "Hb mujer 10–12 · &lt; 10",
+     "1 · 6"
+    ],
+    [
+     "PAS 100–109 · 90–99 · &lt; 90",
+     "1 · 2 · 3"
+    ],
+    [
+     "FC ≥ 100 · melena · síncope",
+     "1 · 1 · 2"
+    ],
+    [
+     "Hepatopatía · insuficiencia cardíaca",
+     "2 · 2"
+    ]
+   ],
+   "uso": "≤ 1 → manejo ambulatorio.",
+   "ojo": "Urea en mmol/L = BUN (mg/dL) ÷ 2,8.",
+   "ref": "Blatchford O et al. Lancet 2000;356:1318-1321.",
+   "calc": "gbs",
+   "k": "hemorragia score"
+  },
+  {
+   "id": "rockall",
+   "n": "Rockall completo",
+   "seg": "duo",
+   "b": "b4",
+   "que": "Mortalidad y resangrado tras la EDA.",
+   "h": [
+    "Variable",
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "r": [
+    [
+     "Edad",
+     "&lt; 60",
+     "60–79",
+     "≥ 80",
+     "—"
+    ],
+    [
+     "Shock",
+     "No",
+     "FC &gt; 100",
+     "PAS &lt; 100",
+     "—"
+    ],
+    [
+     "Comorbilidad",
+     "Ninguna",
+     "—",
+     "Cardiopatía isquémica, insuficiencia cardíaca, otra mayor",
+     "Falla renal o hepática, cáncer diseminado"
+    ],
+    [
+     "Diagnóstico",
+     "Mallory-Weiss o sin lesión",
+     "Otros",
+     "Cáncer digestivo alto",
+     "—"
+    ],
+    [
+     "Estigmas",
+     "Ninguno o mancha",
+     "—",
+     "Sangre, coágulo, vaso visible, chorro",
+     "—"
+    ]
+   ],
+   "uso": "≤ 2 = bajo riesgo.",
+   "ojo": "Peor que Glasgow-Blatchford para decidir alta antes de la EDA.",
+   "ref": "Rockall TA et al. Gut 1996;38:316-321.",
+   "calc": "rockall",
+   "k": "hemorragia mortalidad"
+  },
+  {
+   "id": "marsh",
+   "n": "Marsh-Oberhuber (celíaca)",
+   "seg": "duo",
+   "b": "b4",
+   "que": "Lesión histológica duodenal de la enfermedad celíaca.",
+   "h": [
+    "Tipo",
+    "Histología"
+   ],
+   "r": [
+    [
+     "0",
+     "Normal"
+    ],
+    [
+     "1",
+     "Linfocitos intraepiteliales &gt; 25/100 enterocitos"
+    ],
+    [
+     "2",
+     "1 + hiperplasia de criptas"
+    ],
+    [
+     "3a",
+     "Atrofia vellositaria parcial"
+    ],
+    [
+     "3b",
+     "Atrofia subtotal"
+    ],
+    [
+     "3c",
+     "Atrofia total"
+    ]
+   ],
+   "uso": "Biopsias: ≥ 4 de duodeno distal + 1–2 del bulbo con dieta con gluten.",
+   "ojo": "La mucosa puede verse normal.",
+   "ref": "Oberhuber G et al. Eur J Gastroenterol Hepatol 1999;11:1185-1194.",
+   "k": "celíaca gluten"
+  },
+  {
+   "id": "spigelman",
+   "n": "Spigelman (adenomatosis duodenal en PAF)",
+   "seg": "duo",
+   "b": "b4",
+   "que": "Estadio de la poliposis duodenal en poliposis adenomatosa familiar.",
+   "h": [
+    "Variable",
+    "1 punto",
+    "2 puntos",
+    "3 puntos"
+   ],
+   "r": [
+    [
+     "Número de pólipos",
+     "1–4",
+     "5–20",
+     "&gt; 20"
+    ],
+    [
+     "Tamaño (mm)",
+     "1–4",
+     "5–10",
+     "&gt; 10"
+    ],
+    [
+     "Histología",
+     "Tubular",
+     "Tubulovellosa",
+     "Vellosa"
+    ],
+    [
+     "Displasia",
+     "Bajo grado",
+     "—",
+     "Alto grado"
+    ]
+   ],
+   "uso": "Estadio 0 (0 pts) e I (1–4): cada 5 años (I: 3–5) · II (5–6): 3 años · III (7–8): 1–2 años · IV (9–12): resección endoscópica o cirugía.",
+   "ojo": "Usar duodenoscopio para la papila.",
+   "ref": "Spigelman AD et al. Lancet 1989;2:783-785.",
+   "calc": "spigelman",
+   "k": "pafpoliposis familiar"
+  },
+  {
+   "id": "saurin",
+   "n": "Saurin (potencial de sangrado)",
+   "seg": "del",
+   "b": "b5",
+   "que": "Relevancia de las lesiones de delgado vistas en la cápsula.",
+   "h": [
+    "Categoría",
+    "Lesiones"
+   ],
+   "r": [
+    [
+     "P0",
+     "Sin potencial: venas, linfangiectasia, nódulos sin rotura mucosa"
+    ],
+    [
+     "P1",
+     "Incierto: manchas rojas, erosiones pequeñas"
+    ],
+    [
+     "P2",
+     "Alto: angiectasias, úlceras grandes, tumores, várices"
+    ]
+   ],
+   "uso": "P2 → enteroscopia terapéutica; P1 → individualizar.",
+   "ojo": "—",
+   "ref": "Saurin JC et al. Endoscopy 2003;35:576-584.",
+   "k": "cápsula hemorragia delgado"
+  },
+  {
+   "id": "yano",
+   "n": "Yano-Yamamoto (lesiones vasculares)",
+   "seg": "del",
+   "b": "b5",
+   "que": "Tipo de lesión vascular del delgado por enteroscopia.",
+   "h": [
+    "Tipo",
+    "Aspecto",
+    "Lesión"
+   ],
+   "r": [
+    [
+     "1a",
+     "Punto eritematoso &lt; 1 mm, con o sin rezume",
+     "Angiectasia"
+    ],
+    [
+     "1b",
+     "Mancha eritematosa de pocos mm",
+     "Angiectasia"
+    ],
+    [
+     "2a",
+     "Punto &lt; 1 mm con sangrado pulsátil",
+     "Dieulafoy"
+    ],
+    [
+     "2b",
+     "Protrusión roja pulsátil sin dilatación venosa",
+     "Dieulafoy"
+    ],
+    [
+     "3",
+     "Protrusión pulsátil con dilatación venosa",
+     "Malformación arteriovenosa"
+    ],
+    [
+     "4",
+     "No clasificable",
+     "—"
+    ]
+   ],
+   "uso": "1: argón · 2: clips · 3: cirugía o embolización.",
+   "ojo": "—",
+   "ref": "Yano T et al. Gastrointest Endosc 2008;67:169-172.",
+   "k": "angiectasia dieulafoy"
+  },
+  {
+   "id": "lewis",
+   "n": "Lewis (inflamación en cápsula)",
+   "seg": "del",
+   "b": "b5",
+   "que": "Actividad inflamatoria del delgado (Crohn).",
+   "h": [
+    "Puntaje",
+    "Interpretación"
+   ],
+   "r": [
+    [
+     "&lt; 135",
+     "Normal o inflamación no significativa"
+    ],
+    [
+     "135–790",
+     "Inflamación leve"
+    ],
+    [
+     "≥ 790",
+     "Inflamación moderada a grave"
+    ]
+   ],
+   "uso": "Calcula el software de lectura con edema vellositario, úlceras (número, tamaño, distribución) y estenosis por tercil.",
+   "ojo": "—",
+   "ref": "Gralnek IM et al. Aliment Pharmacol Ther 2008;27:146-154.",
+   "k": "crohn cápsula"
+  },
+  {
+   "id": "paris",
+   "n": "París (lesiones superficiales)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Morfología de lesiones superficiales (tipo 0) de todo el tubo digestivo.",
+   "h": [
+    "Tipo",
+    "Definición"
+   ],
+   "r": [
+    [
+     "0-Ip",
+     "Pediculado"
+    ],
+    [
+     "0-Isp",
+     "Subpediculado"
+    ],
+    [
+     "0-Is",
+     "Sésil (&gt; 2,5 mm de altura en colon)"
+    ],
+    [
+     "0-IIa",
+     "Plano elevado (≤ 2,5 mm)"
+    ],
+    [
+     "0-IIb",
+     "Plano"
+    ],
+    [
+     "0-IIc",
+     "Deprimido"
+    ],
+    [
+     "0-III",
+     "Excavado"
+    ]
+   ],
+   "uso": "Las mixtas se escriben con el componente dominante primero (0-IIa+IIc).",
+   "ojo": "0-IIc y 0-III tienen alto riesgo de invasión aun pequeños.",
+   "ref": "Paris Workshop. Gastrointest Endosc 2003;58:S3-43.",
+   "svg": "<svg viewBox='0 0 602 84' role='img' aria-label='Esquema de la clasificación de París' font-family='var(--ff-b)'><g transform='translate(0,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M41 46 V32' stroke='var(--acento-2)' stroke-width='4'/><circle cx='43' cy='26' r='9' fill='var(--acento)' fill-opacity='.8' stroke='var(--acento-2)'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-Ip</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>pediculado</text></g><g transform='translate(86,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M30 46 Q34 36 36 32 Q43 20 50 32 Q52 36 56 46 Z' fill='var(--acento)' fill-opacity='.8' stroke='var(--acento-2)'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-Isp</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>subpediculado</text></g><g transform='translate(172,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M26 46 Q28 26 43 24 Q58 26 60 46 Z' fill='var(--acento)' fill-opacity='.8' stroke='var(--acento-2)'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-Is</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>sésil &gt; 2,5 mm</text></g><g transform='translate(258,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M20 46 Q22 40 43 40 Q64 40 66 46 Z' fill='var(--acento)' fill-opacity='.8' stroke='var(--acento-2)'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-IIa</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>plano elevado</text></g><g transform='translate(344,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M20 46 H66' stroke='var(--acento)' stroke-width='5'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-IIb</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>plano</text></g><g transform='translate(430,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M20 46 Q24 52 43 52 Q62 52 66 46 Z' fill='var(--acento)' fill-opacity='.8' stroke='var(--acento-2)'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-IIc</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>deprimido</text></g><g transform='translate(516,0)'><rect x='2' y='2' width='82' height='80' rx='8' fill='var(--panel-2)' stroke='var(--line)'/><path d='M8 46 H78' stroke='var(--fg-3)' stroke-width='2'/><path d='M26 46 Q30 64 43 64 Q56 64 60 46 Z' fill='var(--panel)' stroke='var(--rojo)' stroke-width='2'/><text x='43.0' y='77' text-anchor='middle' font-size='10' font-weight='700' fill='var(--fg)'>0-III</text><text x='43.0' y='14' text-anchor='middle' font-size='8' fill='var(--fg-3)'>excavado</text></g></svg>",
+   "k": "pólipo morfología"
+  },
+  {
+   "id": "lst",
+   "n": "LST (lesión de extensión lateral)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Subtipo de lesión ≥ 10 mm de crecimiento lateral.",
+   "h": [
+    "Subtipo",
+    "Riesgo de invasión submucosa"
+   ],
+   "r": [
+    [
+     "Granular homogénea",
+     "&lt; 1 %"
+    ],
+    [
+     "Granular nodular mixta",
+     "≈ 7–10 % (bajo el nódulo mayor)"
+    ],
+    [
+     "No granular plana elevada",
+     "≈ 5 %"
+    ],
+    [
+     "No granular seudodeprimida",
+     "≈ 30 %"
+    ]
+   ],
+   "uso": "NG-PD y nódulo grande: técnica en bloque.",
+   "ojo": "—",
+   "ref": "Kudo S et al. Gastrointest Endosc 2008;68:S3-47 · Burgess NG et al. Gastroenterology 2017;153:732-742.",
+   "k": "lst emr"
+  },
+  {
+   "id": "nice",
+   "n": "NICE (NBI sin magnificación)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Predicción histológica de pólipos colorrectales.",
+   "h": [
+    "",
+    "Tipo 1",
+    "Tipo 2",
+    "Tipo 3"
+   ],
+   "r": [
+    [
+     "Color",
+     "Igual o más claro",
+     "Más café",
+     "Café oscuro, áreas blancas"
+    ],
+    [
+     "Vasos",
+     "Ausentes o finos",
+     "Café alrededor de estructuras blancas",
+     "Interrumpidos o ausentes"
+    ],
+    [
+     "Superficie",
+     "Puntos uniformes o ausente",
+     "Oval, tubular o ramificada",
+     "Amorfa o ausente"
+    ],
+    [
+     "Histología",
+     "Hiperplásico o SSL",
+     "Adenoma",
+     "Invasión profunda"
+    ]
+   ],
+   "uso": "NICE 3: biopsia, tatuaje, cirugía.",
+   "ojo": "Las SSL son NICE 1: no dejar las del colon proximal.",
+   "ref": "Hewett DG et al. Gastroenterology 2012;143:599-607.",
+   "k": "nbi caracterización"
+  },
+  {
+   "id": "jnet",
+   "n": "JNET (NBI con magnificación)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Histología y profundidad de lesiones colorrectales.",
+   "h": [
+    "Tipo",
+    "Histología",
+    "Conducta"
+   ],
+   "r": [
+    [
+     "1",
+     "Hiperplásico o SSL",
+     "Asa fría (o dejar si ≤ 5 mm en rectosigmoides con alta confianza)"
+    ],
+    [
+     "2A",
+     "Displasia de bajo grado",
+     "Asa fría o EMR"
+    ],
+    [
+     "2B",
+     "Displasia de alto grado o invasión superficial",
+     "Resección en bloque"
+    ],
+    [
+     "3",
+     "Invasión submucosa profunda",
+     "Cirugía"
+    ]
+   ],
+   "uso": "2B es heterogéneo: sumar Kudo o morfología.",
+   "ojo": "—",
+   "ref": "Sano Y et al. Dig Endosc 2016;28:526-533.",
+   "k": "magnificación"
+  },
+  {
+   "id": "kudo",
+   "n": "Kudo (patrón de criptas)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Patrón de criptas con cromoendoscopía y magnificación.",
+   "h": [
+    "Tipo",
+    "Patrón",
+    "Histología"
+   ],
+   "r": [
+    [
+     "I",
+     "Redondeado",
+     "Normal"
+    ],
+    [
+     "II",
+     "Estrellado",
+     "Hiperplásico"
+    ],
+    [
+     "IIIS",
+     "Tubular pequeño",
+     "Lesión deprimida, adenoma o cáncer"
+    ],
+    [
+     "IIIL",
+     "Tubular largo",
+     "Adenoma"
+    ],
+    [
+     "IV",
+     "Ramificado o giriforme",
+     "Adenoma (velloso)"
+    ],
+    [
+     "VI",
+     "Irregular",
+     "Alto grado o invasión superficial"
+    ],
+    [
+     "VN",
+     "No estructural",
+     "Invasión profunda"
+    ]
+   ],
+   "uso": "—",
+   "ojo": "—",
+   "ref": "Kudo S et al. Gastrointest Endosc 1996;44:8-14.",
+   "k": "pit pattern"
+  },
+  {
+   "id": "wasp",
+   "n": "WASP (lesiones serradas)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Distinguir hiperplásico, SSL y adenoma.",
+   "h": [
+    "Paso",
+    "Criterio"
+   ],
+   "r": [
+    [
+     "1",
+     "Rasgos NICE 1 o 2"
+    ],
+    [
+     "2",
+     "SSL si ≥ 2: superficie en nube, bordes indefinidos, forma irregular, puntos oscuros dentro de criptas"
+    ],
+    [
+     "3",
+     "Cualquier rasgo adenomatoso en una SSL: sospechar displasia"
+    ]
+   ],
+   "uso": "—",
+   "ojo": "—",
+   "ref": "IJspeert JEG et al. Gut 2016;65:963-970.",
+   "k": "serrado sésil"
+  },
+  {
+   "id": "haggitt",
+   "n": "Haggitt y Kikuchi (pólipo maligno)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Nivel de invasión del carcinoma en pólipos.",
+   "h": [
+    "Clasificación",
+    "Nivel",
+    "Significado"
+   ],
+   "r": [
+    [
+     "Haggitt (pediculados)",
+     "0",
+     "Intramucoso"
+    ],
+    [
+     "",
+     "1",
+     "Cabeza"
+    ],
+    [
+     "",
+     "2",
+     "Cuello"
+    ],
+    [
+     "",
+     "3",
+     "Tallo"
+    ],
+    [
+     "",
+     "4",
+     "Submucosa bajo el tallo (= sésil)"
+    ],
+    [
+     "Kikuchi (sésiles)",
+     "sm1 · sm2 · sm3",
+     "Tercio superior, medio e inferior de la submucosa"
+    ]
+   ],
+   "uso": "Curativo si Haggitt 1–3 o &lt; 1.000 µm, con resto de criterios favorables.",
+   "ojo": "—",
+   "ref": "Haggitt RC et al. Gastroenterology 1985;89:328-336 · Kikuchi R et al. Dis Colon Rectum 1995;38:1286-1295.",
+   "k": "pt1 carcinoma"
+  },
+  {
+   "id": "smsa",
+   "n": "SMSA (dificultad de la polipectomía)",
+   "seg": "col",
+   "b": "b6",
+   "que": "Complejidad de una polipectomía.",
+   "h": [
+    "Variable",
+    "Puntos"
+   ],
+   "r": [
+    [
+     "Tamaño &lt; 1 · 1–1,9 · 2–2,9 · 3–3,9 · ≥ 4 cm",
+     "1 · 3 · 5 · 7 · 9"
+    ],
+    [
+     "Morfología pediculada · sésil · plana",
+     "1 · 2 · 3"
+    ],
+    [
+     "Sitio izquierdo · derecho",
+     "1 · 2"
+    ],
+    [
+     "Acceso fácil · difícil",
+     "1 · 3"
+    ],
+    [
+     "Nivel",
+     "I 4–5 · II 6–9 · III 10–12 · IV &gt; 12"
+    ]
+   ],
+   "uso": "Nivel IV: endoscopista experto o centro de referencia.",
+   "ojo": "—",
+   "ref": "Gupta S et al. Frontline Gastroenterol 2013;4:244-248.",
+   "calc": "smsa",
+   "k": "complejidad"
+  },
+  {
+   "id": "mayo",
+   "n": "Mayo endoscópico y UCEIS (colitis ulcerosa)",
+   "seg": "col",
+   "b": "b7",
+   "que": "Actividad endoscópica de la colitis ulcerosa.",
+   "h": [
+    "Escala",
+    "Categorías"
+   ],
+   "r": [
+    [
+     "Mayo 0",
+     "Normal o inactiva"
+    ],
+    [
+     "Mayo 1",
+     "Eritema, menos patrón vascular, friabilidad leve"
+    ],
+    [
+     "Mayo 2",
+     "Eritema marcado, sin patrón vascular, friabilidad, erosiones"
+    ],
+    [
+     "Mayo 3",
+     "Sangrado espontáneo, úlceras"
+    ],
+    [
+     "UCEIS",
+     "Patrón vascular 0–2 + sangrado 0–3 + erosiones/úlceras 0–3 = 0–8"
+    ]
+   ],
+   "uso": "Meta: Mayo 0 (o ≤ 1) y UCEIS ≤ 1.",
+   "ojo": "Puntuar el segmento más afectado.",
+   "ref": "Schroeder KW et al. NEJM 1987 · Travis SP et al. Gut 2012;61:535-542.",
+   "k": "eii colitis"
+  },
+  {
+   "id": "sescd",
+   "n": "SES-CD y Rutgeerts (Crohn)",
+   "seg": "col",
+   "b": "b7",
+   "que": "Actividad endoscópica del Crohn y recurrencia posquirúrgica.",
+   "h": [
+    "Escala",
+    "Categorías"
+   ],
+   "r": [
+    [
+     "SES-CD",
+     "Úlceras, superficie ulcerada, superficie afectada y estrechez en 5 segmentos: 0–2 remisión · 3–6 leve · 7–15 moderado · ≥ 16 grave"
+    ],
+    [
+     "Rutgeerts i0",
+     "Sin lesiones"
+    ],
+    [
+     "i1",
+     "≤ 5 aftas"
+    ],
+    [
+     "i2a / i2b",
+     "Lesiones confinadas a la anastomosis / &gt; 5 aftas con mucosa normal entre ellas"
+    ],
+    [
+     "i3",
+     "Ileítis aftosa difusa"
+    ],
+    [
+     "i4",
+     "Inflamación difusa con úlceras grandes, nódulos o estrechez"
+    ]
+   ],
+   "uso": "Rutgeerts ≥ i2b = recurrencia: escalar tratamiento.",
+   "ojo": "—",
+   "ref": "Daperno M et al. Gastrointest Endosc 2004;60:505-512 · Rutgeerts P et al. Gastroenterology 1990;99:956-963.",
+   "k": "eii crohn"
+  },
+  {
+   "id": "oakland",
+   "n": "Oakland (hemorragia digestiva baja)",
+   "seg": "col",
+   "b": "b7",
+   "que": "Alta segura en hemorragia baja.",
+   "h": [
+    "Variable",
+    "Puntos"
+   ],
+   "r": [
+    [
+     "Edad &lt; 40 · 40–69 · ≥ 70",
+     "0 · 1 · 2"
+    ],
+    [
+     "Sexo masculino",
+     "1"
+    ],
+    [
+     "Hospitalización previa por HDB",
+     "1"
+    ],
+    [
+     "Sangre al tacto rectal",
+     "1"
+    ],
+    [
+     "FC &lt; 70 · 70–89 · 90–109 · ≥ 110",
+     "0 · 1 · 2 · 3"
+    ],
+    [
+     "PAS &lt; 90 · 90–119 · 120–129 · 130–159 · ≥ 160",
+     "5 · 4 · 3 · 2 · 0"
+    ],
+    [
+     "Hb (g/dL) &lt; 7 · 7–8,9 · 9–10,9 · 11–12,9 · 13–15,9 · ≥ 16",
+     "22 · 17 · 13 · 8 · 4 · 0"
+    ]
+   ],
+   "uso": "≤ 8: alta con estudio ambulatorio.",
+   "ojo": "—",
+   "ref": "Oakland K et al. Lancet Gastroenterol Hepatol 2017;2:635-643.",
+   "calc": "oakland",
+   "k": "hdb"
+  }
+ ]
+}

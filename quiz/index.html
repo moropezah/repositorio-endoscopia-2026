@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2b2a6b">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Endoscopia 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<title>Quiz Endoscopia 2026</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f9; --surface:#FFFFFF; --surface2:#F9F7F5; --ink:#1E1A1D; --muted:#675F66; --line:#dcdbe8;
+  --accent:#2b2a6b; --accent-ink:#FFFFFF; --accent-soft:#E3ECF5;
+  --ba:#8a6414; --ci:#2b2a6b; --et:#2f6b4f; --ot:#b7791f;
+  --ok:#1D7A4E; --ok-soft:#E3F2EA; --bad:#B0281E; --bad-soft:#FBE7E4; --warn:#9A5B00; --warn-soft:#FBF0DC;
+  --shadow:0 1px 2px rgba(40,20,30,.06),0 4px 16px rgba(40,20,30,.05);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111020; --surface:#1F1B1E; --surface2:#262126; --ink:#EEE8EB; --muted:#A79CA4; --line:#2d2c45;
+    --accent:#aeaaf2; --accent-ink:#0f1720; --accent-soft:#1c2c3d;
+    --ba:#d9b25c; --ci:#aeaaf2; --et:#6fc296; --ot:#f0bf63;
+    --ok:#62C792; --ok-soft:#173226; --bad:#F2887D; --bad-soft:#3A1C1A; --warn:#E6B45F; --warn-soft:#352812;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111020; --surface:#1F1B1E; --surface2:#262126; --ink:#EEE8EB; --muted:#A79CA4; --line:#2d2c45;
+  --accent:#aeaaf2; --accent-ink:#0f1720; --accent-soft:#1c2c3d;
+  --ba:#d9b25c; --ci:#aeaaf2; --et:#6fc296; --ot:#f0bf63;
+  --ok:#62C792; --ok-soft:#173226; --bad:#F2887D; --bad-soft:#3A1C1A; --warn:#E6B45F; --warn-soft:#352812;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .row{max-width:980px;margin:0 auto;padding:12px 16px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.01em}
+.brand small{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;margin-left:8px;letter-spacing:.04em}
+.tabs{max-width:980px;margin:0 auto;padding:8px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;color:var(--muted);font:600 14px var(--sans);padding:8px 12px 10px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.badge{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:18px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 11px;font:500 13px var(--sans);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.flabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:6px}
+select{font:500 13px var(--sans);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.qcard{padding:22px 22px 18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.chip{font:600 11px var(--mono);letter-spacing:.04em;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted);background:var(--surface2)}
+.chip.b-BA{color:var(--ba);border-color:currentColor;background:transparent}
+.chip.b-AL{color:var(--ci);border-color:currentColor;background:transparent}
+.chip.b-ID{color:var(--et);border-color:currentColor;background:transparent}
+.chip.b-CO{color:var(--ot);border-color:currentColor;background:transparent}
+.cloudcfg{display:grid;gap:8px;margin-top:6px}.cloudcfg input{font:13px var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.tema-l a{color:var(--accent)}
+.chip.lv-S{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.fix{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.chip.new{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.counter{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.stem{font-family:var(--serif);font-size:18.5px;line-height:1.5;margin:0 0 16px;max-width:68ch;text-wrap:pretty}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:15px/1.45 var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:6px;display:grid;place-items:center;font:600 13px var(--mono);background:var(--surface2);border:1px solid var(--line)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .L{background:var(--ok);color:var(--surface);border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .L{background:var(--bad);color:var(--surface);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{font:600 14px var(--sans);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none}
+.spacer{flex:1}
+
+.explain{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px}
+.verdict{font:700 15px var(--sans)}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.blk h4{margin:0 0 6px;font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.blk p,.blk li{margin:0;max-width:72ch}
+.blk ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.blk li b.L{font-family:var(--mono);margin-right:6px}
+.mech{background:var(--surface2);border-left:3px solid var(--ci);padding:12px 14px;border-radius:0 8px 8px 0}
+.pearl{background:var(--accent-soft);padding:12px 14px;border-radius:8px}
+.fixbox{background:var(--warn-soft);padding:10px 14px;border-radius:8px;color:var(--ink)}
+.newbox{background:var(--ok-soft);padding:10px 14px;border-radius:8px}
+.refs{font-size:13px;color:var(--muted)}
+
+.palette{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.palette button{width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font:500 11px var(--mono);color:var(--muted);cursor:pointer}
+.palette button.cur{border-color:var(--accent);color:var(--ink);font-weight:700}
+.palette button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.palette button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.palette button.ans{background:var(--accent-soft)}
+
+.setup{padding:22px;display:grid;gap:16px}
+.setup h2,.panel h2{font-family:var(--serif);font-size:22px;margin:0;text-wrap:balance}
+.setup p{margin:0;color:var(--muted);max-width:68ch}
+.timer{font:600 14px var(--mono);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.progressbar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 14px}
+.progressbar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+
+.score{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;padding:22px}
+.score .big{font:700 52px/1 var(--serif);font-variant-numeric:tabular-nums}
+.score .sub{color:var(--muted)}
+.bars{display:grid;gap:8px;padding:0 22px 22px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 56px;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.bar .track i{display:block;height:100%}
+.bar .v{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:grid;gap:10px;margin-top:16px}
+details.rv{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.rv summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:none}
+details.rv summary::-webkit-details-marker{display:none}
+.mark{font:700 13px var(--mono);flex:0 0 auto}
+.mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)} .mark.na{color:var(--muted)}
+.rvq{font-size:14px}
+
+.flash{perspective:1400px;margin-top:6px}
+.fc{position:relative;min-height:300px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;padding:24px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.fc .back{transform:rotateY(180deg)}
+.fc .face .hint{margin-top:auto;font-size:12px;color:var(--muted)}
+.fc .ans{font-family:var(--serif);font-size:19px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}.progressbar i{transition:none}}
+
+.panel{padding:22px;display:grid;gap:14px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+td.id{font-family:var(--mono);white-space:nowrap}
+.gloss{columns:2 260px;column-gap:28px;font-size:14px}
+.gloss div{break-inside:avoid;padding:3px 0}
+.gloss b{font-family:var(--mono);font-size:13px}
+.muted{color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+
+#printArea{display:none}
+textarea.dump{width:100%;min-height:180px;font:12px var(--mono);background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+.expgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.expgrid .card{padding:16px;display:grid;gap:8px;align-content:start}
+.expgrid h3{margin:0;font:600 15px var(--sans)}
+.expgrid p{margin:0;font-size:13px;color:var(--muted)}
+@media print{
+  body.printing header.top, body.printing main{display:none!important}
+  body.printing #printArea{display:block!important;color:#000;background:#fff;font:11pt/1.4 Georgia,serif}
+  #printArea .pq{break-inside:avoid;border-bottom:1px solid #999;padding:8pt 0}
+  #printArea .pq h4{font:600 9pt Arial,sans-serif;margin:0 0 4pt;color:#444}
+  #printArea .pq p{margin:3pt 0}
+  #printArea .pb{break-before:page}
+}
+.sync{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:10px;white-space:nowrap}
+.sync.ok{color:var(--ok)}.sync.err{color:var(--warn)}
+@media (max-width:560px){.brand small{display:none}.top .row{padding-top:8px}#themeBtn{padding:6px 10px;font-size:13px}.qcard{padding:16px}.stem{font-size:17px}.bar{grid-template-columns:110px 1fr 48px}.score .big{font-size:42px}}
+</style>
+
+<header class="top">
+  <div class="row">
+    <div class="brand">Quiz Endoscopia <small>2026 · 50 casos · 8 bloques</small></div>
+    <span class="spacer"></span>
+    <span id="syncState" class="sync" title="Estado de guardado">● local</span>
+    <button class="btn ghost" id="themeBtn" type="button" aria-label="Cambiar tema">◐ Tema</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="study" aria-selected="true">Estudio <span class="badge" id="nStudy"></span></button>
+    <button role="tab" data-tab="exam" aria-selected="false">Examen <span class="badge" id="nExam"></span></button>
+    <button role="tab" data-tab="flash" aria-selected="false">Flashcards</button>
+    <button role="tab" data-tab="stats" aria-selected="false">Progreso</button>
+    <button role="tab" data-tab="changes" aria-selected="false">Temario</button>
+    <button role="tab" data-tab="gloss" aria-selected="false">Siglas</button>
+    <button role="tab" data-tab="export" aria-selected="false">Exportar</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="tab-study"></section>
+  <section id="tab-exam" hidden></section>
+  <section id="tab-flash" hidden></section>
+  <section id="tab-stats" hidden></section>
+  <section id="tab-changes" hidden></section>
+  <section id="tab-gloss" hidden></section>
+  <section id="tab-export" hidden></section>
+</main>
+<div id="printArea" aria-hidden="true"></div>
+
+
+<script>
+// Bloques 0–1 · Calidad, periprocedimiento, sedación y preparación
+const Q1 = [
+/* ===================== Bloque 0 · Calidad y periprocedimiento ===================== */
+{id:"BA01",b:"BA",t:"Calidad y periprocedimiento",n:"R",md:"E",
+q:"Mujer de 68 años con fibrilación auricular no valvular en apixabán 5 mg cada 12 h (ClCr 72 mL/min). Colonoscopía de tamizaje con posible resección de un pólipo de 25 mm visto en TC. ¿Plan?",
+o:["Continuar apixabán; resecar con asa fría","Suspender apixabán 2 días antes, sin puente, y reiniciar a las 48–72 h","Suspender 5 días y puente con enoxaparina","Cambiar a warfarina la semana previa"],
+c:1,
+e:"Resección de un pólipo ≥ 20 mm es de alto riesgo hemorrágico. Con ACOD y función renal normal: última dosis 2 días antes, sin puente; reinicio a las 48–72 h según la hemostasia.",
+w:{0:"El procedimiento es de alto riesgo; continuar el ACOD solo corresponde a procedimientos de bajo riesgo.",2:"Los ACOD no requieren puente: aumenta el sangrado sin reducir eventos.",3:"Cambiar de anticoagulante agrega riesgo y no tiene fundamento."},
+p:"Con ACOD y bajo riesgo hemorrágico, solo se omite la dosis de la mañana.",
+r:"BSG/ESGE 2021"},
+
+{id:"BA02",b:"BA",t:"Calidad y periprocedimiento",n:"R",md:"X",
+q:"Hombre de 61 años con stent coronario farmacoactivo hace 4 meses, en aspirina y ticagrelor. Se programa una EMR electiva de un LST de 35 mm en el colon derecho. ¿Conducta?",
+o:["Suspender ambos antiagregantes 7 días","Suspender ticagrelor 5 días y mantener aspirina sin consultar","Diferir la EMR hasta completar la doble antiagregación, en acuerdo con cardiología","Realizar la EMR con ambos antiagregantes"],
+c:2,
+e:"Stent farmacoactivo &lt; 12 meses es riesgo trombótico alto. Un procedimiento electivo de alto riesgo hemorrágico se difiere; si no se puede, se decide con cardiología mantener aspirina y suspender el P2Y12.",
+w:{0:"Suspender la aspirina con un stent reciente expone a trombosis del stent.",1:"Con stent reciente la suspensión del P2Y12 se decide con cardiología, no de forma unilateral.",3:"La EMR de 35 mm con doble antiagregación tiene alto riesgo de sangrado diferido."},
+p:"Stent convencional: el periodo de alto riesgo es el primer mes.",
+r:"BSG/ESGE 2021"},
+
+{id:"BA03",b:"BA",t:"Calidad y periprocedimiento",n:"F",md:"E",
+q:"¿Cuál es la tasa mínima de detección de adenomas (ADR) en colonoscopías de tamizaje según ACG/ASGE 2024?",
+o:["≥ 20 %","≥ 25 %","≥ 35 %","≥ 50 %"],
+c:2,
+e:"ACG/ASGE 2024 elevó la meta de ADR a ≥ 35 % global (≥ 40 % en hombres y ≥ 30 % en mujeres), además de detección de SSL ≥ 6 % y retiro ≥ 8 min.",
+w:{0:"Era el umbral antiguo para mujeres (2006).",1:"Fue la meta de ACG/ASGE 2015.",3:"No es un umbral de calidad publicado; es una meta aspiracional de algunos centros."},
+p:"Cada 1 % de aumento del ADR reduce ≈ 3 % el cáncer de intervalo.",
+r:"ACG/ASGE 2024"},
+
+{id:"BA04",b:"BA",t:"Calidad y periprocedimiento",n:"R",md:"X",
+q:"Mujer de 55 años en semaglutida semanal, sin síntomas digestivos, programada para EDA con sedación profunda con propofol. ¿Qué recomendación es más coherente con las guías?",
+o:["Ayuno de 6 h sin otras medidas","Dieta líquida las 24 h previas y considerar omitir la dosis semanal; si hay residuo, aspirar o diferir","Suspender semaglutida 3 meses","Contraindicar la EDA"],
+c:1,
+e:"Los GLP-1 aumentan el residuo gástrico. Las guías difieren (multisociedad 2024: continuar con dieta líquida 24 h; ACHED 2025: omitir una dosis; ESGE 2026: individualizar), pero todas aceptan dieta líquida previa y conducta ante residuo.",
+w:{0:"El ayuno estándar no basta para muchos pacientes con GLP-1 y sedación profunda.",2:"No hay fundamento para suspender meses; pierde el control metabólico.",3:"No es una contraindicación."},
+p:"La ecografía gástrica a pie de cama permite verificar el contenido gástrico.",
+r:"Multisociedad 2024 · ACHED 2025 · ESGE/ESGENA 2026"},
+
+{id:"BA05",b:"BA",t:"Calidad y periprocedimiento",n:"R",md:"E",
+q:"¿En cuál de estos procedimientos está indicada la profilaxis antibiótica?",
+o:["EDA con biopsias en un paciente con válvula protésica","Colonoscopía con polipectomía en un paciente con prótesis de cadera","Gastrostomía endoscópica percutánea","EDA diagnóstica en un paciente en diálisis peritoneal sin otros factores"],
+c:2,
+e:"La gastrostomía requiere profilaxis (cefazolina 1–2 g EV) porque reduce la infección del estoma. También se indica en cirróticos con hemorragia digestiva.",
+w:{0:"La profilaxis de endocarditis no se indica en la endoscopía de rutina.",1:"Las prótesis articulares no requieren profilaxis.",3:"En diálisis peritoneal algunas guías la sugieren antes de la colonoscopía, no de la EDA diagnóstica."},
+p:"Cirrosis con hemorragia: ceftriaxona 1 g/día hasta 7 días, independiente de la endoscopía.",
+r:"ASGE 2015 · Baveno VII"},
+
+/* ===================== Bloque 1 · Sedación y preparación ===================== */
+{id:"BA06",b:"BA",t:"Sedación y preparación",n:"R",md:"E",
+q:"Hombre de 84 años, 56 kg, ASA III, EDA diagnóstica con sedación convencional. ¿Esquema más adecuado?",
+o:["Midazolam 2 mg + fentanilo 100 µg de inicio","Midazolam 0,5 mg + fentanilo 25 µg; repetir solo tras esperar el pico","Propofol 1 mg/kg en bolo rápido","Midazolam 5 mg en dosis única"],
+c:1,
+e:"En el adulto mayor con comorbilidad se inicia con dosis bajas (midazolam 0,5–1 mg, fentanilo 25 µg) y se espera el pico (3–5 min) antes de repetir; techo habitual de midazolam ≈ 2–3 mg.",
+w:{0:"Son dosis de inicio para un adulto joven sin comorbilidad.",2:"En el adulto mayor el propofol se titula con 0,25–0,5 mg/kg y bolos lentos.",3:"Dosis única alta en el adulto mayor: sobresedación y depresión respiratoria."},
+p:"La causa habitual de sobresedación es repetir antes del pico.",
+r:"ESGE/ESGENA 2026 · ASGE 2018"},
+
+{id:"BA07",b:"BA",t:"Sedación y preparación",n:"F",md:"X",
+q:"Durante una colonoscopía con midazolam 4 mg y fentanilo 100 µg, la paciente tiene SatO₂ 84 % pese a oxígeno y estímulo. ¿Primer paso farmacológico tras asegurar la vía aérea?",
+o:["Flumazenil 1 mg en bolo","Naloxona 0,04–0,08 mg EV y repetir cada 2–3 min según respuesta","Naloxona 2 mg EV","Adrenalina 1 mg"],
+c:1,
+e:"Con depresión respiratoria por opioide + benzodiacepina se revierte primero el opioide titulando naloxona; flumazenil 0,2 mg si persiste. Observar ≥ 1–2 h por resedación.",
+w:{0:"El flumazenil se titula de a 0,2 mg; el bolo de 1 mg puede causar convulsiones en usuarios crónicos.",2:"Una dosis alta de naloxona produce dolor, hipertensión y edema pulmonar.",3:"No hay paro cardíaco."},
+p:"La vida media de los antagonistas es menor que la de los agonistas: riesgo de resedación.",
+r:"ASGE 2018 · ESGE/ESGENA 2026"},
+
+{id:"BA08",b:"BA",t:"Sedación y preparación",n:"R",md:"E",
+q:"Colonoscopía programada a las 09:00 en un paciente sin factores de riesgo. ¿Esquema de preparación recomendado por USMSTF 2025?",
+o:["PEG 4 L la tarde previa completa","PEG 2 L dividido: primera mitad la tarde previa, segunda 4–6 h antes, terminando ≥ 2 h antes","Enema evacuante la mañana del examen","Dieta líquida 3 días + PEG 4 L la tarde previa"],
+c:1,
+e:"Dosis dividida con la segunda fracción 4–6 h antes y término ≥ 2 h antes; PEG de bajo volumen preferido en el paciente sin riesgo; dieta restringida solo el día previo.",
+w:{0:"La dosis única la tarde previa empeora el colon derecho.",2:"El enema no prepara el colon proximal.",3:"La dieta prolongada no mejora la preparación y empeora la adherencia."},
+p:"Agregar simeticona ≥ 320 mg con la segunda dosis.",
+r:"USMSTF 2025"},
+
+{id:"BA09",b:"BA",t:"Sedación y preparación",n:"R",md:"X",
+q:"Boston: colon derecho 1, transverso 3, izquierdo 3 (total 7). Se resecaron 2 adenomas de 6 mm en el colon izquierdo. ¿Conducta?",
+o:["Intervalo de 7–10 años por los adenomas","Preparación inadecuada: repetir la colonoscopía en ≤ 1 año con régimen intensificado","Total ≥ 6: adecuada; intervalo habitual","Colonografía por TC en 5 años"],
+c:1,
+e:"La adecuación exige ≥ 2 en cada segmento. Un segmento con 1 invalida el intervalo: repetir con preparación intensificada (en general antes de 1 año).",
+w:{0:"El intervalo no aplica con preparación inadecuada.",2:"El total ≥ 6 no basta si un segmento tiene &lt; 2.",3:"No hay indicación de colonografía."},
+p:"Boston se puntúa después de lavar y aspirar.",
+r:"USMSTF 2025 · Lai 2009"},
+
+{id:"BA10",b:"BA",t:"Sedación y preparación",n:"F",md:"E",
+q:"¿Qué premedicación recomienda la ACHED antes de una EDA para mejorar la visibilidad de la mucosa?",
+o:["Butilbromuro de escopolamina EV","100 mL de agua con simeticona 100–200 mg y N-acetilcisteína 600 mg, 20–30 min antes","Metoclopramida 10 mg EV","Lavado con suero fisiológico durante el examen únicamente"],
+c:1,
+e:"Simeticona (antiespumante) + N-acetilcisteína (mucolítico) 20–30 min antes mejora la visibilidad y la detección de lesiones planas.",
+w:{0:"Reduce la peristalsis, pero no limpia la mucosa.",2:"Es procinético; se usa en hemorragia si no hay eritromicina.",3:"El lavado durante el examen consume tiempo y no reemplaza la premedicación."},
+p:"ESGE 2025 pide registrar una escala de limpieza gástrica validada en el informe.",
+r:"ACHED 2025 · ESGE UGI 2025"}
+];
+
+// Bloque 2 · Esófago
+const Q2 = [
+{id:"AL01",b:"AL",t:"Esófago",n:"R",md:"E",
+q:"Pirosis típica; EDA sin IBP muestra erosiones de 6 mm que no confluyen entre pliegues. ¿Cómo se clasifica y qué implica según Lyon 2.0?",
+o:["Los Ángeles A; requiere pH-metría","Los Ángeles B; evidencia concluyente de ERGE","Los Ángeles C; requiere control para descartar Barrett","Los Ángeles B; no concluyente"],
+c:1,
+e:"Erosión ≥ 5 mm sin confluencia = LA B. Lyon 2.0 considera LA B (además de C y D) evidencia concluyente de ERGE.",
+w:{0:"LA A son erosiones &lt; 5 mm.",2:"LA C exige confluencia entre pliegues.",3:"En Lyon 1.0 LA B era no concluyente; Lyon 2.0 lo cambió."},
+p:"LA A sigue siendo no concluyente: pH-metría sin IBP si hay duda.",
+r:"Lyon 2.0 (Gut 2024)"},
+
+{id:"AL02",b:"AL",t:"Esófago",n:"R",md:"X",
+q:"Lengüeta de mucosa columnar que se extiende 4 cm sobre la unión, con un segmento circunferencial de 1 cm. ¿Cómo se informa y qué biopsias corresponden?",
+o:["C4M1; biopsias al azar","C1M4; Seattle (4 cuadrantes cada 2 cm) más biopsias dirigidas a lesiones visibles","C1M4; una biopsia del segmento más largo","M4; sin biopsias si no hay lesión"],
+c:1,
+e:"C es la extensión circunferencial y M la máxima, ambas desde la unión. Protocolo de Seattle + biopsias dirigidas (en frasco aparte).",
+w:{0:"Invierte C y M.",2:"Una biopsia no excluye displasia (muestreo).",3:"El diagnóstico de Barrett exige metaplasia intestinal en la biopsia."},
+p:"La unión se define por el extremo proximal de los pliegues gástricos.",
+r:"ESGE 2023 · ACG 2022"},
+
+{id:"AL03",b:"AL",t:"Esófago",n:"R",md:"E",
+q:"Barrett C2M5 sin displasia en un hombre de 59 años sano. ¿Intervalo de vigilancia según ESGE 2023?",
+o:["1 año","3 años","5 años","No vigilar"],
+c:1,
+e:"ESGE 2023: M 1–3 cm cada 5 años; M 3–10 cm cada 3 años; ≥ 10 cm en centro experto. ACG 2022 también indica 3 años para ≥ 3 cm.",
+w:{0:"El intervalo anual es para displasia de bajo grado en vigilancia.",2:"Corresponde a M &lt; 3 cm.",3:"Barrett ≥ 1 cm con metaplasia intestinal se vigila si el paciente es candidato a tratamiento."},
+p:"Displasia indefinida: optimizar IBP y repetir a los 6 meses.",
+r:"ESGE 2023"},
+
+{id:"AL04",b:"AL",t:"Esófago",n:"F",md:"X",
+q:"Barrett C3M4 con displasia de bajo grado confirmada por un segundo patólogo experto, sin lesión visible. ¿Conducta preferida?",
+o:["Vigilancia en 3 años","Ablación por radiofrecuencia","Esofagectomía","Repetir biopsias en 5 años"],
+c:1,
+e:"La displasia de bajo grado confirmada tiene progresión relevante; ESGE y ACG prefieren la erradicación (radiofrecuencia). Alternativa: vigilancia a 6 y 12 meses y luego anual.",
+w:{0:"Intervalo para Barrett sin displasia.",2:"Desproporcionado sin cáncer invasor.",3:"Intervalo inadecuado para displasia."},
+p:"Si hay lesión visible, primero resección endoscópica, luego ablación del resto.",
+r:"ESGE 2023 · ACG 2022"},
+
+{id:"AL05",b:"AL",t:"Esófago",n:"R",md:"E",
+q:"Hombre de 28 años con impactación alimentaria. EDA: anillos, surcos longitudinales y exudados blanquecinos. ¿Qué biopsias corresponden?",
+o:["Ninguna: el aspecto es diagnóstico","Al menos 6 biopsias de esófago proximal y distal","2 biopsias de duodeno","Solo de las placas blanquecinas para descartar Candida"],
+c:1,
+e:"Sospecha de esofagitis eosinofílica (EREFS). Diagnóstico histológico: ≥ 15 eosinófilos por campo de gran aumento; ≥ 6 biopsias de ≥ 2 niveles, incluso con mucosa normal.",
+w:{0:"La endoscopía no hace el diagnóstico; hasta 10 % tiene mucosa normal.",2:"El duodeno se biopsia si hay sospecha de gastroenteritis eosinofílica, no por defecto.",3:"Los exudados son de eosinófilos; biopsiar solo ahí no basta."},
+p:"Documentar EREFS en todo paciente con disfagia (indicador ACG/ASGE 2025).",
+r:"Consenso EoE 2022 · ACG/ASGE 2025"},
+
+{id:"AL06",b:"AL",t:"Esófago",n:"R",md:"X",
+q:"Cirrótico Child B sin sangrado previo, EDA con várices esofágicas de 7 mm con marcas en látigo. ¿Profilaxis primaria preferida según Baveno VII?",
+o:["Ligadura cada 2 semanas hasta erradicar","Betabloqueador no selectivo, idealmente carvedilol","Nitratos","TIPS preventivo"],
+c:1,
+e:"Várices grandes con signos rojos tienen alto riesgo; Baveno VII prefiere betabloqueador no selectivo (carvedilol), que además previene descompensación. Ligadura si hay contraindicación o intolerancia.",
+w:{0:"Alternativa válida, pero no la preferida en Baveno VII.",2:"Los nitratos no se usan en profilaxis.",3:"El TIPS preventivo es para sangrado agudo de alto riesgo."},
+p:"Con carvedilol no se requiere EDA de control para várices.",
+r:"Baveno VII"},
+
+{id:"AL07",b:"AL",t:"Esófago",n:"F",md:"E",
+q:"Ingesta accidental de soda cáustica hace 12 h. EDA: úlceras circunferenciales profundas con placas blanquecinas en el esófago medio, sin necrosis. ¿Grado de Zargar e implicancia?",
+o:["1: alta","2a: bajo riesgo de estenosis","2b: alto riesgo de estenosis","3b: necrosis extensa, cirugía"],
+c:2,
+e:"Úlceras profundas o circunferenciales = Zargar 2b, con riesgo de estenosis &gt; 70 %. 3 implica necrosis (3a focal, 3b extensa).",
+w:{0:"Grado 1 es edema e hiperemia.",1:"2a son úlceras superficiales no circunferenciales.",3:"No hay necrosis descrita."},
+p:"La EDA se realiza idealmente en las primeras 12–48 h.",
+r:"Zargar 1991"},
+
+{id:"AL08",b:"AL",t:"Esófago",n:"R",md:"X",
+q:"Hernia hiatal: el pinzamiento diafragmático está a 39 cm y la unión escamocolumnar y gastroesofágica a 36 cm. En retroflexión, la válvula no abraza el endoscopio y se ve la mucosa herniada. ¿Descripción correcta?",
+o:["Hernia de 3 cm, Hill IV","Hernia de 3 cm, Hill II","Sin hernia, Hill I","Hernia de 39 cm"],
+c:0,
+e:"Distancia entre pinzamiento y unión: 3 cm. Hill IV: sin pliegue valvular, hiato abierto con mucosa herniada.",
+w:{1:"Hill II tiene pliegue presente que se abre con la respiración.",2:"La separación de 3 cm define hernia.",3:"Confunde distancia desde arcada con tamaño."},
+p:"Medir con insuflación moderada: la sobredistensión agranda la hernia.",
+r:"Hill 1996 · Lyon 2.0"}
+];
+
+// Bloque 3 · Estómago
+const Q3 = [
+{id:"AL09",b:"AL",t:"Estómago",n:"R",md:"E",
+q:"Mujer de 52 años, EDA por dispepsia. Según ACHED 2025, ¿qué protocolo de biopsias corresponde aunque la mucosa se vea normal?",
+o:["Ninguno si la mucosa es normal","Sydney: 2 antro, 1 incisura, 2 cuerpo (en frascos separados por región)","Una biopsia de antro para test de ureasa","4 biopsias de cuerpo para gastritis autoinmune"],
+c:1,
+e:"ACHED 2025 recomienda Sydney en EDA de personas ≥ 40 años (alta incidencia de cáncer gástrico en Chile) para H. pylori y estadificación OLGA/OLGIM.",
+w:{0:"La mucosa normal no excluye atrofia o metaplasia intestinal.",2:"Detecta H. pylori pero no estadifica.",3:"Incompleto: falta el antro e incisura para OLGA/OLGIM."},
+p:"Frasco 1: antro e incisura; frasco 2: cuerpo (MAPS III).",
+r:"ACHED 2025 · MAPS III"},
+
+{id:"AL10",b:"AL",t:"Estómago",n:"R",md:"X",
+q:"OLGIM III, H. pylori erradicado, sin displasia. ¿Intervalo según ACHED 2025 y según MAPS III?",
+o:["ACHED 3 años; MAPS 3 años","ACHED 2 años; MAPS 3 años","ACHED 4 años; MAPS 5 años","Ambas: no vigilar"],
+c:1,
+e:"ACHED 2025 acorta a 2 años el grupo de alto riesgo (OLGA/OLGIM III–IV, Kimura ≥ C3 o EGGIM &gt; 4) por la alta incidencia local; MAPS III indica 3 años.",
+w:{0:"ACHED es más estricta que MAPS III.",2:"El intervalo de 4 años de ACHED es para OLGA/OLGIM II.",3:"La atrofia extensa siempre se vigila."},
+p:"Gastritis autoinmune sin otros factores: cada 4 años (ACHED).",
+r:"ACHED 2025 · MAPS III 2025"},
+
+{id:"AL11",b:"AL",t:"Estómago",n:"R",md:"E",
+q:"OLGIM I con metaplasia completa limitada al antro, H. pylori erradicado, sin antecedentes familiares. ¿Conducta?",
+o:["Vigilancia cada 2 años","Vigilancia cada 4 años","No vigilar","Resección endoscópica"],
+c:2,
+e:"ACHED 2025 (recomendación 4.3): la atrofia o metaplasia leve, completa y antral (OLGA/OLGIM I) sin factores adicionales no requiere vigilancia.",
+w:{0:"Intervalo del alto riesgo.",1:"Intervalo de OLGA/OLGIM II.",3:"No hay lesión que resecar."},
+p:"Factores que cambian la conducta: familiar de 1.er grado, metaplasia incompleta, H. pylori persistente.",
+r:"ACHED 2025"},
+
+{id:"AL12",b:"AL",t:"Estómago",n:"F",md:"X",
+q:"En la EDA, el borde atrófico sobrepasa el cardias y se extiende por la curvatura mayor del cuerpo. ¿Clasificación de Kimura-Takemoto y significado?",
+o:["C1: atrofia leve","C3: atrofia cerrada moderada","O3: atrofia abierta extensa, alto riesgo","Sin atrofia"],
+c:2,
+e:"Tipo O (abierto): el borde sobrepasa el cardias; O3 cuando compromete la curvatura mayor. Kimura ≥ C3 (incluido O) es endoscopía de alto riesgo en ACHED 2025.",
+w:{0:"C1 limita al antro.",1:"En C3 el borde no sobrepasa el cardias.",3:"Describe atrofia extensa."},
+p:"La ausencia de RAC en el cuerpo sugiere gastritis por H. pylori.",
+r:"Kimura-Takemoto 1969 · ACHED 2025"},
+
+{id:"AL13",b:"AL",t:"Estómago",n:"R",md:"E",
+q:"Lesión de 15 mm en el antro, levemente deprimida (0-IIc), con patrón microvascular irregular y línea de demarcación en magnificación con NBI. Biopsia: adenocarcinoma bien diferenciado. ¿Tratamiento preferido?",
+o:["Gastrectomía subtotal","Disección endoscópica submucosa (ESD)","Mucosectomía fragmentada","Erradicar H. pylori y controlar en 1 año"],
+c:1,
+e:"Adenocarcinoma diferenciado intramucoso sin úlcera de cualquier tamaño (o ≤ 30 mm con úlcera) es indicación estándar de ESD, que permite resección en bloque y evaluación histológica.",
+w:{0:"La cirugía se reserva para resección no curativa o invasión profunda.",2:"La fragmentación impide evaluar márgenes en un cáncer.",3:"Es un cáncer: no se observa."},
+p:"MESDA-G: línea de demarcación + patrón irregular = cáncer.",
+r:"MAPS III · JGES 2020 · ACHED 2025"},
+
+{id:"AL14",b:"AL",t:"Estómago",n:"F",md:"X",
+q:"Tras ESD de un cáncer gástrico: diferenciado, 25 mm, intramucoso, sin úlcera, márgenes negativos, sin invasión linfovascular. ¿Categoría y seguimiento?",
+o:["Resección curativa (eCura A); EDA anual","Curativa limitada; cirugía","No curativa; gastrectomía","Curativa; sin seguimiento"],
+c:0,
+e:"Cumple criterios de resección curativa (eCura A). Seguimiento endoscópico por riesgo de lesiones metacrónicas: ACHED 3–6 meses y luego anual.",
+w:{1:"No hay criterios de no curativa.",2:"La gastrectomía no aporta en eCura A.",3:"El riesgo metacrónico exige vigilancia."},
+p:"Erradicar H. pylori tras la resección reduce el cáncer metacrónico.",
+r:"MAPS III · JGES 2020"},
+
+{id:"AL15",b:"AL",t:"Estómago",n:"R",md:"E",
+q:"Úlcera gástrica de 2 cm en el cuerpo con bordes elevados. ¿Conducta endoscópica?",
+o:["Sin biopsias si el paciente usa AINE","Biopsias del borde y fondo (≥ 4–6) y control endoscópico tras tratamiento","Una biopsia del centro","Biopsias solo si no cicatriza"],
+c:1,
+e:"Toda úlcera gástrica se biopsia (múltiples, del borde y fondo) y se controla tras 8–12 semanas de IBP con nueva biopsia si persiste.",
+w:{0:"El AINE no excluye malignidad.",2:"El centro necrótico tiene bajo rendimiento.",3:"Retrasa el diagnóstico de un cáncer."},
+p:"Sakita: A (activa), H (en curación), S (cicatriz).",
+r:"ACG 2024 · ESGE"},
+
+{id:"AL16",b:"AL",t:"Estómago",n:"F",md:"X",
+q:"Cirrótico con anemia ferropénica. EDA: manchas rojas en bandas radiadas desde el píloro, sin mosaico en el cuerpo. ¿Diagnóstico y tratamiento?",
+o:["Gastropatía hipertensiva; betabloqueador","Ectasia vascular antral (GAVE); terapia térmica (APC) o ligadura","Gastritis por H. pylori; erradicación","Várices gástricas IGV2"],
+c:1,
+e:"Estrías rojas antrales en patrón de 'sandía' = GAVE. No responde a betabloqueador ni a TIPS; se trata con APC, ligadura o radiofrecuencia.",
+w:{0:"La gastropatía hipertensiva es mosaico en el cuerpo y fondo.",2:"El patrón es vascular.",3:"Las várices son cordones venosos."},
+p:"GAVE se asocia a cirrosis, esclerosis sistémica y ERC.",
+r:"Revisión AGA 2022"}
+];
+
+// Bloque 4 · Duodeno y hemorragia alta
+const Q4 = [
+{id:"AL17",b:"AL",t:"Duodeno y hemorragia alta",n:"R",md:"E",
+q:"Hombre de 34 años con melena aislada, Hb 14,5 g/dL, BUN 14 mg/dL, PAS 130 mmHg, FC 82 lpm, sin comorbilidades. ¿Conducta?",
+o:["Hospitalizar y EDA urgente","Glasgow-Blatchford 1: alta con EDA ambulatoria","Transfundir y EDA en 6 h","Angio-TC"],
+c:1,
+e:"Melena = 1 punto; el resto 0. GBS ≤ 1 identifica pacientes de muy bajo riesgo que pueden manejarse de forma ambulatoria.",
+w:{0:"No tiene criterios de riesgo.",2:"No hay indicación de transfusión.",3:"La angio-TC es para hemorragia activa inestable."},
+p:"Convertir BUN a urea en mmol/L: × 0,357.",
+r:"ESGE 2026 · ACG 2021"},
+
+{id:"AL18",b:"AL",t:"Duodeno y hemorragia alta",n:"R",md:"X",
+q:"Úlcera duodenal con un vaso visible no sangrante. ¿Forrest y tratamiento?",
+o:["Ib; IBP solamente","IIa; terapia endoscópica (térmica o clips, sola o combinada con adrenalina)","IIb; observar","III; alta"],
+c:1,
+e:"Vaso visible = Forrest IIa, riesgo de resangrado ≈ 40–50 % sin tratamiento; requiere terapia endoscópica. La adrenalina nunca va sola.",
+w:{0:"Ib es sangrado en napa.",2:"IIb es coágulo adherido.",3:"III es base limpia."},
+p:"Tras la terapia: IBP en altas dosis por 72 h.",
+r:"ESGE 2026"},
+
+{id:"AL19",b:"AL",t:"Duodeno y hemorragia alta",n:"F",md:"E",
+q:"Según ESGE 2026, ¿cuál es el rol del clip sobre el endoscopio (OTSC) en la úlcera con sangrado activo?",
+o:["Solo como rescate tras falla de dos sesiones","Puede usarse como terapia de primera línea en monoterapia en sangrado Forrest Ia/Ib","Contraindicado en el duodeno","Solo en úlceras &lt; 5 mm"],
+c:1,
+e:"ESGE 2026 incorporó el OTSC como opción de primera línea en monoterapia en úlceras con sangrado activo, además de su rol de rescate.",
+w:{0:"Era la indicación clásica; ESGE 2026 la amplió.",2:"Se usa en duodeno y estómago.",3:"Es útil en úlceras grandes o de base fibrosa."},
+p:"Recurrencia tras terapia: segunda EDA; si falla, embolización transarterial.",
+r:"ESGE 2026"},
+
+{id:"AL20",b:"AL",t:"Duodeno y hemorragia alta",n:"R",md:"X",
+q:"Hemorragia alta en paciente estable hemodinámicamente tras volumen, GBS 9. ¿Momento óptimo de la EDA según ESGE 2026?",
+o:["En la primera hora","Dentro de 24 h, tras la reanimación (no antes de 6–12 h salvo inestabilidad)","Electiva en 72 h","Solo si hay resangrado"],
+c:1,
+e:"La EDA muy precoz no mejora la mortalidad en el paciente estabilizado (Lau, NEJM 2020); ESGE recomienda dentro de 24 h tras la reanimación.",
+w:{0:"Reservado al paciente que no se estabiliza.",2:"Retraso no justificado.",3:"Todo GBS &gt; 1 requiere EDA en la hospitalización."},
+p:"Eritromicina 250 mg EV 30–120 min antes mejora la visibilidad.",
+r:"ESGE 2026 · Lau 2020"},
+
+{id:"AL21",b:"AL",t:"Duodeno y hemorragia alta",n:"R",md:"E",
+q:"Cirrótico Child C 11 con hemorragia variceal esofágica tratada con ligadura y octreotide. ¿Qué medida reduce la mortalidad?",
+o:["Repetir la ligadura a las 24 h","TIPS preventivo en las primeras 72 h","Esclerosis con etanolamina","Balón de Sengstaken profiláctico"],
+c:1,
+e:"Baveno VII: TIPS preventivo (≤ 72 h, idealmente ≤ 24 h) en Child C 10–13 o Child B &gt; 7 con sangrado activo en la EDA.",
+w:{0:"La segunda ligadura no se programa a las 24 h.",2:"La esclerosis es inferior a la ligadura.",3:"El balón es un puente en hemorragia refractaria."},
+p:"Ceftriaxona 1 g/día hasta 7 días en todo cirrótico con hemorragia.",
+r:"Baveno VII"},
+
+{id:"AL22",b:"AL",t:"Duodeno y hemorragia alta",n:"F",md:"X",
+q:"Paciente con poliposis adenomatosa familiar: 12 adenomas duodenales, el mayor de 8 mm, tubulovellosos, displasia de bajo grado. ¿Spigelman e intervalo?",
+o:["Estadio II (6 puntos), EDA en 3 años","Estadio III (7 puntos), EDA en 1–2 años","Estadio IV, cirugía","Estadio I, 5 años"],
+c:1,
+e:"Número 5–20 = 2; tamaño 5–10 mm = 2; tubulovelloso = 2; bajo grado = 1. Total 7 = estadio III: vigilancia cada 1–2 años y resección de los mayores.",
+w:{0:"Suma 7, no 6.",2:"Estadio IV exige 9–12 puntos.",3:"Estadio I es 1–4 puntos."},
+p:"Examinar la papila con visión lateral (duodenoscopio o cap).",
+r:"Spigelman 1989 · ESGE 2019"},
+
+{id:"AL23",b:"AL",t:"Duodeno y hemorragia alta",n:"R",md:"E",
+q:"Sospecha de enfermedad celíaca con anticuerpos antitransglutaminasa positivos. ¿Cómo biopsiar el duodeno?",
+o:["2 biopsias de la segunda porción","≥ 4 de la segunda porción y 1–2 del bulbo","Solo del bulbo","No biopsiar si los anticuerpos son &gt; 10 × LSN en el adulto"],
+c:1,
+e:"Al menos 4 biopsias de la segunda porción y 1–2 del bulbo (atrofia en parche). La clasificación de Marsh-Oberhuber describe la histología.",
+w:{0:"Insuficiente por la distribución en parche.",2:"El bulbo solo puede omitir atrofia distal.",3:"En el adulto la biopsia sigue siendo estándar en la mayoría de las guías."},
+p:"Biopsiar con dieta con gluten.",
+r:"ESPCG · ACG 2023"},
+
+{id:"AL24",b:"AL",t:"Duodeno y hemorragia alta",n:"R",md:"X",
+q:"Úlcera gástrica con coágulo adherido que no se desprende con lavado. ¿Conducta según ESGE 2026?",
+o:["Dejar el coágulo y dar IBP","Intentar retirarlo (lavado, asa fría) y tratar el estigma subyacente","Cirugía","Embolización"],
+c:1,
+e:"Forrest IIb: se recomienda remover el coágulo y tratar el estigma de alto riesgo subyacente.",
+w:{0:"Era una opción aceptada antes; ESGE 2026 favorece remover.",2:"No hay indicación quirúrgica.",3:"Se reserva para resangrado tras terapia endoscópica."},
+p:"La adrenalina previa a la remoción reduce el sangrado al retirar el coágulo.",
+r:"ESGE 2026"}
+];
+
+// Bloque 5 · Intestino delgado y cápsula
+const Q5 = [
+{id:"ID01",b:"ID",t:"Intestino delgado y cápsula",n:"R",md:"E",
+q:"Mujer de 72 años con anemia ferropénica y melena recurrente; EDA y colonoscopía de calidad negativas. ¿Siguiente estudio?",
+o:["Repetir colonoscopía","Cápsula endoscópica, idealmente dentro de 14 días del sangrado","Enteroscopía de doble balón directa sin estudio previo","Tránsito intestinal baritado"],
+c:1,
+e:"Sangrado de intestino delgado sospechado: cápsula como primera línea; el rendimiento es mayor cuanto más cerca del episodio. Antes, considerar second-look si la EDA fue de baja calidad.",
+w:{0:"Solo si la primera fue incompleta o de mala preparación.",2:"Se prefiere guiarla por la cápsula (vía y objetivo).",3:"Bajo rendimiento para lesiones vasculares."},
+p:"Lesiones que se omiten en la EDA: Cameron, Dieulafoy, GAVE.",
+r:"ESGE 2022 · ACG 2023"},
+
+{id:"ID02",b:"ID",t:"Intestino delgado y cápsula",n:"R",md:"X",
+q:"Paciente con Crohn de 15 años, dolor posprandial y distensión, en AINE por artrosis. Se solicita cápsula. ¿Qué hacer antes?",
+o:["Nada: la cápsula es inocua","Cápsula de permeabilidad o enterorresonancia para descartar estenosis","Colonoscopía con ileoscopía obligatoria","Suspender el AINE 24 h"],
+c:1,
+e:"Crohn estenosante, AINE y síntomas obstructivos aumentan el riesgo de retención (&gt; 2 semanas). Confirmar permeabilidad con cápsula de permeabilidad o imagen.",
+w:{0:"La retención puede llegar al 5–13 % en Crohn establecido.",2:"No evalúa el delgado proximal.",3:"No modifica una estenosis."},
+p:"La retención asintomática puede manejarse con observación, enteroscopía o cirugía.",
+r:"ESGE 2022"},
+
+{id:"ID03",b:"ID",t:"Intestino delgado y cápsula",n:"F",md:"E",
+q:"La cápsula muestra angiectasias múltiples en el yeyuno proximal (lesión P2 de Saurin). ¿Cómo se elige la vía de enteroscopía?",
+o:["Siempre retrógrada","Según el tiempo de tránsito: si la lesión está en los primeros 2/3, anterógrada","Siempre por cirugía","Repetir la cápsula"],
+c:1,
+e:"El tiempo de la lesión respecto al tránsito total por el delgado orienta la vía: proximal (≤ 2/3) anterógrada, distal retrógrada.",
+w:{0:"Las lesiones proximales se alcanzan por vía oral.",2:"La enteroscopía intraoperatoria es el último recurso.",3:"El hallazgo ya es significativo."},
+p:"Saurin P0 sin potencial, P1 incierto, P2 alto potencial de sangrado.",
+r:"ESGE 2022 · Saurin 2003"},
+
+{id:"ID04",b:"ID",t:"Intestino delgado y cápsula",n:"R",md:"X",
+q:"Hombre de 78 años con estenosis aórtica grave y sangrado digestivo oculto recurrente por angiectasias del delgado. ¿Qué medida tiene mayor impacto a largo plazo?",
+o:["Sesiones repetidas de APC","Recambio valvular aórtico","Octreotide de por vida","Suspender toda la terapia antitrombótica indefinidamente"],
+c:1,
+e:"Síndrome de Heyde: el estrés de cizallamiento degrada el factor de von Willebrand de alto peso molecular. Corregir la valvulopatía reduce el resangrado.",
+w:{0:"Útil, pero con recurrencia alta.",2:"Opción en refractarios, no la de mayor impacto.",3:"Puede no ser posible y no trata la causa."},
+p:"Medir multímeros de von Willebrand si hay duda.",
+r:"Revisión Heyde · ESGE 2022"},
+
+{id:"ID05",b:"ID",t:"Intestino delgado y cápsula",n:"F",md:"E",
+q:"Cápsula en sospecha de Crohn del delgado con índice de Lewis de 620. ¿Interpretación?",
+o:["Normal o cambios no significativos","Inflamación leve","Inflamación moderada a grave","No interpretable"],
+c:1,
+e:"Lewis: &lt; 135 normal o no significativo; 135–790 leve; ≥ 790 moderado a grave.",
+w:{0:"Corte &lt; 135.",2:"Corte ≥ 790.",3:"El índice es interpretable."},
+p:"Integrar con calprotectina, enterorresonancia e histología.",
+r:"Gralnek 2008"},
+
+{id:"ID06",b:"ID",t:"Intestino delgado y cápsula",n:"R",md:"E",
+q:"Lesión vascular pulsátil sin dilatación venosa en el yeyuno en la enteroscopía. ¿Tipo de Yano-Yamamoto y tratamiento?",
+o:["1a; APC","2a o 2b (Dieulafoy); clips o terapia mecánica","3 (malformación venosa); APC","4; observación"],
+c:1,
+e:"Tipo 2 = lesión de Dieulafoy (arterial, pulsátil o puntiforme); se trata con clips o métodos mecánicos, no solo térmicos.",
+w:{0:"Tipo 1 son angiectasias (venosas), aptas para APC.",2:"Tipo 3 es malformación arteriovenosa.",3:"Tipo 4 es inclasificable."},
+p:"Marcar con tatuaje para facilitar la cirugía si falla la terapia endoscópica.",
+r:"Yano 2008 · ESGE 2022"}
+];
+
+// Bloques 6–7 · Pólipos, resección, vigilancia, EII y hemorragia baja
+const Q6 = [
+/* ===================== Bloque 6 · Pólipos y resección ===================== */
+{id:"CO01",b:"CO",t:"Pólipos y resección",n:"R",md:"E",
+q:"Pólipo sésil de 7 mm en el colon transverso. ¿Técnica de resección recomendada por ESGE 2024?",
+o:["Pinza fría","Asa fría","Asa caliente con inyección submucosa","Biopsia y control"],
+c:1,
+e:"Para pólipos de 4–9 mm (y preferentemente hasta 19 mm no pediculados), el asa fría logra resección completa con menos sangrado diferido y perforación.",
+w:{0:"La pinza fría deja tejido residual en lesiones &gt; 3 mm.",2:"Innecesaria; aumenta el riesgo térmico.",3:"Debe resecarse en el mismo acto."},
+p:"Resecar con un margen de 1–2 mm de mucosa sana.",
+r:"ESGE 2024"},
+
+{id:"CO02",b:"CO",t:"Pólipos y resección",n:"R",md:"X",
+q:"Lesión plana de 30 mm en el ciego, granular homogénea (LST-G-H), NICE 2, sin áreas deprimidas. ¿Conducta?",
+o:["Biopsiar y derivar a cirugía","EMR (en bloque o fragmentada) con tratamiento térmico de los márgenes","Asa fría en un fragmento","Observación"],
+c:1,
+e:"LST-G homogéneo tiene bajo riesgo de invasión submucosa; la EMR es adecuada. Tratar los márgenes (snare tip soft coagulation) reduce la recurrencia.",
+w:{0:"La cirugía es para sospecha de invasión profunda.",2:"Lesión de 30 mm no se reseca en un fragmento con asa fría en un adenoma convencional.",3:"Es un adenoma avanzado."},
+p:"Control a los 6 meses (USMSTF) o 3–6 meses (ESGE) tras resección fragmentada ≥ 20 mm.",
+r:"ESGE 2024"},
+
+{id:"CO03",b:"CO",t:"Pólipos y resección",n:"F",md:"E",
+q:"En NBI con magnificación, una lesión muestra áreas avasculares y vasos gruesos interrumpidos, con superficie amorfa. ¿Clasificación JNET y conducta?",
+o:["JNET 2A; asa fría","JNET 2B; EMR","JNET 3; no resecar endoscópicamente: biopsia, tatuaje y cirugía","JNET 1; dejar"],
+c:2,
+e:"JNET 3 predice invasión submucosa profunda: la resección endoscópica no es curativa.",
+w:{0:"2A es adenoma de bajo grado.",1:"2B es displasia de alto grado o invasión superficial; considerar ESD.",3:"Tipo 1 es hiperplásico o SSL."},
+p:"NICE 3 equivale a invasión profunda.",
+r:"JNET 2016 · ESGE 2024"},
+
+{id:"CO04",b:"CO",t:"Pólipos y resección",n:"R",md:"X",
+q:"Polipectomía de un pólipo pediculado de 20 mm. Histología: adenocarcinoma bien diferenciado que invade el tallo (Haggitt 2), sin invasión linfovascular, margen 2 mm. ¿Conducta?",
+o:["Colectomía","Resección curativa: vigilancia endoscópica","Radioterapia","Repetir resección"],
+c:1,
+e:"pT1 de bajo riesgo (bien o moderadamente diferenciado, sin invasión linfovascular, budding bajo, margen ≥ 1 mm) en lesión pediculada con Haggitt ≤ 3: curativa.",
+w:{0:"Sin factores de riesgo, la cirugía no aporta.",2:"No hay indicación.",3:"La resección fue completa."},
+p:"Haggitt 4 equivale a invasión submucosa en lesión sésil.",
+r:"ESGE 2024 · Haggitt 1985"},
+
+{id:"CO05",b:"CO",t:"Pólipos y resección",n:"R",md:"E",
+q:"Lesión de 12 mm en el colon derecho, pálida, con capa mucosa, bordes indefinidos y puntos negros en criptas (WASP). ¿Diagnóstico y técnica?",
+o:["Hiperplásico; no resecar","Lesión serrada sésil; asa fría (incluso fragmentada)","Adenoma convencional; asa caliente","Cáncer; cirugía"],
+c:1,
+e:"Hallazgos de SSL; las lesiones serradas sin displasia se resecan de forma segura con asa fría, incluso fragmentada.",
+w:{0:"Toda lesión serrada proximal ≥ 10 mm se reseca.",2:"El asa caliente aumenta el riesgo sin beneficio en SSL.",3:"No hay signos de invasión."},
+p:"Detección de SSL ≥ 6 % es indicador de calidad.",
+r:"ESGE 2024 · WASP"},
+
+/* ===================== Bloque 7 · Vigilancia, EII y hemorragia baja ===================== */
+{id:"CO06",b:"CO",t:"Vigilancia, EII y hemorragia baja",n:"R",md:"E",
+q:"Colonoscopía de calidad con 3 adenomas tubulares de 4–6 mm. ¿Intervalo según USMSTF 2020 y ESGE 2020?",
+o:["USMSTF 3–5 años; ESGE volver al tamizaje","Ambas 3 años","Ambas 10 años","USMSTF 10 años; ESGE 5 años"],
+c:0,
+e:"USMSTF 2020: 3–4 adenomas &lt; 10 mm, 3–5 años. ESGE 2020 considera de bajo riesgo hasta 4 adenomas &lt; 10 mm: vuelve al tamizaje.",
+w:{1:"3 años en ambas solo con 5 o más adenomas, ≥ 10 mm o displasia de alto grado.",2:"10 años es colonoscopía normal (USMSTF).",3:"No corresponde a ninguna guía."},
+p:"ESGE no cuenta el componente velloso como criterio de alto riesgo.",
+r:"USMSTF 2020 · ESGE 2020"},
+
+{id:"CO07",b:"CO",t:"Vigilancia, EII y hemorragia baja",n:"R",md:"X",
+q:"SSL de 15 mm sin displasia resecada completamente. ¿Intervalo?",
+o:["10 años","5 años","3 años en ambas guías","6 meses"],
+c:2,
+e:"SSL ≥ 10 mm, con displasia o adenoma serrado tradicional: 3 años en USMSTF 2020 y ESGE 2020.",
+w:{0:"Corresponde a hiperplásicos pequeños.",1:"Corresponde a 1–2 SSL &lt; 10 mm (USMSTF 5–10 años).",3:"Solo tras resección fragmentada ≥ 20 mm."},
+p:"Fotografiar la cicatriz y documentar la resección completa.",
+r:"USMSTF 2020 · ESGE 2020"},
+
+{id:"CO08",b:"CO",t:"Vigilancia, EII y hemorragia baja",n:"F",md:"E",
+q:"Colitis ulcerosa extensa de 9 años con colangitis esclerosante primaria. ¿Vigilancia de displasia?",
+o:["Cada 5 años con biopsias aleatorias","Anual con cromoendoscopía y biopsias dirigidas (± aleatorias)","Cada 3 años","Iniciar a los 15 años"],
+c:1,
+e:"La colangitis esclerosante es de alto riesgo: vigilancia anual desde el diagnóstico. En colangitis se mantienen biopsias aleatorias además de las dirigidas.",
+w:{0:"Intervalo de bajo riesgo.",2:"Riesgo intermedio.",3:"Con colangitis se inicia al diagnóstico."},
+p:"Displasia invisible: repetir por experto con cromoendoscopía.",
+r:"BSG 2019 · ECCO 2023"},
+
+{id:"CO09",b:"CO",t:"Vigilancia, EII y hemorragia baja",n:"R",md:"X",
+q:"Hematoquecia en paciente de 76 años, PAS 86 mmHg y FC 118 lpm pese a 1 L de cristaloides. Aspirado y EDA sin fuente alta. ¿Siguiente paso?",
+o:["Colonoscopía urgente sin preparación","Angio-TC y embolización si hay extravasación","Cápsula","Observación con transfusión"],
+c:1,
+e:"Hemorragia baja con inestabilidad (índice de shock &gt; 1): angio-TC para localizar y embolización.",
+w:{0:"Bajo rendimiento sin preparación y paciente inestable.",2:"No es un estudio de urgencia.",3:"Un paciente inestable requiere localizar la fuente."},
+p:"En el estable, la colonoscopía urgente (&lt; 24 h) no mejora resultados.",
+r:"ACG 2023 · BSG 2019"},
+
+{id:"CO10",b:"CO",t:"Vigilancia, EII y hemorragia baja",n:"R",md:"E",
+q:"Colitis ulcerosa con eritema, ausencia de patrón vascular, friabilidad y erosiones, sin sangrado espontáneo ni úlceras. ¿Mayo endoscópico?",
+o:["0","1","2","3"],
+c:2,
+e:"Mayo 2: eritema marcado, sin patrón vascular, friabilidad, erosiones. Mayo 3: sangrado espontáneo y úlceras.",
+w:{0:"Mayo 0 es mucosa normal o inactiva.",1:"Mayo 1 tiene friabilidad leve, sin erosiones.",3:"Exige sangrado espontáneo o úlceras."},
+p:"La meta es curación endoscópica (Mayo 0, aceptable ≤ 1).",
+r:"Schroeder 1987 · STRIDE-II"}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+const SNAP="<!doctype html>\n"+document.documentElement.outerHTML;
+const ALL=[...Q1,...Q2,...Q3,...Q4,...Q5,...Q6].map(q=>({...q,mode:q.md||"E",m:q.m||""}));
+const byId=Object.fromEntries(ALL.map(q=>[q.id,q]));
+const BL={BA:"Bases del procedimiento",AL:"Tubo digestivo alto",ID:"Intestino delgado",CO:"Colon y recto"};
+const BS={BA:"Bases",AL:"Alto",ID:"Delgado",CO:"Colon"};
+const BSEG=[["all","Todos"],["BA","Bases"],["AL","Alto"],["ID","Delgado"],["CO","Colon"]];
+const NV={R:"Residente",F:"Fellow",S:"Staff"};
+const LET="ABCDE";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- almacenamiento: este navegador + nube (Google Sheets) ---------- */
+const KEY="quizEndoscopia_2026";
+const CLOUD_DEF={api:"",token:"endoscopia-2026"};
+const CLOUD=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("quizEndoscopia_cloud")||"{}")}catch(e){}
+  const api=o.api||CLOUD_DEF.api, tk=o.token||CLOUD_DEF.token;return {api:api.startsWith("http")?api:"",tokens:[tk],token:tk,id:"quizEndoscopia_2026"}})();
+let tokenReady=null;         // se resuelve cuando se sabe qué clave acepta el script
+let booting=true;            // durante la carga no se marca cambio ni se envía a la nube
+const LOG=[];                // respuestas pendientes de enviar a la hoja "respuestas"
+let pushTimer=null,dirty=false;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function writeLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function save(){
+  if(!booting){DB._t=Date.now();dirty=true;clearTimeout(pushTimer);pushTimer=setTimeout(pushCloud,1500);}
+  writeLocal();
+}
+function setSync(st,txt){const el=document.getElementById("syncState");if(!el)return;el.className="sync "+st;el.textContent=txt;el.title=st==="err"?"Motivo: "+syncWhy:"Estado de guardado";
+  const p=document.getElementById("syncNote");if(p)p.textContent=syncNote();}
+let lastSync=null,syncErr=false,syncWhy="";
+function syncNote(){if(!CLOUD.api)return "Sin conexión configurada con Google Sheets: el progreso se guarda solo en este navegador. Pegue abajo la URL del Apps Script para sincronizar entre dispositivos.";return syncErr?`Sin conexión con la nube (${syncWhy||"error desconocido"}): el progreso queda en este navegador y se sincroniza al volver la conexión.`:lastSync?`Progreso sincronizado con Google Sheets (${lastSync.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"})}): lo retomas desde cualquier dispositivo.`:"Conectando con la nube…"}
+async function readJSON(r){const t=await r.text();try{return JSON.parse(t)}catch(e){
+  const m=t.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,140);throw new Error("Google respondió una página en vez de datos: "+m)}}
+async function resolveToken(){
+  for(const t of CLOUD.tokens){
+    const r=await fetch(`${CLOUD.api}?action=load&quizId=${encodeURIComponent(CLOUD.id)}&token=${encodeURIComponent(t)}`);
+    const d=await readJSON(r);
+    if(d.ok){CLOUD.token=t;return d;}
+    if(d.error!=="token inválido")throw new Error(d.error);
+  }
+  throw new Error("token inválido (la clave del script no coincide con la del quiz)");
+}
+async function pushCloud(){
+  clearTimeout(pushTimer);pushTimer=null;
+  if(!CLOUD.api){dirty=false;LOG.length=0;return;}
+  if(tokenReady)try{await tokenReady}catch(e){}
+  if(!dirty&&!LOG.length)return;
+  const lote=LOG.splice(0);dirty=false;
+  try{
+    const r=await fetch(CLOUD.api,{method:"POST",body:JSON.stringify({token:CLOUD.token,action:"save",quizId:CLOUD.id,estado:DB,respuestas:lote})});
+    const d=await readJSON(r);if(!d.ok)throw new Error(d.error);
+    lastSync=new Date();syncErr=false;setSync("ok","☁ guardado");
+  }catch(e){LOG.unshift(...lote);dirty=true;syncErr=true;syncWhy=e.message||String(e);setSync("err","● sin conexión");}
+}
+addEventListener("pagehide",()=>{
+  if(!CLOUD.api||(!dirty&&!LOG.length))return;
+  try{navigator.sendBeacon(CLOUD.api,new Blob([JSON.stringify({token:CLOUD.token,action:"save",quizId:CLOUD.id,estado:DB,respuestas:LOG.splice(0)})],{type:"text/plain"}));dirty=false}catch(e){}
+});
+addEventListener("online",()=>{if(dirty||LOG.length)pushCloud()});
+const DB=load(); DB.q=DB.q||{}; DB.exams=DB.exams||[];
+function record(id,ok,chosen){const r=DB.q[id]||{n:0,ok:0};r.n++;if(ok)r.ok++;r.last=ok?1:0;DB.q[id]=r;
+  const q=byId[id];if(q)LOG.push({preguntaId:id,tema:`${q.b} · ${q.t}`,elegida:chosen==null?"":chosen,correcta:q.c,fecha:new Date().toISOString()});
+  save()}
+
+/* ---------- tema ---------- */
+$("#themeBtn").addEventListener("click",()=>{
+  const root=document.documentElement;
+  const cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const next=cur==="dark"?"light":"dark";root.setAttribute("data-theme",next);DB.theme=next;save();
+});
+if(DB.theme)document.documentElement.setAttribute("data-theme",DB.theme);
+
+/* ---------- pestañas ---------- */
+const tabs=[...document.querySelectorAll(".tabs button")];
+function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="tab-"+t);
+  DB.tab=t;save(); if(t==="stats")renderStats(); if(t==="flash")renderFlash(); if(t==="changes")renderChanges();}
+tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+$("#nStudy").textContent=ALL.filter(q=>q.mode==="E").length;
+$("#nExam").textContent=ALL.filter(q=>q.mode==="X").length;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function segHTML(name,opts,val){return `<div class="seg" data-seg="${name}">`+opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${l}</button>`).join("")+`</div>`}
+function bindSeg(root,name,cb){root.querySelectorAll(`[data-seg="${name}"] button`).forEach(b=>b.addEventListener("click",()=>cb(b.dataset.v)))}
+function chips(q){return `<span class="chip b-${q.b}">${BS[q.b]}</span><span class="chip lv-${q.n}">${NV[q.n]}</span><span class="chip">${esc(q.t)}</span>`+(q.fix?`<span class="chip fix">corrige v5</span>`:"")+(q.nuevo?`<span class="chip new">actualización</span>`:"")}
+function explainHTML(q,order,chosen){
+  const ok=chosen===q.c;
+  const wrongs=order.map((oi,pos)=>oi===q.c?"":`<li><b class="L">${LET[pos]}</b>${q.w[oi]}</li>`).join("");
+  return `<div class="explain">
+    ${chosen==null?`<div class="verdict bad">Sin responder</div>`:`<div class="verdict ${ok?"ok":"bad"}">${ok?"Correcto.":"Incorrecto."} Respuesta: ${LET[order.indexOf(q.c)]}</div>`}
+    <div class="blk"><h4>Explicación</h4><p>${q.e}</p></div>
+    <div class="blk"><h4>Por qué no las otras</h4><ul>${wrongs}</ul></div>
+    ${q.m?`<div class="blk mech"><h4>Mecanismo / fisiopatología</h4><p>${q.m}</p></div>`:""}
+    <div class="blk pearl"><h4>Perla</h4><p>${q.p}</p></div>
+    ${q.nuevo?`<div class="blk newbox"><h4>Qué cambió</h4><p>${q.nuevo}</p></div>`:""}
+    ${q.fix?`<div class="blk fixbox"><h4>Corrección respecto de v5 / otras herramientas</h4><p>${q.fix}</p></div>`:""}
+    <div class="blk refs"><h4>Referencias</h4><p>${q.r}</p></div>
+  </div>`;
+}
+function themes(list){return [...new Set(list.map(q=>q.t))].sort((a,b)=>a.localeCompare(b,"es"))}
+
+/* ================= ESTUDIO ================= */
+const ST_DEF=()=>({bank:"E",b:"all",n:"all",t:"all",failed:false,i:0,orders:{},ans:{}});
+const ST=ST_DEF();
+function restoreST(){const d=ST_DEF();Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,d,DB.st||{});ST.orders=ST.orders||{};ST.ans=ST.ans||{};}
+restoreST();
+function studyList(){return ALL.filter(q=>(ST.bank==="all"||q.mode==="E")&&(ST.b==="all"||q.b===ST.b)&&(ST.n==="all"||q.n===ST.n)&&(ST.t==="all"||q.t===ST.t)&&(!ST.failed||(DB.q[q.id]&&DB.q[q.id].last===0)))}
+function renderStudy(){
+  const root=$("#tab-study");const list=studyList();
+  if(ST.i>=list.length)ST.i=Math.max(0,list.length-1);
+  const pool=ALL.filter(q=>ST.bank==="all"||q.mode==="E");
+  let h=`<div class="filters">
+    <span><span class="flabel">Banco</span>${segHTML("bank",[["E",`Estudio (${ALL.filter(q=>q.mode==="E").length})`],["all",`Todo (${ALL.length})`]],ST.bank)}</span>
+    <span><span class="flabel">Bloque</span>${segHTML("b",BSEG,ST.b)}</span>
+    <span><span class="flabel">Nivel</span>${segHTML("n",[["all","Todos"],["R","Residente"],["F","Fellow"],["S","Staff"]],ST.n)}</span>
+    <span><label class="flabel" for="stTema">Tema</label><select id="stTema"><option value="all">Todos</option>${themes(pool).map(t=>`<option ${t===ST.t?"selected":""}>${esc(t)}</option>`).join("")}</select></span>
+    <span>${segHTML("failed",[["0","Todas"],["1","Solo falladas"]],ST.failed?"1":"0")}</span>
+  </div>`;
+  if(!list.length){root.innerHTML=h+`<div class="card empty">No hay preguntas con estos filtros${ST.failed?" (aún no registras preguntas falladas)":""}.</div>`;bindStudy(root);persistST();return;}
+  const q=list[ST.i];
+  if(!ST.orders[q.id])ST.orders[q.id]=shuffle(q.o.map((_,i)=>i));
+  const order=ST.orders[q.id];const chosen=ST.ans[q.id];const done=chosen!==undefined;
+  h+=`<div class="progressbar"><i style="width:${((ST.i+1)/list.length*100).toFixed(1)}%"></i></div>
+  <article class="card qcard">
+    <div class="meta">${chips(q)}<span class="counter">${q.id} · ${ST.i+1}/${list.length}</span></div>
+    <p class="stem">${q.q}</p>
+    <div class="opts">${order.map((oi,pos)=>{
+      let cls="opt";if(done){if(oi===q.c)cls+=" right";else if(oi===chosen)cls+=" wrong";}
+      return `<button type="button" class="${cls}" data-oi="${oi}" ${done?"disabled":""}><span class="L">${LET[pos]}</span><span>${q.o[oi]}</span></button>`}).join("")}</div>
+    ${done?explainHTML(q,order,chosen):""}
+    <div class="actions">
+      <button class="btn" type="button" id="stPrev" ${ST.i===0?"disabled":""}>← Anterior</button>
+      <span class="spacer"></span>
+      ${done?`<button class="btn ghost" type="button" id="stRetry">Reintentar</button>`:""}
+      <button class="btn primary" type="button" id="stNext" ${ST.i>=list.length-1?"disabled":""}>Siguiente →</button>
+    </div>
+    <div class="palette" aria-label="Navegación">${list.map((x,k)=>{const a=ST.ans[x.id];let c=k===ST.i?"cur":"";if(a!==undefined)c+=a===x.c?" ok":" bad";return `<button type="button" class="${c}" data-k="${k}" title="${x.id}">${k+1}</button>`}).join("")}</div>
+  </article>`;
+  root.innerHTML=h;bindStudy(root);persistST();
+  root.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{const oi=+b.dataset.oi;ST.ans[q.id]=oi;record(q.id,oi===q.c,oi);renderStudy();}));
+  const r=$("#stRetry");if(r)r.addEventListener("click",()=>{delete ST.ans[q.id];ST.orders[q.id]=shuffle(q.o.map((_,i)=>i));renderStudy()});
+  $("#stPrev").addEventListener("click",()=>{ST.i--;renderStudy();scrollTop()});
+  $("#stNext").addEventListener("click",()=>{ST.i++;renderStudy();scrollTop()});
+  root.querySelectorAll(".palette button").forEach(b=>b.addEventListener("click",()=>{ST.i=+b.dataset.k;renderStudy()}));
+}
+function persistST(){const nw=JSON.stringify(ST);if(JSON.stringify(DB.st||null)===nw)return;DB.st=JSON.parse(nw);save();}
+function bindStudy(root){
+  bindSeg(root,"bank",v=>{ST.bank=v;ST.t="all";ST.i=0;renderStudy()});
+  bindSeg(root,"b",v=>{ST.b=v;ST.i=0;renderStudy()});
+  bindSeg(root,"n",v=>{ST.n=v;ST.i=0;renderStudy()});
+  bindSeg(root,"failed",v=>{ST.failed=v==="1";ST.i=0;renderStudy()});
+  const s=root.querySelector("#stTema");if(s)s.addEventListener("change",()=>{ST.t=s.value;ST.i=0;renderStudy()});
+}
+function scrollTop(){const t=$("#tab-study");if(t&&t.getBoundingClientRect().top<0)window.scrollTo({top:0});}
+
+/* ================= EXAMEN ================= */
+const EX={b:"all",n:"all",count:"20",timer:"on",state:"setup",qs:[],orders:{},ans:{},i:0,t0:0,limit:0,tick:null,confirm:false,only:null};
+function examPool(){return ALL.filter(q=>q.mode==="X"&&(EX.b==="all"||q.b===EX.b)&&(EX.n==="all"||q.n===EX.n))}
+function persistEX(){
+  if(EX.state==="run")DB.ex={b:EX.b,n:EX.n,count:EX.count,timer:EX.timer,qids:EX.qs.map(q=>q.id),orders:EX.orders,ans:EX.ans,i:EX.i,t0:EX.t0,limit:EX.limit};
+  else if(!DB.ex)return; else delete DB.ex;
+  save();
+}
+function restoreEX(){
+  clearInterval(EX.tick);EX.tick=null;
+  const d=DB.ex;
+  if(d&&Array.isArray(d.qids)){const qs=d.qids.map(id=>byId[id]).filter(Boolean);
+    if(qs.length){Object.assign(EX,{b:d.b,n:d.n,count:d.count,timer:d.timer,qs,orders:d.orders||{},ans:d.ans||{},i:Math.min(d.i||0,qs.length-1),t0:d.t0,limit:d.limit||0,state:"run",confirm:false});
+      qs.forEach(q=>{if(!EX.orders[q.id])EX.orders[q.id]=shuffle(q.o.map((_,i)=>i))});
+      if(EX.limit)EX.tick=setInterval(updTimer,1000);return;}}
+  if(EX.state==="run")EX.state="setup";
+}
+function renderExam(){
+  const root=$("#tab-exam");persistEX();
+  if(EX.state==="setup"){
+    const pool=examPool();
+    root.innerHTML=`<div class="filters"></div><div class="card setup">
+      <h2>Simulación de examen</h2>
+      <p>Casos clínicos integrados (${ALL.filter(q=>q.mode==="X").length} en el banco), sin retroalimentación hasta finalizar. Al terminar ves el puntaje por bloque y nivel, y la explicación completa de cada caso.</p>
+      <div class="filters" style="margin:0">
+        <span><span class="flabel">Bloque</span>${segHTML("b",BSEG,EX.b)}</span>
+        <span><span class="flabel">Nivel</span>${segHTML("n",[["all","Todos"],["R","Residente"],["F","Fellow"],["S","Staff"]],EX.n)}</span>
+      </div>
+      <div class="filters" style="margin:0">
+        <span><span class="flabel">Preguntas</span>${segHTML("count",[["10","10"],["20","20"],["30","30"],["50","50"],["all",`Todas (${pool.length})`]],EX.count)}</span>
+        <span><span class="flabel">Tiempo</span>${segHTML("timer",[["on","90 s por pregunta"],["off","Sin límite"]],EX.timer)}</span>
+      </div>
+      <div class="actions" style="margin:0"><button class="btn primary" type="button" id="exStart" ${pool.length?"":"disabled"}>Comenzar (${Math.min(pool.length,EX.count==="all"?pool.length:+EX.count)} preguntas)</button>
+      <span class="muted" style="font-size:13px">${pool.length} casos disponibles con estos filtros</span></div>
+    </div>`;
+    bindSeg(root,"b",v=>{EX.b=v;renderExam()});bindSeg(root,"n",v=>{EX.n=v;renderExam()});
+    bindSeg(root,"count",v=>{EX.count=v;renderExam()});bindSeg(root,"timer",v=>{EX.timer=v;renderExam()});
+    $("#exStart").addEventListener("click",()=>startExam(shuffle(pool)));
+    return;
+  }
+  if(EX.state==="run"){
+    const q=EX.qs[EX.i];const order=EX.orders[q.id];const chosen=EX.ans[q.id];
+    const answered=EX.qs.filter(x=>EX.ans[x.id]!==undefined).length;
+    root.innerHTML=`<div class="filters"><span class="flabel">Examen en curso</span><span class="muted">${answered}/${EX.qs.length} respondidas</span><span class="spacer"></span>${EX.timer==="on"?`<span class="timer" id="exTimer"></span>`:""}</div>
+    <div class="progressbar"><i style="width:${(answered/EX.qs.length*100).toFixed(1)}%"></i></div>
+    <article class="card qcard">
+      <div class="meta">${chips({...q,fix:null,nuevo:null})}<span class="counter">${EX.i+1}/${EX.qs.length}</span></div>
+      <p class="stem">${q.q}</p>
+      <div class="opts">${order.map((oi,pos)=>`<button type="button" class="opt ${chosen===oi?"sel":""}" data-oi="${oi}"><span class="L">${LET[pos]}</span><span>${q.o[oi]}</span></button>`).join("")}</div>
+      <div class="actions">
+        <button class="btn" type="button" id="exPrev" ${EX.i===0?"disabled":""}>← Anterior</button>
+        <button class="btn" type="button" id="exNext" ${EX.i>=EX.qs.length-1?"disabled":""}>Siguiente →</button>
+        <span class="spacer"></span>
+        <button class="btn ${EX.confirm?"primary":""}" type="button" id="exEnd">${EX.confirm?`Confirmar: finalizar (${EX.qs.length-answered} sin responder)`:"Finalizar examen"}</button>
+      </div>
+      <div class="palette">${EX.qs.map((x,k)=>`<button type="button" class="${k===EX.i?"cur":""} ${EX.ans[x.id]!==undefined?"ans":""}" data-k="${k}">${k+1}</button>`).join("")}</div>
+    </article>`;
+    root.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{EX.ans[q.id]=+b.dataset.oi;EX.confirm=false;if(EX.i<EX.qs.length-1)EX.i++;renderExam()}));
+    $("#exPrev").addEventListener("click",()=>{EX.i--;EX.confirm=false;renderExam()});
+    $("#exNext").addEventListener("click",()=>{EX.i++;EX.confirm=false;renderExam()});
+    $("#exEnd").addEventListener("click",()=>{if(EX.confirm)finishExam();else{EX.confirm=true;renderExam()}});
+    root.querySelectorAll(".palette button").forEach(b=>b.addEventListener("click",()=>{EX.i=+b.dataset.k;EX.confirm=false;renderExam()}));
+    updTimer();return;
+  }
+  if(EX.state==="done"){
+    const qs=EX.qs;const ok=qs.filter(q=>EX.ans[q.id]===q.c).length;const pct=Math.round(ok/qs.length*100);
+    const group=(key,labels)=>Object.keys(labels).map(k=>{const g=qs.filter(q=>q[key]===k);if(!g.length)return "";const o=g.filter(q=>EX.ans[q.id]===q.c).length;const p=Math.round(o/g.length*100);
+      return `<div class="bar"><span>${labels[k]}</span><span class="track"><i style="width:${p}%;background:${p>=70?"var(--ok)":p>=50?"var(--warn)":"var(--bad)"}"></i></span><span class="v">${o}/${g.length}</span></div>`}).join("");
+    const secs=Math.round((Date.now()-EX.t0)/1000);
+    root.innerHTML=`<div class="filters"></div><div class="card">
+      <div class="score"><div><div class="big">${pct}%</div><div class="sub">${ok} de ${qs.length} correctas · ${Math.floor(secs/60)} min ${secs%60} s</div></div>
+      <div class="sub" style="max-width:40ch">${pct>=80?"Nivel sólido. Revisa igual las explicaciones de las correctas por azar.":pct>=60?"Base adecuada; enfócate en los bloques bajo 70%.":"Conviene repasar en modo estudio los temas con más errores."}</div></div>
+      <div class="bars">${group("b",BL)}${group("n",NV)}</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="button" id="exWrong" ${ok===qs.length?"disabled":""}>Repetir solo las falladas</button>
+      <button class="btn" type="button" id="exNew">Nuevo examen</button>
+    </div>
+    <div class="review">${qs.map((q,k)=>{const a=EX.ans[q.id];const st=a===undefined?"na":a===q.c?"ok":"bad";
+      return `<details class="rv"><summary><span class="mark ${st}">${st==="ok"?"✓":st==="bad"?"✗":"—"} ${k+1}</span><span class="rvq">${q.q}</span></summary>
+      <div class="meta" style="margin-top:12px">${chips(q)}<span class="counter">${q.id}</span></div>
+      <div class="opts">${EX.orders[q.id].map((oi,pos)=>{let c="opt";if(oi===q.c)c+=" right";else if(oi===a)c+=" wrong";return `<div class="${c}"><span class="L">${LET[pos]}</span><span>${q.o[oi]}</span></div>`}).join("")}</div>
+      ${explainHTML(q,EX.orders[q.id],a===undefined?null:a)}</details>`}).join("")}</div>`;
+    $("#exWrong").addEventListener("click",()=>startExam(qs.filter(q=>EX.ans[q.id]!==q.c)));
+    $("#exNew").addEventListener("click",()=>{EX.state="setup";renderExam()});
+  }
+}
+function startExam(pool){
+  const n=EX.count==="all"?pool.length:Math.min(pool.length,+EX.count);
+  EX.qs=pool.slice(0,n);EX.orders={};EX.ans={};EX.i=0;EX.confirm=false;
+  EX.qs.forEach(q=>EX.orders[q.id]=shuffle(q.o.map((_,i)=>i)));
+  EX.t0=Date.now();EX.limit=EX.timer==="on"?EX.qs.length*90:0;EX.state="run";
+  clearInterval(EX.tick);if(EX.limit)EX.tick=setInterval(updTimer,1000);
+  renderExam();window.scrollTo({top:0});
+}
+function updTimer(){
+  const el=$("#exTimer");if(!EX.limit||EX.state!=="run")return;
+  const left=EX.limit-Math.floor((Date.now()-EX.t0)/1000);
+  if(left<=0){finishExam();return;}
+  if(el){el.textContent=`⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;el.classList.toggle("low",left<60);}
+}
+function finishExam(){
+  clearInterval(EX.tick);EX.state="done";
+  EX.qs.forEach(q=>{if(EX.ans[q.id]!==undefined)record(q.id,EX.ans[q.id]===q.c,EX.ans[q.id])});
+  const ok=EX.qs.filter(q=>EX.ans[q.id]===q.c).length;
+  DB.exams.push({d:Date.now(),n:EX.qs.length,ok});if(DB.exams.length>30)DB.exams.shift();save();
+  renderExam();window.scrollTo({top:0});
+}
+
+/* ================= FLASHCARDS ================= */
+const FL={b:"all",list:null,i:0,flip:false};
+function renderFlash(){
+  const root=$("#tab-flash");
+  if(!FL.list)FL.list=ALL.filter(q=>FL.b==="all"||q.b===FL.b);
+  const q=FL.list[FL.i];
+  root.innerHTML=`<div class="filters">
+    <span><span class="flabel">Bloque</span>${segHTML("b",BSEG,FL.b)}</span>
+    <button class="btn ghost" type="button" id="flShuffle">Barajar</button>
+    <span class="muted" style="font-size:13px">Clic o espacio para girar · ← → para avanzar</span></div>
+  <div class="flash"><div class="card fc ${FL.flip?"flip":""}" id="fc" tabindex="0" role="button" aria-label="Girar tarjeta">
+    <div class="face front"><div class="meta">${chips({...q,fix:null,nuevo:null})}<span class="counter">${FL.i+1}/${FL.list.length}</span></div>
+      <p class="stem" style="margin:0">${q.q}</p><span class="hint">Piensa tu respuesta y gira la tarjeta.</span></div>
+    <div class="face back"><div class="meta"><span class="chip">Respuesta</span><span class="counter">${q.id}</span></div>
+      <div class="ans">${q.o[q.c]}</div><p style="margin:0">${q.p}</p><p class="refs" style="margin:0">${q.r}</p></div>
+  </div></div>
+  <div class="actions"><button class="btn" type="button" id="flPrev" ${FL.i===0?"disabled":""}>← Anterior</button><span class="spacer"></span><button class="btn primary" type="button" id="flNext" ${FL.i>=FL.list.length-1?"disabled":""}>Siguiente →</button></div>`;
+  const fc=$("#fc");
+  const fit=()=>{const f=fc.querySelectorAll(".face");let h=300;f.forEach(x=>{h=Math.max(h,x.scrollHeight)});fc.style.minHeight=h+"px"};fit();
+  fc.addEventListener("click",()=>{FL.flip=!FL.flip;fc.classList.toggle("flip",FL.flip)});
+  bindSeg(root,"b",v=>{FL.b=v;FL.list=null;FL.i=0;FL.flip=false;renderFlash()});
+  $("#flShuffle").addEventListener("click",()=>{FL.list=shuffle(FL.list);FL.i=0;FL.flip=false;renderFlash()});
+  $("#flPrev").addEventListener("click",()=>{FL.i--;FL.flip=false;renderFlash()});
+  $("#flNext").addEventListener("click",()=>{FL.i++;FL.flip=false;renderFlash()});
+}
+document.addEventListener("keydown",e=>{
+  if($("#tab-flash").hidden||e.target.tagName==="SELECT")return;
+  if(e.key===" "){e.preventDefault();const fc=$("#fc");if(fc){FL.flip=!FL.flip;fc.classList.toggle("flip",FL.flip)}}
+  if(e.key==="ArrowRight"&&FL.list&&FL.i<FL.list.length-1){FL.i++;FL.flip=false;renderFlash()}
+  if(e.key==="ArrowLeft"&&FL.i>0){FL.i--;FL.flip=false;renderFlash()}
+});
+
+/* ================= PROGRESO ================= */
+function renderStats(){
+  const root=$("#tab-stats");const seen=ALL.filter(q=>DB.q[q.id]);
+  const tot=seen.reduce((a,q)=>a+DB.q[q.id].n,0),okc=seen.reduce((a,q)=>a+DB.q[q.id].ok,0);
+  const failed=seen.filter(q=>DB.q[q.id].last===0);
+  const rows=themes(ALL).map(t=>{const g=ALL.filter(q=>q.t===t);const s=g.filter(q=>DB.q[q.id]);const n=s.reduce((a,q)=>a+DB.q[q.id].n,0),o=s.reduce((a,q)=>a+DB.q[q.id].ok,0);const p=n?Math.round(o/n*100):null;
+    return `<div class="bar"><span>${esc(t)} <span class="muted">(${s.length}/${g.length})</span></span><span class="track"><i style="width:${p||0}%;background:${p==null?"transparent":p>=70?"var(--ok)":p>=50?"var(--warn)":"var(--bad)"}"></i></span><span class="v">${p==null?"—":p+"%"}</span></div>`}).join("");
+  root.innerHTML=`<div class="filters"></div><div class="card">
+    <div class="score"><div><div class="big">${tot?Math.round(okc/tot*100)+"%":"—"}</div><div class="sub">aciertos · ${seen.length}/${ALL.length} casos vistos · ${tot} respuestas</div></div>
+    <div class="sub">Exámenes rendidos: ${DB.exams.length}${DB.exams.length?` · último ${Math.round(DB.exams[DB.exams.length-1].ok/DB.exams[DB.exams.length-1].n*100)}%`:""}</div></div>
+    <div class="bars">${rows}</div></div>
+  <div class="actions"><button class="btn primary" type="button" id="goFailed" ${failed.length?"":"disabled"}>Repasar ${failed.length} falladas en modo estudio</button>
+  <span class="spacer"></span><button class="btn ghost" type="button" id="resetP">${statsConfirm?"Confirmar: borrar progreso":"Borrar progreso"}</button></div>
+  <p class="muted" style="font-size:13px" id="syncNote">${syncNote()}</p>
+  <details class="card panel" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Conexión con Google Sheets</summary>
+    <div class="cloudcfg"><label class="muted" for="cfgApi" style="font-size:13px">URL de la aplicación web de Apps Script (termina en /exec)</label>
+    <input id="cfgApi" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(CLOUD.api)}">
+    <label class="muted" for="cfgTok" style="font-size:13px">Clave (la misma que TOKEN en Code.gs)</label>
+    <input id="cfgTok" value="${esc(CLOUD.token||"")}">
+    <div class="actions" style="margin:0"><button class="btn primary" type="button" id="cfgSave">Guardar y reconectar</button><button class="btn ghost" type="button" id="cfgDel">Quitar conexión</button></div></div></details>`;
+  $("#cfgSave").addEventListener("click",()=>{try{localStorage.setItem("quizEndoscopia_cloud",JSON.stringify({api:$("#cfgApi").value.trim(),token:$("#cfgTok").value.trim()}))}catch(e){};location.reload()});
+  $("#cfgDel").addEventListener("click",()=>{try{localStorage.setItem("quizEndoscopia_cloud",JSON.stringify({api:"-",token:""}))}catch(e){};location.reload()});
+  $("#goFailed").addEventListener("click",()=>{ST.bank="all";ST.failed=true;ST.b="all";ST.n="all";ST.t="all";ST.i=0;renderStudy();showTab("study")});
+  $("#resetP").addEventListener("click",()=>{if(statsConfirm){DB.q={};DB.exams=[];DB.st=null;delete DB.ex;restoreST();EX.state="setup";clearInterval(EX.tick);save();statsConfirm=false;renderStudy();renderExam()}else statsConfirm=true;renderStats()});
+}
+let statsConfirm=false;
+
+/* ================= TEMARIO ================= */
+const TMAP={"Calidad y periprocedimiento": [0, "BA"], "Sedación y preparación": [1, "BA"], "Esófago": [2, "AL"], "Estómago": [3, "AL"], "Duodeno y hemorragia alta": [4, "AL"], "Intestino delgado y cápsula": [5, "ID"], "Pólipos y resección": [6, "CO"], "Vigilancia, EII y hemorragia baja": [7, "CO"]};
+function renderChanges(){
+  const rows=Object.keys(TMAP).map(t=>{const g=ALL.filter(q=>q.t===t);const e=g.filter(q=>q.mode==="E").length,x=g.length-e;
+    const s=g.filter(q=>DB.q[q.id]);const n=s.reduce((a,q)=>a+DB.q[q.id].n,0),o=s.reduce((a,q)=>a+DB.q[q.id].ok,0);
+    return `<tr><td class="id">${TMAP[t][0]}</td><td class="tema-l"><a href="../guia-2026.html#b${TMAP[t][0]}">${esc(t)}</a></td><td>${BL[TMAP[t][1]]}</td><td>${e}</td><td>${x}</td><td>${n?Math.round(o/n*100)+"%":"—"}</td></tr>`}).join("");
+  $("#tab-changes").innerHTML=`<div class="filters"></div><div class="card panel">
+    <h2>Temario: un tema por bloque de la guía</h2>
+    <p class="muted" style="margin:0">Banco propio escrito sobre los 8 bloques de la Guía Endoscopia 2026 (guías vigentes a diciembre de 2026). El enlace abre el bloque correspondiente.</p>
+    <div class="tbl"><table><thead><tr><th>Bloque</th><th>Tema</th><th>Grupo</th><th>Estudio</th><th>Examen</th><th>Aciertos</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="refs" style="margin:0">Marco de referencia: IAP 2025 · ACG 2024 · AGA 2018–2023 · ESGE 2018–2020 · ASGE 2023–2024 · UEG 2025 · ICDC 2011 · Kyoto 2024 · NCCN v4.2026 · CAPS 2020 · ENETS 2023 · OMS 2022.</p>
+  </div>`;
+}
+
+/* ================= EXPORTAR ================= */
+const EMBED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim()};
+const csvCell=v=>'"'+String(v).replace(/"/g,'""')+'"';
+function seededOrder(q){let h=2166136261;for(const ch of q.id+"hep"){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+  const o=q.o.map((_,i)=>i);for(let i=o.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}
+function bankRows(list){return list.map(q=>{const or=seededOrder(q);const L=oi=>LET[or.indexOf(+oi)];return {id:q.id,modo:q.mode==="E"?"Estudio":"Examen",bloque:BL[q.b],nivel:NV[q.n],tema:q.t,pregunta:plain(q.q),opciones:or.map(i=>plain(q.o[i])),correcta:L(q.c),respuesta:plain(q.o[q.c]),explicacion:plain(q.e),porQueNo:Object.keys(q.w).sort((x,y)=>or.indexOf(+x)-or.indexOf(+y)).map(k=>L(k)+": "+plain(q.w[k])).join(" | "),mecanismo:plain(q.m||""),perla:plain(q.p),cambio:plain(q.nuevo||""),correccionV5:plain(q.fix||""),referencias:plain(q.r)}})}
+function exportCSV(list){const R=bankRows(list);const H=["id","modo","bloque","nivel","tema","pregunta","A","B","C","D","correcta","respuesta","explicacion","porQueNo","mecanismo","perla","cambio","correccionV5","referencias"];
+  return "﻿"+H.join(";")+"\n"+R.map(r=>[r.id,r.modo,r.bloque,r.nivel,r.tema,r.pregunta,...[0,1,2,3].map(i=>r.opciones[i]||""),r.correcta,r.respuesta,r.explicacion,r.porQueNo,r.mecanismo,r.perla,r.cambio,r.correccionV5,r.referencias].map(csvCell).join(";")).join("\n")}
+function exportAnki(list){const t=s=>String(s).replace(/\t/g," ").replace(/\n/g,"<br>");
+  return "#separator:tab\n#html:true\n#tags column:3\n"+list.map(q=>{const or=seededOrder(q);const front=`<b>${q.id}</b> · ${q.t}<br>${q.q}<br><br>`+or.map((oi,i)=>`${LET[i]}) ${q.o[oi]}`).join("<br>");
+    const back=`<b>${LET[or.indexOf(q.c)]}) ${q.o[q.c]}</b><br><br>${q.e}<br><br><i>Perla:</i> ${q.p}`+(q.m?`<br><br><i>Mecanismo:</i> ${q.m}`:"")+`<br><br><small>${q.r}</small>`;
+    return [t(front),t(back),["Endoscopia",q.b,NV[q.n],q.mode==="E"?"estudio":"examen",q.t.replace(/\s+/g,"_")].join(" ")].join("\t")}).join("\n")}
+function exportProgress(){const H=["id","bloque","nivel","tema","modo","intentos","correctas","ultima"];return "﻿"+H.join(";")+"\n"+ALL.filter(q=>DB.q[q.id]).map(q=>{const r=DB.q[q.id];return [q.id,BL[q.b],NV[q.n],q.t,q.mode==="E"?"Estudio":"Examen",r.n,r.ok,r.last?"correcta":"incorrecta"].map(csvCell).join(";")}).join("\n")}
+let DL=null;
+if(EMBED&&window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{DL=d;if(!$("#tab-export").hidden)renderExport()}).catch(()=>{})}
+function copyFallback(name,content,msg){const out=$("#expOut");
+  out.innerHTML=`<p class="muted" style="margin:0 0 6px">${msg||"Esta vista no permite descargas."} Copia el contenido y pégalo en un archivo <b>${esc(name)}</b>.</p><textarea class="dump" id="dump" readonly></textarea><div class="actions"><button class="btn primary" type="button" id="copyDump">Copiar</button></div>`;
+  $("#dump").value=content;
+  $("#copyDump").addEventListener("click",()=>{const ta=$("#dump");const done=()=>{$("#copyDump").textContent="Copiado"};
+    const legacy=()=>{ta.select();try{document.execCommand("copy");done()}catch(e){}};
+    if(navigator.clipboard)navigator.clipboard.writeText(content).then(done).catch(legacy);else legacy();});}
+function deliver(name,content,mime){
+  const out=$("#expOut");
+  if(!EMBED){try{const b=new Blob([content],{type:mime+";charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);out.innerHTML=`<p class="muted">Descargado: <b>${esc(name)}</b></p>`;return}catch(e){}}
+  if(DL){out.innerHTML=`<p class="muted">Confirma la descarga de <b>${esc(name)}</b> en el aviso.</p>`;
+    DL.save({filename:name,data:content}).then(r=>{out.innerHTML=`<p class="muted">${r&&r.status==="delivered"?"Enviado":"Descargado"}: <b>${esc(name)}</b></p>`})
+      .catch(e=>{const c=e&&e.code;if(c==="declined")out.innerHTML=`<p class="muted">Descarga cancelada.</p>`;else if(c==="rate_limited")out.innerHTML=`<p class="muted">Ya hay un aviso de descarga abierto; intenta de nuevo en unos segundos.</p>`;else copyFallback(name,content,"No se pudo descargar en esta vista.")});return}
+  copyFallback(name,content);
+}
+const EXP={set:"all"};
+function expList(){return ALL.filter(q=>EXP.set==="all"||q.mode===EXP.set)}
+function printBank(){
+  const list=expList();const area=$("#printArea");
+  const qs=list.map((q,k)=>{const or=seededOrder(q);return `<div class="pq"><h4>${k+1}. ${q.id} · ${BL[q.b]} · ${NV[q.n]} · ${esc(q.t)}</h4><p>${q.q}</p>${or.map((oi,i)=>`<p>${LET[i]}) ${q.o[oi]}</p>`).join("")}</div>`}).join("");
+  const key=list.map((q,k)=>{const or=seededOrder(q);return `<div class="pq"><h4>${k+1}. ${q.id} — Respuesta ${LET[or.indexOf(q.c)]}</h4><p>${q.e}</p><p><i>Por qué no las otras:</i> ${Object.keys(q.w).sort((x,y)=>or.indexOf(+x)-or.indexOf(+y)).map(i=>LET[or.indexOf(+i)]+": "+q.w[i]).join(" · ")}</p>${q.m?`<p><i>Mecanismo:</i> ${q.m}</p>`:""}<p><i>Perla:</i> ${q.p}</p><p style="font-size:9pt">${q.r}</p></div>`}).join("");
+  area.innerHTML=`<h1 style="font:700 18pt Georgia,serif">Quiz Endoscopia 2026 — ${EXP.set==="E"?"Estudio":EXP.set==="X"?"Examen":"Banco completo"} (${list.length} casos)</h1>${qs}<div class="pb"><h2 style="font:700 15pt Georgia,serif">Respuestas y explicaciones</h2>${key}</div>`;
+  document.body.classList.add("printing");
+  const done=()=>{document.body.classList.remove("printing");window.removeEventListener("afterprint",done)};
+  window.addEventListener("afterprint",done);window.print();setTimeout(done,1500);
+}
+function renderExport(){
+  const nE=ALL.filter(q=>q.mode==="E").length,nX=ALL.filter(q=>q.mode==="X").length;
+  $("#tab-export").innerHTML=`<div class="filters"><span><span class="flabel">Qué exportar</span>${segHTML("set",[["all",`Todo (${ALL.length})`],["E",`Estudio (${nE})`],["X",`Examen (${nX})`]],EXP.set)}</span></div>
+  ${EMBED?`<div class="card panel" style="margin-bottom:14px"><p style="margin:0">Para imprimir o guardar como PDF, descarga el quiz como HTML y ábrelo en tu computador (funciona sin conexión).</p></div>`:""}
+  <div class="expgrid">
+    <div class="card"><h3>Quiz completo (HTML sin conexión)</h3><p>Un solo archivo con los ${ALL.length} casos y todas las funciones. Ábrelo en cualquier navegador, también sin internet.</p><button class="btn primary" type="button" data-exp="html">Descargar HTML</button></div>
+    <div class="card"><h3>CSV para Excel / Sheets</h3><p>Una fila por caso: pregunta, opciones, respuesta, explicación, mecanismo, perla y referencias. Separador punto y coma, UTF-8.</p><button class="btn" type="button" data-exp="csv">${EMBED&&!DL?"Ver para copiar":"Descargar CSV"}</button></div>
+    <div class="card"><h3>Anki (texto separado por tabulaciones)</h3><p>Frente: caso y opciones. Reverso: respuesta, explicación, perla y referencia. Etiquetas por bloque, nivel, modo y tema.</p><button class="btn" type="button" data-exp="anki">${EMBED&&!DL?"Ver para copiar":"Descargar .txt"}</button></div>
+    <div class="card"><h3>JSON</h3><p>Banco completo estructurado, para reutilizar en otra herramienta.</p><button class="btn" type="button" data-exp="json">${EMBED&&!DL?"Ver para copiar":"Descargar JSON"}</button></div>
+    <div class="card"><h3>Mi progreso</h3><p>Intentos y aciertos por caso guardados en este navegador.</p><button class="btn" type="button" data-exp="prog">${EMBED&&!DL?"Ver para copiar":"Descargar CSV"}</button></div>
+    ${EMBED?"":`<div class="card"><h3>Imprimir o guardar como PDF</h3><p>Cuadernillo con los casos y, al final, la hoja de respuestas con explicaciones.</p><button class="btn primary" type="button" data-exp="print">Imprimir / PDF</button></div>`}
+  </div>
+  <div id="expOut" style="margin-top:14px"></div>`;
+  bindSeg($("#tab-export"),"set",v=>{EXP.set=v;renderExport()});
+  $("#tab-export").querySelectorAll("[data-exp]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.exp,l=expList(),suf=EXP.set==="E"?"estudio":EXP.set==="X"?"examen":"completo";
+    if(k==="csv")deliver(`Quiz_Endoscopia_${suf}.csv`,exportCSV(l),"text/csv");
+    if(k==="anki")deliver(`Quiz_Endoscopia_${suf}_anki.txt`,exportAnki(l),"text/plain");
+    if(k==="json")deliver(`Quiz_Endoscopia_${suf}.json`,JSON.stringify(bankRows(l),null,1),"application/json");
+    if(k==="prog")deliver("Quiz_Endoscopia_progreso.csv",exportProgress(),"text/csv");
+    if(k==="print")printBank();
+    if(k==="html")deliver("Quiz_Endoscopia_2026.html",SNAP,"text/html");}));
+}
+
+/* ================= SIGLAS ================= */
+const SIG=[["ACG", "American College of Gastroenterology"], ["ACHED", "Asociación Chilena de Endoscopía Digestiva"], ["ACOD", "Anticoagulante oral directo"], ["ADR", "Tasa de detección de adenomas"], ["APC", "Coagulación con argón plasma"], ["ASA", "American Society of Anesthesiologists (estado físico)"], ["ASGE", "American Society for Gastrointestinal Endoscopy"], ["BBPS", "Escala de preparación de Boston"], ["CE", "Cápsula endoscópica"], ["CPRE", "Colangiopancreatografía retrógrada endoscópica"], ["DAG / DBG", "Displasia de alto / bajo grado"], ["EDA", "Endoscopía digestiva alta"], ["EET", "Terapia endoscópica de erradicación"], ["EGGIM", "Endoscopic Grading of Gastric Intestinal Metaplasia"], ["EII", "Enfermedad inflamatoria intestinal"], ["EMR", "Resección endoscópica mucosa"], ["EoE", "Esofagitis eosinofílica"], ["EREFS", "Edema, anillos, exudados, surcos, estenosis"], ["ESD", "Disección endoscópica submucosa"], ["ESGE", "Sociedad Europea de Endoscopía Gastrointestinal"], ["GBS", "Glasgow-Blatchford"], ["GLP-1", "Péptido similar al glucagón tipo 1"], ["HBPM", "Heparina de bajo peso molecular"], ["HDA / HDB", "Hemorragia digestiva alta / baja"], ["IBP", "Inhibidor de la bomba de protones"], ["IEE", "Endoscopía de imagen mejorada"], ["JNET", "Japan NBI Expert Team"], ["LA", "Clasificación de Los Ángeles"], ["LST", "Lesión de extensión lateral"], ["MAPS", "Management of Precancerous conditions and lesions in the Stomach"], ["NBI", "Imagen de banda estrecha"], ["NICE", "NBI International Colorectal Endoscopic"], ["OLGA / OLGIM", "Estadificación de gastritis (atrofia / metaplasia intestinal)"], ["OTSC", "Clip sobre el endoscopio"], ["PAF", "Poliposis adenomatosa familiar"], ["PEG", "Polietilenglicol"], ["SSL", "Lesión serrada sésil"], ["TIPS", "Derivación portosistémica intrahepática transyugular"], ["USMSTF", "US Multi-Society Task Force on Colorectal Cancer"]];
+$("#tab-gloss").innerHTML=`<div class="filters"></div><div class="card panel"><h2>Siglas usadas en el banco</h2><div class="gloss">${SIG.map(([a,b])=>`<div><b>${a}</b> · ${b}</div>`).join("")}</div></div>`;
+
+restoreEX();
+renderStudy();renderExam();renderChanges();renderExport();
+if(DB.tab&&DB.tab!=="study")showTab(DB.tab);
+booting=false;
+
+/* ---------- traer el progreso de la nube (gana la versión más reciente) ---------- */
+function applyRemote(src){
+  booting=true;
+  Object.keys(DB).forEach(k=>delete DB[k]);Object.assign(DB,src);DB.q=DB.q||{};DB.exams=DB.exams||[];
+  if(DB.theme)document.documentElement.setAttribute("data-theme",DB.theme);
+  restoreST();restoreEX();renderStudy();renderExam();
+  if(!$("#tab-stats").hidden)renderStats();
+  writeLocal();booting=false;
+}
+(async()=>{
+  if(!CLOUD.api){setSync("","● este navegador");return;}
+  try{
+    tokenReady=resolveToken();
+    const d=await tokenReady;
+    const remote=d.estado;
+    if(remote&&(remote._t||0)>(DB._t||0))applyRemote(remote);
+    else if(!remote||(remote._t||0)<(DB._t||0)){
+      // la nube está vacía o más atrasada: sube lo de este navegador (incluye el progreso previo a la sincronización)
+      if(Object.keys(DB.q).length||DB.exams.length||DB.ex||(DB.st&&Object.keys(DB.st.ans||{}).length)){DB._t=DB._t||Date.now();writeLocal();dirty=true;await pushCloud();return;}
+    }
+    lastSync=new Date();syncErr=false;setSync("ok","☁ guardado");
+  }catch(e){syncErr=true;syncWhy=e.message||String(e);setSync("err","● sin conexión");}
+})();
+})();
+
+</script>
+
+<style>
+#pwa-ui{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Manrope,-apple-system,"Segoe UI",sans-serif}
+#pwa-ui button{border:0;border-radius:999px;padding:9px 16px;font:600 .82rem Manrope,-apple-system,sans-serif;background:#2b2a6b;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.22);cursor:pointer}
+#pwa-ios{max-width:300px;background:#ffffff;color:#1d1c33;border:1px solid #dcdbe8;border-radius:12px;padding:11px 14px;font-size:.8rem;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#pwa-ios b{display:block;margin-bottom:3px}#pwa-ios .x{float:right;background:none;border:0;color:#6f7a86;font-size:1rem;padding:0 0 0 8px;box-shadow:none;cursor:pointer}
+#pwa-back{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:300;border-radius:999px;padding:8px 14px;font:600 .8rem Manrope,-apple-system,sans-serif;background:#ffffff;color:#2b2a6b;border:1px solid #c9c0b2;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+@media (prefers-color-scheme:dark){#pwa-ios{background:#191829;color:#e6e9ed;border-color:#2d2c45}#pwa-back{background:#191829;color:#a8cdf0;border-color:#3d4956}}
+@media print{#pwa-ui,#pwa-back{display:none}}
+</style>
+<div id="pwa-ui"></div>
+<script>
+(function(){
+  var SW="../sw.js", KEY="pwa-ios-endoscopia", APP="Endoscopia 2026", BACK="../", MODE="always";
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){
+    window.addEventListener('load',function(){navigator.serviceWorker.register(SW).catch(function(){})});
+  }
+  if(MODE==='always'||(MODE==='param'&&new URLSearchParams(location.search).get('from')==='endoscopia')){
+    var a=document.createElement('a');a.id='pwa-back';a.href=BACK;a.textContent='← Repositorio';document.body.appendChild(a)}
+  if(standalone)return;
+  var ui=document.getElementById('pwa-ui'),dp=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;
+    var b=document.createElement('button');b.type='button';b.textContent='Instalar '+APP;
+    b.onclick=function(){dp.prompt();dp.userChoice.finally(function(){b.remove()})};ui.appendChild(b)});
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&/safari/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  var seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+  if(ios&&!seen){var d=document.createElement('div');d.id='pwa-ios';
+    d.innerHTML='<button class="x" type="button" aria-label="Cerrar">✕</button><b>Instalar '+APP+'</b>Toca <span aria-label="Compartir">Compartir ⬆︎</span> y luego «Agregar a inicio». Funcionará sin conexión.';
+    d.querySelector('.x').onclick=function(){d.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};ui.appendChild(d)}
+})();
+</script>
+
+</body>
+</html>

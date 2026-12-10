@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Dr. Moisés Oropeza">
+<meta name="description" content="Calculadoras de endoscopia: sedación por peso y edad, plan de preparación de colon, Boston, Aldrete, antitrombóticos, Barrett, vigilancia gástrica ACHED 2025, Glasgow-Blatchford, Rockall, Spigelman, vigilancia post-polipectomía, SMSA y Oakland.">
+<meta name="theme-color" content="#2b2a6b">
+<title>Calculadoras Endoscopia</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f5f4f9; --panel:#ffffff; --panel-2:#ecebf4; --fg:#1d1c33; --fg-2:#46455e;
+  --fg-3:#73728a; --line:#dcdbe8; --line-2:#c4c2d8;
+  --marino:#2b2a6b; --marino-2:#4a47a3; --acento:#b7791f;
+  --verde:#2b7a4b; --rojo:#a12d28; --ambar:#94650f;
+  --sh:0 1px 2px rgba(28,37,48,.06),0 4px 14px rgba(28,37,48,.05);
+  --r:12px;
+  --ff-s:"Newsreader",Georgia,serif;
+  --ff-b:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --ff-m:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111020; --panel:#191829; --panel-2:#222136; --fg:#e8e7f2; --fg-2:#b6b5cc;
+  --fg-3:#8d8ca6; --line:#2d2c45; --line-2:#3f3d5e;
+  --marino:#aeaaf2; --marino-2:#c9c6f7; --acento:#f0bf63;
+  --verde:#72c99a; --rojo:#ee8d86; --ambar:#e0b862;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111020; --panel:#191829; --panel-2:#222136; --fg:#e8e7f2; --fg-2:#b6b5cc;
+  --fg-3:#8d8ca6; --line:#2d2c45; --line-2:#3f3d5e;
+  --marino:#aeaaf2; --marino-2:#c9c6f7; --acento:#f0bf63;
+  --verde:#72c99a; --rojo:#ee8d86; --ambar:#e0b862;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-b);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--ff-s);font-weight:700;color:var(--fg);text-decoration:none;white-space:nowrap}
+.dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--marino),var(--acento));display:grid;place-items:center;color:var(--bg);font:700 .6rem var(--ff-b)}
+.top a.back{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--fg-2);text-decoration:none;padding:6px 10px;border-radius:7px}
+.top a.back:hover{background:var(--panel-2)}
+.tema{background:none;border:1px solid var(--line-2);color:var(--fg-2);border-radius:7px;width:30px;height:30px;cursor:pointer}
+.lay{max-width:1180px;margin:0 auto;padding:22px 20px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+nav.side input{width:100%;padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.85rem;margin-bottom:10px}
+nav.side h6{margin:14px 0 4px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acento)}
+nav.side a{display:block;padding:5px 9px;border-radius:7px;color:var(--fg-2);text-decoration:none;font-size:.86rem}
+nav.side a:hover{background:var(--panel-2)}
+nav.side a[aria-current="true"]{background:var(--marino);color:var(--bg);font-weight:600}
+.selm{display:none}
+h1{font-family:var(--ff-s);font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 4px;letter-spacing:-.02em}
+.desc{color:var(--fg-2);margin:0 0 18px;max-width:72ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 18px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .lb{font-size:.78rem;font-weight:600;color:var(--fg-2)}
+.f .u{font-weight:500;color:var(--fg-3)}
+.f input.num{font-variant-numeric:tabular-nums}
+.f input[type=text],.f select{width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.95rem}
+.f input:focus,.f select:focus{outline:2px solid var(--marino-2);outline-offset:1px}
+.f.chk{flex-direction:row;align-items:center;gap:8px}
+.f.chk input{width:18px;height:18px;accent-color:var(--marino)}
+.f.chk label{font-weight:500;color:var(--fg)}
+.f.full{grid-column:1/-1}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.vals{display:flex;gap:12px;flex-wrap:wrap}
+.val{background:var(--panel-2);border-radius:10px;padding:10px 14px;min-width:120px}
+.val small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.val b{font-family:var(--ff-s);font-size:1.7rem;line-height:1.15;color:var(--marino)}
+.val.ok b{color:var(--verde)}.val.mid b{color:var(--ambar)}.val.bad b{color:var(--rojo)}
+.interp{margin-top:12px;color:var(--fg-2);font-size:.93rem}
+.interp b{color:var(--fg)}
+.interp table{border-collapse:collapse;width:100%;margin-top:8px;font-size:.86rem}
+.interp td,.interp th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.interp th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.si{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}
+.falta{color:var(--fg-3);font-size:.88rem;margin-top:16px}
+.ref{font-size:.76rem;color:var(--fg-3);margin-top:16px;font-style:italic}
+.uso{display:inline-flex;align-items:center;gap:6px;font:700 .66rem var(--ff-b);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid currentColor;margin:0 0 10px}
+.uso.r{color:var(--verde)}.uso.s{color:var(--acento)}.uso.x{color:var(--fg-3)}
+.uso span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+nav.side a i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+i.r{background:var(--verde)}i.s{background:var(--acento)}i.x{background:var(--line-2)}
+.ficha{background:var(--panel-2);border-radius:10px;padding:12px 16px;margin:0 0 16px;max-width:860px}
+.ficha summary{cursor:pointer;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2)}
+.ficha dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:.9rem}
+.ficha dt{font-weight:700;color:var(--acento);font-size:.78rem;padding-top:2px}
+.ficha dd{margin:0;color:var(--fg-2)}.ficha dd b{color:var(--fg)}
+.ejs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.ejs small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-right:4px}
+.ejs button{border:1px solid var(--line-2);background:var(--bg);color:var(--fg-2);border-radius:99px;padding:5px 12px;font:600 .8rem var(--ff-b);cursor:pointer}
+.ejs button:hover{border-color:var(--marino-2);color:var(--marino-2)}
+.ejs button[aria-pressed="true"]{background:var(--marino);border-color:var(--marino);color:var(--bg)}
+.ejs button.lim{margin-left:auto;border-style:dashed}
+.esc{margin-top:14px}
+.esc h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+.esc table{border-collapse:collapse;width:100%;font-size:.86rem}
+.esc td,.esc th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.esc th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.esc tr.on td{background:color-mix(in srgb,var(--marino-2) 14%,transparent);color:var(--fg);font-weight:600}
+.esc tr.on td:first-child{box-shadow:inset 3px 0 0 var(--marino-2)}
+.cur table{border-collapse:collapse;width:100%;font-size:.87rem;background:var(--panel)}
+.cur td,.cur th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cur th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3);background:var(--panel-2)}
+.cur td a{color:var(--marino-2);font-weight:600;text-decoration:none}
+.cur h2{font-family:var(--ff-s);font-size:1.15rem;margin:24px 0 8px}
+.cur .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.cur ul{color:var(--fg-2);font-size:.92rem;padding-left:20px}
+nav.side a.curl{font-weight:700;color:var(--acento);border:1px dashed var(--line-2);margin-bottom:6px}
+nav.side a.curl[aria-current="true"]{color:var(--bg)}
+.ley{font-size:.72rem;color:var(--fg-3);margin:0 0 4px 2px}.ley i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 8px}.ley i:first-child{margin-left:0}
+@media (max-width:600px){.ficha dl{grid-template-columns:1fr;gap:2px}.ficha dd{margin-bottom:6px}.ejs button.lim{margin-left:0}}
+@media (max-width:820px){
+  .lay{grid-template-columns:1fr;padding:14px 16px 80px;gap:12px}
+  nav.side{display:none}
+  .selm{display:block;width:100%;padding:9px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--fg);font:600 .95rem var(--ff-b)}
+  .grid{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
+}
+@media (max-width:440px){.grid{grid-template-columns:1fr}.brand span{display:none}}
+</style>
+<link rel="stylesheet" href="../buscador.css">
+<script src="../buscador.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.Buscador)Buscador.prefer="c";});</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><span class="dot">END</span><span>Calculadoras · Endoscopia 2026</span></a>
+  <a class="back" href="../">← Repositorio</a>
+  <button class="tema" id="tema" type="button" aria-label="Cambiar tema">◐</button>
+</div></header>
+<div class="lay">
+  <nav class="side" id="side" aria-label="Calculadoras"></nav>
+  <main>
+    <select class="selm" id="selm" aria-label="Elegir calculadora"></select>
+    <div id="calc"></div>
+  </main>
+</div>
+
+<script>
+/* ===================== utilidades ===================== */
+const ln=Math.log, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const n=(name,label,unit,ex)=>({t:'n',id:name,l:label,u:unit,ex});
+const s=(name,label,opts)=>({t:'s',id:name,l:label,o:opts});
+const c=(name,label)=>({t:'c',id:name,l:label});
+const tx=(name,label,ex)=>({t:'t',id:name,l:label,ex});
+function need(v,keys){return keys.every(k=>v[k]!==null&&v[k]!==''&&!Number.isNaN(v[k]));}
+function V(k,val,cls){return {k,v:val,cls}}
+
+/* ===================== calculadoras ===================== */
+const CALCS=[
+/* ---------- sedación y preparación ---------- */
+{id:'sedacion',g:'Sedación y preparación',t:'Sedación: dosis por peso, edad y ASA',d:'Dosis de inicio, incrementos y techo habitual de midazolam, fentanilo, propofol y remimazolam, con sus antagonistas, ajustados al paciente.',
+ i:[n('peso','Peso','kg','70'),n('edad','Edad','años','58'),s('asa','ASA',[['1','I–II'],['3','III'],['4','IV']]),
+    s('proc','Procedimiento',[['eda','EDA diagnóstica'],['col','Colonoscopía'],['ter','Terapéutico o prolongado (CPRE, EMR/ESD, enteroscopía)']]),
+    s('esq','Esquema',[['conv','Convencional: midazolam + fentanilo'],['prop','Propofol (con o sin coinducción)'],['remi','Remimazolam']]),
+    c('via','Vía aérea difícil, apnea obstructiva del sueño o IMC ≥ 40'),c('epoc','EPOC, insuficiencia respiratoria o cardíaca'),c('hep','Cirrosis o enfermedad renal crónica avanzada'),c('tol','Uso crónico de benzodiacepinas, opioides o alcohol')],
+ f(v){if(!need(v,['peso','edad']))return null;
+  const viejo=v.edad>=65||v.asa!=='1', muy=v.edad>=80, kg=v.peso, out=[], al=[];
+  let txt='';
+  if(v.esq==='conv'){
+   const mi0=muy?0.5:viejo?1:(kg<50?1:2), mitop=muy?2:viejo?(v.hep?2:3):Math.min(5,r1(kg*0.07)), miinc=viejo?0.5:1;
+   const fe0=muy?25:viejo?25:(kg<60?50:(v.proc==='eda'?50:75)), fetop=viejo?'100':(kg<60?'150':'150–200'), feinc=25;
+   out.push(V('Midazolam inicial',fmt(mi0,1)+' mg',viejo?'mid':''),V('Incremento',fmt(miinc,1)+' mg c/2–3 min'),V('Techo habitual',fmt(mitop,1)+' mg',viejo?'mid':''),
+            V('Fentanilo inicial',fe0+' µg',viejo?'mid':''),V('Incremento',feinc+' µg c/2–5 min'),V('Techo habitual',fetop+' µg'));
+   txt='Dar el opioide primero y esperar 2–3 min; luego midazolam y titular según respuesta (sedación moderada: responde a la voz). '+(v.proc==='ter'?'<b>Procedimiento terapéutico o prolongado</b>: la sedación convencional suele quedarse corta; preferir propofol con equipo entrenado. ':'');
+  } else if(v.esq==='prop'){
+   const b=viejo?[0.25,0.5]:[0.5,1], inc=viejo?10:(kg<70?10:20);
+   out.push(V('Bolo inicial',Math.max(10,Math.round(kg*b[0]/10)*10)+'–'+Math.round(kg*b[1]/10)*10+' mg',viejo?'mid':''),V('Incremento',inc+' mg c/30–60 s'),V('Coinducción opcional','Midazolam '+(viejo?'0,5–1':'1–2')+' mg ± fentanilo '+(viejo?'25':'25–50')+' µg'));
+   txt='Bolo lento y titulación a efecto; la coinducción reduce la dosis total de propofol. '+(v.proc==='ter'?'En procedimientos largos se puede pasar a infusión (≈ 3–6 mg/kg/h en el adulto sin factores de riesgo) con capnografía. ':'')+'Capnografía y personal exclusivo para la sedación.';
+  } else {
+   const r0=viejo?'2,5–5':'5', rinc='2,5';
+   out.push(V('Remimazolam inicial',r0+' mg en 1 min',viejo?'mid':''),V('Incremento',rinc+' mg c/≥ 2 min'),V('Coinducción','Fentanilo '+(viejo?'25':'50–75')+' µg'));
+   txt='Benzodiacepina de vida media ultracorta (esterasas): útil en adulto mayor y ASA III–IV por menos hipotensión e hipoxemia que el propofol. Disponibilidad limitada en Chile. ';
+  }
+  out.push(V('Flumazenil','0,2 mg c/60 s (máx. 1 mg)'),V('Naloxona','0,04 mg c/2–3 min (máx. 0,4 mg)'));
+  if(v.asa==='4'||v.via) al.push('<b>Anestesiólogo</b>: ASA IV, vía aérea difícil, apnea del sueño o IMC ≥ 40 (ESGE/ESGENA 2026).');
+  if(v.epoc) al.push('Enfermedad respiratoria o cardíaca: titulación más lenta, oxígeno y capnografía.');
+  if(v.hep) al.push('Cirrosis o ERC: la sensibilidad al midazolam aumenta y su efecto se prolonga; preferir propofol o dosis menores.');
+  if(v.tol) al.push('Tolerancia cruzada: puede requerir más fármaco; propofol suele ser más predecible.');
+  if(muy) al.push('≥ 80 años: empezar con la mitad y esperar el pico antes de repetir.');
+  txt+=(al.length?'<ul><li>'+al.join('</li><li>')+'</li></ul>':'')+' Antagonistas solo como rescate: la vida media del flumazenil y la naloxona es menor que la del agonista; observar ≥ 1–2 h si se usan. Alta con Aldrete ≥ 9 y acompañante.';
+  return {vals:out,txt}},
+ ref:'ESGE/ESGENA 2026 (Endoscopy, doi 10.1055/a-2898-6540) · Dumonceau JM et al. ESGE/ESGENA/ESA 2015 (NAAP) · ASGE Standards of Practice 2018 · ficha FDA remimazolam. Dosis orientativas: titular a efecto.'},
+
+{id:'prep',g:'Sedación y preparación',t:'Plan de preparación de colon',d:'Horario de dosis divididas, simeticona y régimen según el riesgo de mala preparación (USMSTF 2025).',
+ i:[tx('hora','Hora de la colonoscopía (HH:MM)','08:30'),s('reg','Régimen',[['peg2','PEG 2 L con ascorbato'],['peg4','PEG 4 L'],['pico','Picosulfato sódico + citrato de magnesio']]),
+    c('cons','Constipación crónica o uso de opioides'),c('dm','Diabetes'),c('qx','Cirugía abdominal o pélvica previa'),c('mala','Mala preparación previa'),c('neu','ACV, Parkinson o movilidad reducida'),c('cir','Cirrosis'),
+    c('erc','Enfermedad renal crónica, insuficiencia cardíaca o ≥ 65 años con diuréticos')],
+ f(v){const m=/^(\d{1,2})[:.,h ]?(\d{2})?$/.exec((v.hora||'').trim()); if(!m)return null; let H=+m[1], M=+(m[2]||0); if(H>23||M>59)return null;
+  const t0=H*60+M, hh=x=>{x=((x%1440)+1440)%1440; return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const riesgo=['cons','dm','qx','mala','neu','cir'].filter(k=>v[k]).length;
+  let reg=v.reg, al=[];
+  if(riesgo&&reg!=='peg4'){al.push('Con '+riesgo+' factor(es) de riesgo de mala preparación: <b>régimen intensificado</b> (PEG 4 L dividido ± bisacodilo 15 mg la tarde previa).');}
+  if(v.erc&&reg==='pico'){al.push('<b>Picosulfato o fosfatos contraindicados</b> con ERC, insuficiencia cardíaca o adulto mayor con diuréticos: usar PEG.'); reg='peg2';}
+  const tarde=t0>=13*60, d2=t0-5*60, fin=t0-2*60;
+  const d1=tarde?t0-9*60:19*60;
+  const vol=reg==='peg4'||riesgo?'2 L + 2 L':reg==='peg2'?'1 L + 1 L (más 500 mL de líquidos claros cada vez)':'1 sobre + 1 sobre (con ≥ 1,5–2 L de líquidos claros)';
+  const out=[V('Esquema',tarde?'Mismo día':'Dividido'),V('1.ª dosis',(tarde?'Día del examen ':'Día previo ')+hh(d1)),V('2.ª dosis','Desde '+hh(d2)+(tarde?'':(d2<0?' (día previo)':''))),V('Terminar antes de',hh(fin),'mid'),V('Volumen',vol),V('Riesgo',riesgo?riesgo+' factor(es)':'Sin factores',riesgo?'mid':'ok')];
+  const txt=(al.length?'<ul><li>'+al.join('</li><li>')+'</li></ul>':'')+'<b>Dieta</b>: baja en residuos o líquidos claros solo el día previo (dieta baja en residuos hasta el almuerzo es aceptable). <b>Simeticona ≥ 320 mg</b> con la segunda dosis. Líquidos claros hasta 2 h antes; nada después de las '+hh(fin)+'. '+(t0<9*60?'Con hora muy temprana, la 2.ª dosis cae de madrugada: alternativa aceptable es tomarla a las 22:00–23:00, con menor calidad en el colon derecho. ':'')+'Meta del servicio: ≥ 90 % de preparaciones adecuadas (Boston ≥ 6 y ≥ 2 por segmento).';
+  return {vals:out,txt}},
+ ref:'Jacobson BC et al. USMSTF. Gastroenterology/Am J Gastroenterol 2025 · Hassan C et al. ESGE 2019 (Endoscopy 2019;51:775-94).'},
+
+{id:'boston',g:'Sedación y preparación',t:'Escala de Boston (BBPS)',d:'Calidad de la preparación por segmento, puntuada después del lavado y la aspiración.',
+ i:[s('d','Colon derecho (ciego y ascendente)',[['','—'],['0','0 · No se ve: heces sólidas'],['1','1 · Se ve parte; resto con heces o líquido opaco'],['2','2 · Residuo menor que no impide ver'],['3','3 · Mucosa completamente visible']]),
+    s('t','Colon transverso (incluye ángulos)',[['','—'],['0','0'],['1','1'],['2','2'],['3','3']]),
+    s('i','Colon izquierdo (descendente, sigmoides, recto)',[['','—'],['0','0'],['1','1'],['2','2'],['3','3']])],
+ f(v){if(v.d===''||v.t===''||v.i==='')return null; const a=[+v.d,+v.t,+v.i], tot=a[0]+a[1]+a[2], ok=tot>=6&&Math.min(...a)>=2;
+  return {vals:[V('Total',tot+' / 9',ok?'ok':'bad'),V('Por segmento',a.join(' · ')),V('Preparación',ok?'Adecuada':'Inadecuada',ok?'ok':'bad')],
+   txt:ok?'Adecuada: los intervalos de vigilancia y tamizaje se aplican tal cual.':'<b>Inadecuada</b> (algún segmento &lt; 2): no aplicar intervalos habituales; repetir en ≤ 1 año (habitualmente antes) con régimen intensificado. Registrar el segmento afectado.'}},
+ ref:'Lai EJ et al. Gastrointest Endosc 2009;69:620-5 · USMSTF 2025.'},
+
+{id:'aldrete',g:'Sedación y preparación',t:'Aldrete modificado (alta tras sedación)',d:'Criterios de recuperación para el alta de la sala de recuperación.',
+ i:[s('ac','Actividad',[['2','Mueve 4 extremidades'],['1','Mueve 2'],['0','No mueve']]),s('re','Respiración',[['2','Respira profundo y tose'],['1','Disnea o respiración limitada'],['0','Apnea']]),
+    s('ci','Circulación (PA vs basal)',[['2','± 20 %'],['1','± 20–50 %'],['0','> ± 50 %']]),s('co','Conciencia',[['2','Despierto'],['1','Responde al llamado'],['0','No responde']]),
+    s('sa','Saturación',[['2','≥ 92 % ambiental'],['1','Requiere O₂ para ≥ 90 %'],['0','< 90 % con O₂']])],
+ f(v){const t=['ac','re','ci','co','sa'].reduce((a,k)=>a+(+v[k]),0);
+  return {vals:[V('Aldrete',t+' / 10',t>=9?'ok':'bad'),V('Alta',t>=9?'Apto':'No apto',t>=9?'ok':'bad')],
+   txt:t>=9?'Apto para el alta de recuperación con acompañante adulto, instrucciones escritas y sin conducir ni firmar documentos hasta el día siguiente.':'Continuar monitorización y reevaluar cada 10–15 min. Si se usó antagonista, observar ≥ 1–2 h por resedación.'}},
+ ref:'Aldrete JA. J Clin Anesth 1995;7:89-91 · ESGE/ESGENA 2026.'},
+
+/* ---------- periprocedimiento ---------- */
+{id:'antitromb',g:'Periprocedimiento',t:'Antitrombóticos antes de la endoscopía',d:'Qué suspender, cuándo y si corresponde puente, según el riesgo hemorrágico del procedimiento y el trombótico del paciente.',
+ i:[s('far','Fármaco',[['asa','Aspirina'],['p2y12','Clopidogrel, prasugrel o ticagrelor'],['dapt','Doble antiagregación'],['warf','Warfarina o acenocumarol'],['acod','Apixabán, rivaroxabán o edoxabán'],['dabi','Dabigatrán']]),
+    s('proc','Procedimiento',[['bajo','Bajo riesgo hemorrágico (diagnóstico, biopsias, asa fría < 10 mm, prótesis biliar sin esfinterotomía, cápsula)'],['alto','Alto riesgo (polipectomía ≥ 10 mm, EMR/ESD, esfinterotomía, dilatación, gastrostomía, ligadura, ampulectomía)']]),
+    s('tr','Riesgo trombótico',[['b','Bajo'],['a','Alto (stent coronario reciente, válvula mecánica mitral, FA con valvulopatía, TEV < 3 meses)']]),
+    n('clcr','Clearance de creatinina (para ACOD)','mL/min','70')],
+ f(v){let acc='',dias='',puente='No',cls='ok',txt='';
+  if(v.proc==='bajo'){
+   if(v.far==='acod'||v.far==='dabi'){acc='Omitir la dosis de la mañana';dias='0'}
+   else if(v.far==='warf'){acc='Continuar; INR en rango la semana previa';dias='0'}
+   else {acc='Continuar';dias='0'}
+   txt='Procedimiento de bajo riesgo: mantener el antitrombótico.';
+  } else {
+   cls='mid';
+   if(v.far==='asa'){acc='Continuar';dias='0';txt='La aspirina se mantiene salvo ESD, ampulectomía o EMR grande del duodeno: decidir caso a caso.'}
+   else if(v.far==='p2y12'||v.far==='dapt'){
+     if(v.tr==='a'){acc='No suspender sin cardiología';dias='—';cls='bad';txt='Stent reciente (farmacoactivo &lt; 12 meses, convencional &lt; 1 mes): diferir si es electivo; si no se puede, mantener aspirina y discutir con cardiología la suspensión del P2Y12.'}
+     else {acc='Suspender P2Y12, mantener aspirina';dias='7 días (prasugrel 7, ticagrelor 5–7)';txt='Reiniciar cuando la hemostasia lo permita (habitualmente al día siguiente).'}}
+   else if(v.far==='warf'){acc='Suspender';dias='5 días; INR < 1,5 el día del examen';
+     if(v.tr==='a'){puente='HBPM desde el día 3 previo; última dosis 24 h antes';cls='bad'}
+     txt='Reiniciar la noche del procedimiento con la dosis habitual'+(v.tr==='a'?'; HBPM hasta INR en rango.':'.');}
+   else if(v.far==='acod'){acc='Suspender'; const cl=v.clcr; dias=(cl!==null&&cl<30)?'3 días (ClCr < 30: considerar 5)':'2 días (48 h)'; txt='Sin puente. Reiniciar a las 48–72 h según la hemostasia.'}
+   else if(v.far==='dabi'){acc='Suspender'; const cl=v.clcr; dias=cl===null?'2 días (ajustar por ClCr)':cl>=50?'2 días':cl>=30?'3 días':'Consultar (ClCr < 30)'; cls=cl!==null&&cl<30?'bad':'mid'; txt='Sin puente. Reiniciar a las 48–72 h.'}
+  }
+  return {vals:[V('Conducta',acc,cls),V('Última dosis',dias),V('Puente',puente,puente==='No'?'ok':'bad')],txt:txt+' Dejar el plan de reinicio escrito en el informe.'}},
+ ref:'Veitch AM et al. BSG/ESGE 2021. Gut 2021;70:1611-28 (Endoscopy 2021;53:947-69).'},
+
+/* ---------- esófago ---------- */
+{id:'barrett',g:'Esófago',t:'Barrett: intervalo de vigilancia',d:'Intervalo según Praga y la histología, ESGE 2023 frente a ACG 2022.',
+ i:[n('c','Praga C','cm','2'),n('m','Praga M','cm','4'),s('h','Histología',[['nd','Sin displasia'],['ind','Indefinido para displasia'],['dbg','Displasia de bajo grado (confirmada)'],['dag','Displasia de alto grado o T1a'],['post','Tras erradicación completa (displasia de alto grado o cáncer)'],['postb','Tras erradicación completa (bajo grado)']])],
+ f(v){if(!need(v,['m']))return null; if(v.c!==null&&v.c>v.m)return {vals:[V('Error','C no puede ser mayor que M','bad')],txt:'Revise Praga: M es la extensión máxima.'};
+  const m=v.m; let e='',a='',cls='mid',txt='';
+  if(v.h==='nd'){
+    if(m<1){e='No vigilar';a='No vigilar';cls='ok';txt='Segmento &lt; 1 cm: unión irregular, no es Barrett; no biopsiar de rutina (ESGE).'}
+    else{e=m<3?'5 años':m<10?'3 años':'Derivar a centro experto';a=m<3?'5 años':'3 años';cls=m>=10?'bad':'ok';txt='IBP diario. Considerar suspender la vigilancia según edad y comorbilidad (ESGE: no vigilar si la expectativa de vida es limitada).'}}
+  else if(v.h==='ind'){e=a='6 meses (tras optimizar IBP)';txt='Repetir con IBP en dosis doble y Seattle cada 1 cm.'}
+  else if(v.h==='dbg'){e='Ablación por radiofrecuencia';a='Erradicación (o vigilancia a 12 meses)';cls='bad';txt='Confirmar con segundo patólogo experto. Alternativa: vigilancia a 6 y 12 meses, luego anual.'}
+  else if(v.h==='dag'){e=a='Resección de lesión visible + ablación';cls='bad';txt='Centro con experiencia. T1b de bajo riesgo (≤ 500 µm, bien diferenciado, sin invasión linfovascular): resección endoscópica puede ser curativa.'}
+  else if(v.h==='post'){e='1, 2, 3, 4, 5, 7 y 10 años';a='3 meses × 1 año, 6 meses × 1 año, luego anual';txt='Biopsias del cardias y de cualquier lesión; la recurrencia suele ser en la unión.'}
+  else {e='1, 3 y 5 años';a='1 y 3 años tras la erradicación';txt='Si no hay recurrencia a los 5 años, considerar terminar la vigilancia (ESGE).'}
+  return {vals:[V('Praga','C'+(v.c===null?'?':v.c)+'M'+m),V('ESGE 2023',e,cls),V('ACG 2022',a,cls)],txt}},
+ ref:'Weusten BLAM et al. ESGE 2023. Endoscopy 2023;55:1124-46 · Shaheen NJ et al. ACG 2022. Am J Gastroenterol 2022;117:559-87.'},
+
+/* ---------- estómago ---------- */
+{id:'ached',g:'Estómago',t:'Vigilancia gástrica: ACHED 2025 vs MAPS III',d:'Intervalo de EDA en condiciones premalignas gástricas según la guía chilena y la europea.',
+ i:[s('ol','OLGA u OLGIM (el mayor)',[['0','0 o sin biopsias de Sydney'],['1','I'],['2','II'],['3','III–IV']]),
+    s('end','Endoscopía',[['0','Sin atrofia extensa'],['ext','Kimura-Takemoto ≥ C3 (abierta) o EGGIM ≥ 5']]),
+    s('dis','Displasia',[['0','No'],['dbg','Bajo grado sin lesión visible (tras EDA por experto con IEE)'],['dag','Alto grado sin lesión visible (tras EDA por experto)'],['res','Neoplasia incipiente resecada']]),
+    c('ant','Atrofia o metaplasia limitada al antro, completa'),c('fam','Familiar de primer grado con cáncer gástrico'),c('inc','Metaplasia intestinal incompleta'),c('hp','H. pylori persistente'),c('ai','Gastritis atrófica autoinmune')],
+ f(v){let a='',m='',cls='mid',txt='';
+  if(v.dis==='dag'){a='3–6 meses';m='6 meses';cls='bad';txt='Antes, repetir EDA por endoscopista experto con alta definición e IEE para buscar la lesión.'}
+  else if(v.dis==='dbg'){a='6–12 meses';m='12 meses';cls='bad';txt='Antes, repetir EDA por experto con IEE; si aparece lesión, resecar.'}
+  else if(v.dis==='res'){a='3–6 meses, luego anual';m='Según categoría de resección (curativa: 12 meses, luego anual)';cls='bad';txt='Erradicar H. pylori si está presente.'}
+  else if(v.ol==='3'||v.end==='ext'){a='2 años';m='3 años';cls='bad';txt='Atrofia o metaplasia extensa: el grupo de mayor riesgo sin displasia.'}
+  else if(v.ol==='2'){a='4 años';m=(v.fam||v.inc||v.hp)?'Considerar 3 años':'Sin vigilancia';txt='MAPS III solo vigila la atrofia limitada si hay factores adicionales.'}
+  else if(v.ai){a='4 años';m='3–5 años';txt='Acortar si hay H. pylori o tumor neuroendocrino tipo 1.'}
+  else if(v.fam){a='5 años';m=(v.ol==='1')?'Considerar 3 años':'—';txt='Sin condición premaligna pero con familiar de primer grado.'}
+  else {a='No vigilar';m='No vigilar';cls='ok';txt=(v.ol==='1'?'OLGA/OLGIM I'+(v.ant?' limitada al antro y completa':'')+' sin factores adicionales: no requiere vigilancia (ACHED 4.3).':'Sin condición premaligna ni factores de riesgo.')}
+  if(v.hp) txt+=' <b>Erradicar H. pylori</b> y confirmar la erradicación.';
+  if(v.ai&&v.dis==='0'&&(v.ol==='3'||v.end==='ext')) txt+=' Gastritis autoinmune concomitante: buscar déficit de B12 y hierro.';
+  return {vals:[V('ACHED 2025',a,cls),V('MAPS III 2025',m,cls)],txt:txt+' Sydney completo (2 antro, 1 incisura, 2 cuerpo) para estadificar.'}},
+ ref:'Latorre G et al. ACHED 2025. Gastroenterol Hepatol 2025 (doi 10.1016/j.gastrohep.2025.502633) · Dinis-Ribeiro M et al. MAPS III. Endoscopy 2025 (doi 10.1055/a-2529-5025).'},
+
+/* ---------- hemorragia alta y duodeno ---------- */
+{id:'gbs',g:'Hemorragia alta y duodeno',t:'Glasgow-Blatchford',d:'Necesidad de intervención (transfusión, endoscopía terapéutica, cirugía) en la hemorragia digestiva alta; identifica a quién se puede dar de alta.',
+ i:[n('bun','BUN','mg/dL','28'),n('hb','Hemoglobina','g/dL','11.2'),s('sexo','Sexo',[['m','Hombre'],['f','Mujer']]),n('pas','Presión arterial sistólica','mmHg','104'),
+    c('fc','Frecuencia cardíaca ≥ 100 lpm'),c('mel','Melena'),c('sin','Síncope'),c('hep','Enfermedad hepática'),c('ic','Insuficiencia cardíaca')],
+ f(v){if(!need(v,['bun','hb','pas']))return null; const u=v.bun*0.357; let p=0;
+  p+=u>=25?6:u>=10?4:u>=8?3:u>=6.5?2:0;
+  if(v.sexo==='m')p+=v.hb<10?6:v.hb<12?3:v.hb<13?1:0; else p+=v.hb<10?6:v.hb<12?1:0;
+  p+=v.pas<90?3:v.pas<100?2:v.pas<110?1:0;
+  p+=(v.fc?1:0)+(v.mel?1:0)+(v.sin?2:0)+(v.hep?2:0)+(v.ic?2:0);
+  return {vals:[V('Urea','≈ '+fmt(u,1)+' mmol/L'),V('GBS',p,p<=1?'ok':p<7?'mid':'bad')],
+   txt:p<=1?'<b>≤ 1</b>: muy bajo riesgo; alta con EDA ambulatoria (ESGE 2026, ACG 2021).':p<7?'Riesgo intermedio: hospitalizar y EDA &lt; 24 h tras la reanimación.':'<b>≥ 7</b>: alta probabilidad de intervención; reanimación, IBP en bolo y EDA &lt; 24 h (más precoz si sigue inestable).'}},
+ ref:'Blatchford O et al. Lancet 2000;356:1318-21 · Stanley AJ et al. BMJ 2017;356:i6432 · ESGE 2026 (doi 10.1055/a-2863-8314).'},
+
+{id:'rockall',g:'Hemorragia alta y duodeno',t:'Rockall (pre y postendoscópico)',d:'Riesgo de muerte y resangrado en la hemorragia digestiva alta.',
+ i:[s('edad','Edad',[['0','< 60'],['1','60–79'],['2','≥ 80']]),s('sh','Shock',[['0','Sin shock (FC < 100, PAS ≥ 100)'],['1','Taquicardia (FC ≥ 100, PAS ≥ 100)'],['2','Hipotensión (PAS < 100)']]),
+    s('com','Comorbilidad',[['0','Ninguna mayor'],['2','Cardiopatía isquémica, insuficiencia cardíaca u otra mayor'],['3','Insuficiencia renal o hepática, cáncer diseminado']]),
+    s('dx','Diagnóstico endoscópico',[['','Sin EDA aún'],['0','Mallory-Weiss o sin lesión ni estigmas'],['1','Otro diagnóstico'],['2','Neoplasia digestiva alta']]),
+    s('est','Estigmas',[['','Sin EDA aún'],['0','Ninguno o mancha oscura'],['2','Sangre, coágulo adherido, vaso visible o sangrado activo']])],
+ f(v){const pre=+v.edad+(+v.sh)+(+v.com); const full=(v.dx!==''&&v.est!=='')?pre+(+v.dx)+(+v.est):null;
+  const out=[V('Preendoscópico',pre,pre===0?'ok':pre<=2?'mid':'bad')];
+  if(full!==null)out.push(V('Completo',full,full<=2?'ok':full<=5?'mid':'bad'));
+  return {vals:out,txt:full===null?'Preendoscópico 0: muy bajo riesgo. Para decidir el alta precoz, el Glasgow-Blatchford es superior.':full<=2?'<b>≤ 2</b>: bajo riesgo de muerte y resangrado; candidato a alta precoz.':full>=8?'≥ 8: mortalidad alta (≈ 25–40 %).':'Riesgo intermedio: hospitalizar y vigilar resangrado.'}},
+ ref:'Rockall TA et al. Gut 1996;38:316-21.'},
+
+{id:'spigelman',g:'Hemorragia alta y duodeno',t:'Spigelman (adenomatosis duodenal en PAF)',d:'Estadio de la poliposis duodenal en la poliposis adenomatosa familiar y su intervalo de vigilancia.',
+ i:[s('n','Número de pólipos',[['0','Ninguno'],['1','1–4'],['2','5–20'],['3','> 20']]),s('t','Tamaño del mayor',[['1','1–4 mm'],['2','5–10 mm'],['3','> 10 mm']]),
+    s('h','Histología',[['1','Tubular'],['2','Tubulovellosa'],['3','Vellosa']]),s('d','Displasia',[['1','Bajo grado'],['3','Alto grado']])],
+ f(v){const p=v.n==='0'?0:(+v.n)+(+v.t)+(+v.h)+(+v.d); const st=p===0?0:p<=4?1:p<=6?2:p<=8?3:4;
+  const iv=['5 años','5 años','3 años','1–2 años','6–12 meses y evaluación quirúrgica'][st];
+  return {vals:[V('Puntos',p),V('Estadio',['0','I','II','III','IV'][st],st<=1?'ok':st===2?'mid':'bad'),V('Próxima EDA',iv,st>=3?'bad':'')],
+   txt:'Examinar con duodenoscopio o cap la papila. '+(st===4?'<b>Estadio IV</b>: riesgo de cáncer duodenal ≈ 36 % a 10 años; discutir duodenectomía preservando páncreas o resección endoscópica extensa en centro experto.':st===3?'Estadio III: resección endoscópica de los adenomas &gt; 10 mm y control estrecho.':'Vigilancia con duodenoscopio de visión lateral.')}},
+ ref:'Spigelman AD et al. Lancet 1989;2:783-5 · van Leerdam ME et al. ESGE 2019. Endoscopy 2019;51:877-95.'},
+
+/* ---------- colon ---------- */
+{id:'vigpp',g:'Colon',t:'Vigilancia post-polipectomía: USMSTF 2020 vs ESGE 2020',d:'Intervalo tras la colonoscopía basal según los hallazgos histológicos.',
+ i:[c('cal','Colonoscopía de calidad: completa, Boston ≥ 2 por segmento y resección completa'),
+    n('ad','Adenomas < 10 mm','n.º','2'),c('ad10','Algún adenoma ≥ 10 mm'),c('dag','Displasia de alto grado'),c('vel','Componente velloso (tubulovelloso o velloso)'),
+    n('ssl','Lesiones serradas sésiles < 10 mm sin displasia','n.º','0'),c('ssl10','SSL ≥ 10 mm, SSL con displasia o adenoma serrado tradicional'),c('hp10','Pólipo hiperplásico ≥ 10 mm'),
+    c('frag','Resección fragmentada de lesión ≥ 20 mm')],
+ f(v){const ad=v.ad||0, ss=v.ssl||0;
+  if(!v.cal)return {vals:[V('Intervalo','No aplica','bad')],txt:'Sin colonoscopía de calidad los intervalos no aplican: completar el examen o repetir con preparación adecuada (en general en ≤ 1 año; antes si hubo lesiones).'};
+  let U=[],E=[];
+  if(v.frag){U.push([0.5,'6 meses']);E.push([0.4,'3–6 meses, luego 12 meses']);}
+  if(ad>10){U.push([1,'1 año + consejería genética']);E.push([1,'Consejería genética']);}
+  if(v.ad10||v.dag||(ad>=5&&ad<=10)||v.ssl10||(ss>=5&&ss<=10)){U.push([3,'3 años'])}
+  if(v.vel)U.push([3,'3 años']);
+  if(ad>=3&&ad<=4)U.push([3.5,'3–5 años']); if(ss>=3&&ss<=4)U.push([3.5,'3–5 años']); if(v.hp10)U.push([3.5,'3–5 años']);
+  if(ad>=1&&ad<=2)U.push([7,'7–10 años']); if(ss>=1&&ss<=2)U.push([5,'5–10 años']);
+  if(!U.length)U.push([10,'10 años']);
+  if(v.ad10||v.dag||v.ssl10||v.hp10||(ad+ss)>=5)E.push([3,'3 años']);
+  if(!E.length)E.push([10,'Volver al tamizaje (10 años si no hay programa)']);
+  const u=U.sort((a,b)=>a[0]-b[0])[0], e=E.sort((a,b)=>a[0]-b[0])[0];
+  const dif=u[1]!==e[1];
+  return {vals:[V('USMSTF 2020',u[1],u[0]<=3?'bad':u[0]<=5?'mid':'ok'),V('ESGE 2020',e[1],e[0]<=3?'bad':'ok')],
+   txt:(dif?'Las guías difieren: ESGE es más restrictiva en el riesgo bajo (no cuenta el componente velloso ni 3–4 adenomas pequeños). ':'')+(v.frag?'Tras la fragmentada, el control busca recurrencia en la cicatriz (biopsia o resección del residuo). ':'')+'Si la primera vigilancia es normal o de bajo riesgo, ESGE propone 5 años y luego volver al tamizaje. Suspender: USMSTF individualiza después de los 75 años; ESGE a los 80.'}},
+ ref:'Gupta S et al. USMSTF 2020. Gastroenterology 2020;158:1131-53 · Hassan C et al. ESGE 2020. Endoscopy 2020;52:687-700.'},
+
+{id:'smsa',g:'Colon',t:'SMSA (dificultad de la polipectomía)',d:'Complejidad de la resección según tamaño, morfología, sitio y acceso (Size, Morphology, Site, Access).',
+ i:[s('s','Tamaño',[['1','< 1 cm'],['3','1–1,9 cm'],['5','2–2,9 cm'],['7','3–3,9 cm'],['9','≥ 4 cm']]),s('m','Morfología',[['1','Pediculada'],['2','Sésil'],['3','Plana']]),
+    s('st','Sitio',[['1','Colon izquierdo'],['2','Colon derecho']]),s('a','Acceso',[['1','Fácil'],['3','Difícil']])],
+ f(v){const p=(+v.s)+(+v.m)+(+v.st)+(+v.a); const l=p<=5?'I':p<=9?'II':p<=12?'III':'IV';
+  return {vals:[V('Puntos',p),V('Nivel',l,l==='I'?'ok':l==='II'?'mid':'bad')],
+   txt:l==='IV'?'<b>Nivel IV</b>: mayor riesgo de resección incompleta y complicaciones; derivar a centro experto en EMR/ESD.':l==='III'?'Nivel III: endoscopista con experiencia en resección avanzada.':'Niveles I–II: al alcance del endoscopista general entrenado.'}},
+ ref:'Gupta S et al. Colorectal Dis 2012;14:1266-75 · Sidhu M et al. Gastroenterology 2018.'},
+
+{id:'oakland',g:'Colon',t:'Oakland (alta en hemorragia digestiva baja)',d:'Identifica la hemorragia baja con alta segura para estudio ambulatorio.',
+ i:[n('edad','Edad','años','45'),s('sexo','Sexo',[['0','Mujer'],['1','Hombre']]),c('prev','Hospitalización previa por hemorragia baja'),c('tr','Sangre en el tacto rectal'),
+    n('fc','Frecuencia cardíaca','lpm','78'),n('pas','Presión arterial sistólica','mmHg','135'),n('hb','Hemoglobina','g/dL','13.8')],
+ f(v){if(!need(v,['edad','fc','pas','hb']))return null; const hb=v.hb*10; let p=0;
+  p+=v.edad>=70?2:v.edad>=40?1:0; p+=+v.sexo; p+=v.prev?1:0; p+=v.tr?1:0;
+  p+=v.fc>=110?3:v.fc>=90?2:v.fc>=70?1:0;
+  p+=v.pas<90?5:v.pas<120?4:v.pas<130?3:v.pas<160?2:0;
+  p+=hb<70?22:hb<90?17:hb<110?13:hb<130?8:hb<160?4:0;
+  return {vals:[V('Oakland',p,p<=8?'ok':'bad'),V('Conducta',p<=8?'Alta segura':'Hospitalizar',p<=8?'ok':'bad')],
+   txt:p<=8?'<b>≤ 8</b>: probabilidad ≈ 95 % de alta segura; colonoscopía ambulatoria.':'Hospitalizar. Si está inestable (índice de shock &gt; 1): angio-TC tras descartar fuente alta.'}},
+ ref:'Oakland K et al. Lancet Gastroenterol Hepatol 2017;2:635-43 · BSG 2019 · ACG 2023.'}
+];
+
+/* ===================== ficha, escala y ejemplos de cada calculadora ===================== */
+/* uso: 'r' rutina (sala/consulta diaria) · 's' situacional (escenario específico) · 'x' referencia (redundante o de nicho) */
+const USO={r:['Rutina','Uso diario en sala o consulta'],s:['Situacional','Escenario específico'],x:['Oculta','Redundante: fuera del menú']};
+/* entrada numérica: acepta coma o punto decimal (teclados móviles en español), un solo separador y signo negativo inicial */
+const limpiaNum=s=>{s=String(s).replace(/[−–]/g,'-').replace(/[^0-9.,-]/g,''); const neg=s.startsWith('-'); s=s.replace(/-/g,''); const i=s.search(/[.,]/); if(i>=0)s=s.slice(0,i+1)+s.slice(i+1).replace(/[.,]/g,''); return (neg?'-':'')+s;};
+const P=x=>typeof x==='number'?x:parseFloat(String(x).replace(/\s/g,'').replace(/\./g,'').replace(',','.').replace(/[−–]/,'-'));
+const META={
+sedacion:{uso:'r',que:'Dosis de inicio, incremento y techo habitual de los sedantes según peso, edad, ASA y procedimiento.',cuando:'Antes de toda sedación administrada por el endoscopista o su equipo.',ojo:'Los techos son referenciales: se titula a efecto. El adulto mayor necesita menos y tarda más en llegar al pico; repetir antes de tiempo es la causa habitual de sobresedación.',
+ ej:[{l:'Adulto ASA I–II',v:{peso:72,edad:45,asa:'1',proc:'col',esq:'conv'}},{l:'82 años ASA III',v:{peso:58,edad:82,asa:'3',proc:'eda',esq:'conv'}},{l:'Propofol, ESD',v:{peso:80,edad:60,asa:'1',proc:'ter',esq:'prop'}},{l:'Apnea del sueño',v:{peso:118,edad:52,asa:'3',proc:'col',esq:'prop',via:true}}]},
+prep:{uso:'r',que:'Horario de la preparación dividida, volumen, simeticona y necesidad de régimen intensificado.',cuando:'Al indicar toda colonoscopía electiva.',ojo:'La segunda dosis cerca del examen es lo que más mejora el colon derecho. El paciente con factores de riesgo sale mejor con un régimen intensificado desde el inicio que con una segunda colonoscopía.',
+ ej:[{l:'08:30 sin riesgo',v:{hora:'08:30',reg:'peg2'}},{l:'15:00 diabético',v:{hora:'15:00',reg:'peg2',dm:true,cons:true}},{l:'Picosulfato con ERC',v:{hora:'10:00',reg:'pico',erc:true}}]},
+boston:{uso:'r',que:'Calidad de la preparación por segmento (0–3) y total (0–9).',cuando:'Al terminar toda colonoscopía; va en el informe.',ojo:'Se puntúa después de lavar y aspirar, no a la entrada. Un segmento con 1 invalida el intervalo aunque el total sea ≥ 6.',
+ esc:(v,r)=>({h:['Puntaje por segmento','Descripción'],rows:[['0','No se ve: heces sólidas'],['1','Se ve parte de la mucosa'],['2','Residuo menor; mucosa bien vista'],['3','Mucosa completamente visible']],on:Math.min(+v.d,+v.t,+v.i)}),
+ ej:[{l:'Adecuada',v:{d:'2',t:'3',i:'3'}},{l:'Derecho malo',v:{d:'1',t:'3',i:'3'}}]},
+aldrete:{uso:'s',que:'Recuperación tras la sedación: actividad, respiración, circulación, conciencia y saturación.',cuando:'En la sala de recuperación, antes del alta.',ojo:'Algunas unidades usan PADSS para el alta a domicilio; en cualquier caso, el paciente se va acompañado.',
+ ej:[{l:'Apto',v:{ac:'2',re:'2',ci:'2',co:'2',sa:'1'}},{l:'No apto',v:{ac:'2',re:'1',ci:'2',co:'1',sa:'1'}}]},
+antitromb:{uso:'r',que:'Plan de suspensión, puente y reinicio de antiagregantes y anticoagulantes.',cuando:'Al agendar todo procedimiento en paciente con antitrombóticos.',ojo:'El riesgo hemorrágico depende del procedimiento que se hará (y la polipectomía puede no estar prevista). Ante la duda, planificar como alto riesgo si es electivo.',
+ ej:[{l:'Apixabán, EMR',v:{far:'acod',proc:'alto',tr:'b',clcr:65}},{l:'Clopidogrel, stent 3 meses',v:{far:'p2y12',proc:'alto',tr:'a'}},{l:'Warfarina, válvula mitral',v:{far:'warf',proc:'alto',tr:'a'}},{l:'Dabigatrán, ClCr 40',v:{far:'dabi',proc:'alto',tr:'b',clcr:40}}]},
+barrett:{uso:'r',que:'Intervalo de vigilancia o conducta según Praga e histología.',cuando:'Al recibir la biopsia de todo Barrett.',ojo:'La displasia (de cualquier grado) debe confirmarla un segundo patólogo experto. Si hubo esofagitis, repetir tras 8–12 semanas de IBP antes de rotular la displasia.',
+ esc:(v,r)=>v.h!=='nd'?null:{h:['M (cm)','ESGE 2023','ACG 2022'],rows:[['&lt; 1','No vigilar','No vigilar'],['1–2,9','5 años','5 años'],['3–9,9','3 años','3 años'],['≥ 10','Centro experto','3 años']],on:v.m<1?0:v.m<3?1:v.m<10?2:3},
+ ej:[{l:'C0M2',v:{c:0,m:2,h:'nd'}},{l:'C4M6',v:{c:4,m:6,h:'nd'}},{l:'Bajo grado',v:{c:1,m:3,h:'dbg'}},{l:'Post-erradicación',v:{c:0,m:0,h:'post'}}]},
+ached:{uso:'r',que:'Intervalo de EDA en atrofia, metaplasia, displasia y neoplasia resecada.',cuando:'Al recibir el Sydney (OLGA/OLGIM) o tras una EDA con atrofia extensa.',ojo:'ACHED 2025 acorta a 2 años el grupo de alto riesgo (Chile tiene alta incidencia de cáncer gástrico); MAPS III indica 3. La displasia sin lesión visible exige primero una EDA por experto.',
+ ej:[{l:'OLGIM III',v:{ol:'3',end:'0',dis:'0'}},{l:'OLGA II + familiar',v:{ol:'2',end:'0',dis:'0',fam:true}},{l:'OLGIM I antral',v:{ol:'1',end:'0',dis:'0',ant:true}},{l:'Displasia de alto grado',v:{ol:'3',end:'ext',dis:'dag'}}]},
+gbs:{uso:'r',que:'Riesgo de necesitar intervención en la hemorragia alta.',cuando:'En urgencias, antes de la EDA, en toda hemorragia alta.',ojo:'Usa urea en mmol/L: la calculadora convierte desde BUN (mg/dL × 0,357). Si su laboratorio informa urea en mg/dL, BUN = urea ÷ 2,14.',
+ ej:[{l:'Alta segura',v:{bun:14,hb:14.2,sexo:'m',pas:128}},{l:'Alto',v:{bun:48,hb:8.4,sexo:'m',pas:96,fc:true,mel:true}}]},
+rockall:{uso:'s',que:'Mortalidad y resangrado en hemorragia alta (pre y postendoscópico).',cuando:'Tras la EDA, para pronóstico y decisión de alta.',ojo:'Predice mortalidad mejor que necesidad de intervención; para el alta precoz prefiera Glasgow-Blatchford.',
+ ej:[{l:'Bajo',v:{edad:'0',sh:'0',com:'0',dx:'0',est:'0'}},{l:'Alto',v:{edad:'2',sh:'2',com:'2',dx:'1',est:'2'}}]},
+spigelman:{uso:'s',que:'Estadio de la poliposis duodenal en PAF y su intervalo.',cuando:'En cada EDA de vigilancia de un paciente con PAF.',ojo:'Incluir la papila (visión lateral). El estadio IV es la indicación clásica de cirugía.',
+ esc:(v,r)=>({h:['Estadio','Puntos','Próxima EDA'],rows:[['0','0','5 años'],['I','1–4','5 años'],['II','5–6','3 años'],['III','7–8','1–2 años'],['IV','9–12','6–12 meses + cirugía']],on:['0','I','II','III','IV'].indexOf(r.vals[1].v)}),
+ ej:[{l:'Estadio II',v:{n:'1',t:'2',h:'1',d:'1'}},{l:'Estadio IV',v:{n:'3',t:'3',h:'2',d:'3'}}]},
+vigpp:{uso:'r',que:'Intervalo de la próxima colonoscopía según USMSTF 2020 y ESGE 2020.',cuando:'Al recibir la biopsia de toda polipectomía.',ojo:'Combine hallazgos: manda el de mayor riesgo. Sin colonoscopía de calidad no hay intervalo válido. Ninguna de las dos guías se actualizó después de 2020 en este punto.',
+ ej:[{l:'2 adenomas pequeños',v:{cal:true,ad:2,ssl:0}},{l:'Adenoma 12 mm',v:{cal:true,ad:1,ad10:true}},{l:'Velloso 8 mm',v:{cal:true,ad:1,vel:true}},{l:'EMR fragmentada',v:{cal:true,ad:0,ad10:true,frag:true}}]},
+smsa:{uso:'s',que:'Dificultad técnica de la polipectomía.',cuando:'Al planificar la resección de lesiones grandes o complejas.',ojo:'Mide dificultad técnica, no riesgo de cáncer: una lesión nivel I con NICE 3 tampoco se reseca.',
+ esc:(v,r)=>({h:['Nivel','Puntos'],rows:[['I','4–5'],['II','6–9'],['III','10–12'],['IV','&gt; 12']],on:['I','II','III','IV'].indexOf(r.vals[1].v)}),
+ ej:[{l:'Simple',v:{s:'1',m:'2',st:'1',a:'1'}},{l:'LST ciego 35 mm',v:{s:'7',m:'3',st:'2',a:'3'}}]},
+oakland:{uso:'s',que:'Probabilidad de alta segura en la hemorragia baja.',cuando:'En urgencias, ante hemorragia digestiva baja sin inestabilidad.',ojo:'Usa hemoglobina en g/L; la calculadora convierte desde g/dL.',
+ ej:[{l:'Alta segura',v:{edad:35,sexo:'0',fc:72,pas:132,hb:13.9}},{l:'Hospitalizar',v:{edad:78,sexo:'1',prev:true,tr:true,fc:102,pas:108,hb:9.6}}]}
+};
+
+/* ===================== interfaz ===================== */
+const side=document.getElementById('side'), selm=document.getElementById('selm'), box=document.getElementById('calc');
+const VIS=CALCS.filter(c=>(META[c.id]||{}).uso!=='x'); /* las de referencia quedan ocultas del menú, accesibles desde la curaduría */
+const grupos=[...new Set(VIS.map(c=>c.g))];
+const dot=id=>{const u=(META[id]||{}).uso||'s';return `<i class="${u}" title="${USO[u][0]}"></i>`};
+side.innerHTML='<input type="search" id="fq" placeholder="Buscar calculadora…" aria-label="Buscar calculadora"><a href="#curaduria" data-id="curaduria" class="curl">Cuáles se usan de verdad</a><div class="ley"><i class="r"></i>rutina<i class="s"></i>situacional</div>'+grupos.map(g=>`<h6>${g}</h6>`+VIS.filter(c=>c.g===g).map(c=>`<a href="#${c.id}" data-id="${c.id}">${dot(c.id)}${c.t}</a>`).join('')).join('');
+selm.innerHTML='<option value="curaduria">★ Cuáles se usan de verdad</option>'+grupos.map(g=>`<optgroup label="${g}">`+VIS.filter(c=>c.g===g).map(c=>`<option value="${c.id}">${c.t}</option>`).join('')+'</optgroup>').join('');
+selm.onchange=()=>{location.hash=selm.value};
+document.getElementById('fq').addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  side.querySelectorAll('a').forEach(a=>{a.hidden=!!q&&a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)<0});});
+
+function campo(f){
+  if(f.t==='n')return `<div class="f"><label for="i-${f.id}">${f.l}${f.u?` <span class="u">(${f.u})</span>`:''}</label><input type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" class="num" id="i-${f.id}" data-k="${f.id}" placeholder="${f.ex?'ej. '+f.ex:''}"></div>`;
+  if(f.t==='t')return `<div class="f full"><label for="i-${f.id}">${f.l}</label><input type="text" id="i-${f.id}" data-k="${f.id}" placeholder="${f.ex?'ej. '+f.ex:''}"></div>`;
+  if(f.t==='s')return `<div class="f"><label for="i-${f.id}">${f.l}</label><select id="i-${f.id}" data-k="${f.id}">${f.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+  return `<div class="f chk full"><input type="checkbox" id="i-${f.id}" data-k="${f.id}"><label for="i-${f.id}">${f.l}</label></div>`;
+}
+function leer(cal){const v={}; cal.i.forEach(f=>{const el=document.getElementById('i-'+f.id);
+  if(f.t==='n'){const x=el.value.trim().replace(/\s/g,'').replace(',','.'); const y=parseFloat(x); v[f.id]=(x===''||x==='-'||isNaN(y))?null:y;}
+  else if(f.t==='c')v[f.id]=el.checked; else v[f.id]=el.value;}); return v;}
+/* carga un ejemplo completo: limpia todo y fija números, textos, listas y casillas */
+function cargar(cal,ej){
+  document.getElementById('frm').reset();
+  cal.i.forEach(f=>{const el=document.getElementById('i-'+f.id); if(!(f.id in ej.v))return; const x=ej.v[f.id];
+    if(f.t==='c')el.checked=!!x; else el.value=String(x);});
+}
+function escala(cal,v,r){const m=META[cal.id]; if(!m||!m.esc)return ''; let e=null; try{e=m.esc(v,r)}catch(err){e=null} if(!e)return '';
+  return `<div class="esc"><h4>Escala completa · fila marcada = este paciente</h4><table><tr>${e.h.map(x=>`<th>${x}</th>`).join('')}</tr>${e.rows.map((row,i)=>`<tr class="${i===e.on?'on':''}">${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;}
+function calcular(cal){const v=leer(cal); let r=null; try{r=cal.f(v)}catch(e){r=null}
+  const out=document.getElementById('res');
+  if(!r){out.innerHTML='<p class="falta">Complete los campos o cargue un ejemplo para ver el resultado.</p>';return;}
+  out.innerHTML=`<div class="vals">${r.vals.map(x=>`<div class="val ${x.cls||''}"><small>${x.k}</small><b>${x.v}</b></div>`).join('')}</div>${escala(cal,v,r)}<div class="interp">${r.txt||''}</div>`;
+}
+function ficha(cal){const m=META[cal.id]; if(!m)return '';
+  return `<details class="ficha" open><summary>Para qué sirve</summary><dl><dt>Qué mide</dt><dd>${m.que}</dd><dt>Cuándo usarla</dt><dd>${m.cuando}</dd><dt>Ojo</dt><dd>${m.ojo}</dd></dl></details>`;}
+function curaduria(){
+  side.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id==='curaduria'));
+  selm.value='curaduria'; document.title='Cuáles se usan de verdad · Calculadoras Endoscopia';
+  const filas=u=>CALCS.filter(c=>(META[c.id]||{}).uso===u).map(c=>`<tr><td><a href="#${c.id}">${c.t}</a></td><td>${c.g}</td><td>${META[c.id].cuando}</td></tr>`).join('');
+  const bloque=(u,txt)=>`<h2><span class="uso ${u}">${USO[u][0]}</span> ${CALCS.filter(c=>(META[c.id]||{}).uso===u).length} calculadoras</h2><p class="desc">${txt}</p><div class="wrap"><table><tr><th>Calculadora</th><th>Grupo</th><th>Cuándo usarla</th></tr>${filas(u)}</table></div>`;
+  box.innerHTML=`<div class="cur"><h1>Cuáles se usan de verdad</h1><p class="desc">Clasificación de las ${CALCS.length} calculadoras por uso real en sala, endoscopía y consulta.</p>
+   ${bloque('r','Las que se usan en casi todo procedimiento: sedación, preparación, antitrombóticos, Boston, Barrett, vigilancia gástrica, Glasgow-Blatchford y post-polipectomía.')}
+   ${bloque('s','Se usan en un escenario concreto (recuperación, pronóstico tras la EDA, PAF, resección compleja, hemorragia baja).')}
+   ${bloque('x','De referencia o examen: fuera del menú, disponibles desde aquí.')}
+   <h2>Hemorragia: qué usar</h2><ul><li><b>Antes de la EDA</b>: Glasgow-Blatchford (≤ 1 = alta).</li><li><b>Después de la EDA</b>: Forrest para la conducta y Rockall completo para el pronóstico.</li><li><b>Hemorragia baja</b>: Oakland (≤ 8 = alta) e índice de shock para decidir angio-TC.</li></ul></div>`;
+}
+function abrir(id){
+  if(id==='curaduria')return curaduria();
+  const cal=CALCS.find(c=>c.id===id)||CALCS[0], m=META[cal.id]||{};
+  side.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===cal.id));
+  if(!selm.querySelector(`option[value="${cal.id}"]`))selm.insertAdjacentHTML('beforeend',`<option value="${cal.id}">${cal.t} (oculta)</option>`);
+  selm.value=cal.id; document.title=cal.t+' · Calculadoras Endoscopia';
+  const u=m.uso?`<div class="uso ${m.uso}">${USO[m.uso][0]} <span>${USO[m.uso][1]}</span></div>`:'';
+  const ejs=(m.ej||[]).map((e,i)=>`<button type="button" data-ej="${i}">${e.l}</button>`).join('');
+  box.innerHTML=`${u}<h1>${cal.t}</h1><p class="desc">${cal.d}</p>${ficha(cal)}<div class="card"><div class="ejs"><small>Ejemplos</small>${ejs}<button type="button" class="lim" id="lim">Limpiar</button></div><form class="grid" id="frm" onsubmit="return false">${cal.i.map(campo).join('')}</form>
+   <div class="res" id="res"></div><p class="ref">${cal.ref}</p></div>`;
+  const frm=document.getElementById('frm'), bts=[...box.querySelectorAll('[data-ej]')];
+  const marca=b=>bts.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  frm.addEventListener('input',e=>{const t=e.target; if(t.classList&&t.classList.contains('num')){const s=limpiaNum(t.value); if(s!==t.value)t.value=s;} marca(null);calcular(cal)}); frm.addEventListener('change',()=>calcular(cal));
+  bts.forEach(b=>b.onclick=()=>{cargar(cal,m.ej[+b.dataset.ej]); marca(b); calcular(cal)});
+  document.getElementById('lim').onclick=()=>{frm.reset(); marca(null); calcular(cal)};
+  calcular(cal);
+}
+window.addEventListener('hashchange',()=>{abrir(location.hash.slice(1)); window.scrollTo(0,0)});
+abrir(location.hash.slice(1));
+
+(function(){var root=document.documentElement,btn=document.getElementById('tema');
+  try{var g=localStorage.getItem('endoscopia-tema');if(g)root.setAttribute('data-theme',g);}catch(e){}
+  btn.onclick=function(){var o=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var nn=o?'light':'dark';root.setAttribute('data-theme',nn);try{localStorage.setItem('endoscopia-tema',nn)}catch(e){}};
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){
+    addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})});}
+})();
+</script>
+</body>
+</html>

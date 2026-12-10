@@ -1,0 +1,66 @@
+# Perlas por tema · fuente de las cajas «Perlas» de la guía
+# Formato:
+#   # bNN_archivo.html          → bloque al que pertenecen las perlas siguientes
+#   @ <texto exacto del h3> :: <título de la perla>   → la caja se inserta después de ese h3
+#   Etiqueta: texto             → fila (Definición, Clínica, Examen físico, Patología, Laboratorio, Imagen, Endoscopía, Fisiopatología, Tratamiento)
+#   - texto                     → ítem de «Lo que preguntan»
+#   **texto**                   → negrita
+# Se regenera la guía con: python3 fuentes/guia/actualizar.py
+
+# b00_calidad.html
+@ Antitrombóticos periendoscopía :: Tres números para memorizar
+Tratamiento: **P2Y12 7 días**, **warfarina 5 días**, **ACOD 2 días** antes de un procedimiento de alto riesgo hemorrágico. La aspirina se mantiene casi siempre.
+- ¿Puente con heparina en fibrilación auricular no valvular con warfarina? **No**, salvo válvula protésica o estenosis mitral.
+- Stent farmacoactivo de 4 meses y polipectomía electiva: **diferir** hasta completar 12 meses de doble antiagregación.
+
+# b01_sedacion_prep.html
+@ Fármacos: dosis en el adulto :: Titular, no calcular
+Fisiopatología: El midazolam tarda **3–5 min** en llegar a su pico; el propofol, 30–60 s. La sinergia con opioides reduce las dosis necesarias de ambos.
+Tratamiento: Adulto mayor o ASA III–IV: **mitad de la dosis inicial** e incrementos más espaciados.
+- ¿Cuánto dura el flumazenil? **≈ 1 h**: menos que el midazolam; vigilar resedación.
+- ¿El propofol tiene antagonista? **No**: el rescate es la vía aérea.
+
+@ Preparación de colon :: La segunda dosis manda
+Endoscopía: El intervalo entre la última toma y el examen es el principal determinante de la limpieza del colon derecho: iniciar **4–6 h antes**, terminar **≥ 2 h antes**.
+- BBPS 6 con un segmento en 1: **inadecuada**.
+- Simeticona ≥ 320 mg: mejora la limpieza y las burbujas; **no** aumentó la ADR.
+
+# b02_esofago.html
+@ Esófago de Barrett :: Praga y Seattle en una línea
+Definición: **≥ 1 cm** de mucosa columnar sobre la unión + metaplasia intestinal.
+Endoscopía: Informe **CxMy** desde el extremo de los pliegues gástricos; biopsias de lesiones visibles primero, luego **4 cuadrantes cada 2 cm**.
+- Mucosa columnar &lt; 1 cm: **no biopsiar ni vigilar**.
+- Displasia de bajo grado confirmada: **ablación**.
+
+# b03_estomago.html
+@ Vigilancia según ACHED 2025 :: Los números chilenos
+Endoscopía: **Familiar de primer grado → 5 años · OLGA/OLGIM II → 4 años · III–IV o C3/EGGIM &gt; 4 → 2 años · displasia sin lesión: bajo grado 6–12 meses, alto grado 3–6 meses**.
+Patología: Sydney: 2 antro + 1 incisura + 2 cuerpo; informar OLGA, OLGIM y subtipo de metaplasia.
+- ¿Gastritis autoinmune sola? **Cada 4 años**.
+- ¿Diferencia con MAPS III? Estadio avanzado **cada 3 años** en Europa.
+
+# b04_duodeno_hda.html
+@ Forrest: describir, pronosticar, tratar :: Qué se trata y qué no
+Endoscopía: **Ia, Ib, IIa → tratar**; IIb → remover el coágulo si hay competencia; **IIc y III → no tratar**.
+Tratamiento: Adrenalina **nunca sola**. ESGE 2026: OTSC en monoterapia como primera línea posible en Ia/Ib.
+- ¿Second look de rutina? **No**.
+- Resangrado: segunda endoscopía (OTSC) → embolización → cirugía.
+
+# b05_capsula.html
+@ Contraindicaciones y retención :: La cápsula que no sale
+Definición: Retención = **≥ 2 semanas** en el tubo digestivo.
+Clínica: Riesgo ≈ 1–2 % en hemorragia; **5–13 % en Crohn establecido**; AINE, radioterapia y cirugía previa lo aumentan.
+- ¿Cómo se previene? **Cápsula de permeabilidad** (se disuelve a las ≈ 30 h).
+- ¿Marcapasos? **No** contraindica.
+
+# b06_polipos.html
+@ Caracterización óptica :: NICE en tres palabras
+Endoscopía: **Tipo 1** claro, sin vasos, puntos → hiperplásico/SSL · **tipo 2** café, vasos alrededor de estructuras blancas → adenoma · **tipo 3** vasos interrumpidos, superficie amorfa → invasión profunda.
+- JNET separa el tipo 2 en **2A** (bajo grado) y **2B** (alto grado o invasión superficial).
+- NICE 3 o JNET 3: **tatuar y operar**, no resecar en la sala.
+
+# b07_vigilancia_colon.html
+@ Intervalos tras la colonoscopía basal :: Lo que coincide entre ambas guías
+Endoscopía: **3 años** si ≥ 5 adenomas, adenoma ≥ 10 mm, displasia de alto grado, SSL ≥ 10 mm o con displasia, adenoma serrado tradicional.
+- Fragmentada ≥ 20 mm: **6 meses (USMSTF) o 3–6 meses (ESGE)**.
+- Bajo riesgo: USMSTF 7–10 años; ESGE vuelve al tamizaje.

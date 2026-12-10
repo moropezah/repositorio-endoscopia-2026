@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dr. Moisés Oropeza">
+<title>Módulo 1 · Guía de estudio Endoscopia 2026</title>
+<style>
+
+:root{
+  --marino:#2b2a6b; --marino2:#4a47a3; --acento:#b7791f; --acento2:#8c5a12;
+  --verde:#2b7a4b; --ambar:#94650f; --tinta:#1d1c33; --gris:#64637c;
+  --linea:#e0dfec; --fondo:#ffffff; --papel:#f5f4f9; --tarjeta:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);
+  font-family:Manrope,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+
+/* ---------- Layout ---------- */
+#wrap{display:flex;min-height:100vh}
+#nav{width:280px;flex:0 0 280px;background:var(--marino);color:#dcdcf0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:0 0 40px}
+#nav .brand{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.13)}
+#nav .brand b{display:block;color:#fff;font-size:15px;letter-spacing:.3px}
+#nav .brand span{font-size:11.5px;color:#a9a7da;text-transform:uppercase;letter-spacing:1.2px}
+#nav input{width:calc(100% - 28px);margin:14px;padding:7px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#fff;font-size:13px}
+#nav input::placeholder{color:#a9a7da}
+#nav a{display:block;padding:6px 18px 6px 20px;color:#dcdcf0;text-decoration:none;font-size:13.2px;border-left:3px solid transparent}
+#nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+#nav a.sub{padding-left:34px;font-size:12.4px;color:#b3b1dc}
+#nav a.active{border-left-color:var(--acento);background:rgba(255,255,255,.09);color:#fff}
+#nav .grp{padding:14px 18px 4px;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#e8c27e}
+main{flex:1;min-width:0;padding:0 0 80px}
+.inner{max-width:1000px;margin:0 auto;padding:0 34px}
+
+/* ---------- Portada ---------- */
+header.hero{background:linear-gradient(135deg,var(--marino) 0%,var(--marino2) 100%);color:#fff;padding:52px 0 44px;margin-bottom:34px}
+header.hero .inner{max-width:1000px}
+header.hero .kicker{font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:#eecb8f}
+header.hero h1{font-family:Newsreader,Georgia,serif;font-size:36px;line-height:1.2;margin:10px 0 12px;font-weight:650}
+header.hero p{color:#d6d5ee;max-width:760px;margin:0 0 18px}
+.meta{display:flex;gap:26px;flex-wrap:wrap;font-size:12.5px;color:#b6b4de;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.meta b{color:#fff;font-weight:600}
+
+/* ---------- Tipografía ---------- */
+h2{font-family:Newsreader,Georgia,serif;font-size:25px;color:var(--marino);margin:52px 0 4px;font-weight:650;letter-spacing:-.2px}
+h2 .num{display:inline-block;background:var(--marino);color:#fff;font-size:13px;width:30px;height:30px;line-height:30px;
+  text-align:center;border-radius:6px;margin-right:11px;vertical-align:3px;font-weight:600}
+h2+.lead{color:var(--gris);margin:0 0 22px;font-size:14.5px;border-bottom:2px solid var(--linea);padding-bottom:14px}
+h3{font-family:Newsreader,Georgia,serif;font-size:19px;color:var(--marino2);margin:34px 0 10px;font-weight:640}
+h4{font-size:15px;color:var(--tinta);margin:22px 0 7px;font-weight:660}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:5px}
+code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:13px;font-family:"DM Mono","Cascadia Mono",Consolas,monospace}
+a{color:var(--marino2)}
+.small{font-size:13px;color:var(--gris)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--linea);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:560px}
+th{background:var(--marino);color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:12.6px;
+  letter-spacing:.2px;vertical-align:bottom;position:sticky;top:0}
+td{padding:8px 11px;border-top:1px solid var(--linea);vertical-align:top}
+tbody tr:nth-child(even){background:#fafbfc}
+td b{color:var(--marino2)}
+table.sm{font-size:12.8px}
+th.g,td.g{background:#f0f3f6}
+
+/* ---------- Marcadores ---------- */
+.box{border:1px solid var(--linea);border-left:4px solid var(--marino2);background:#fff;border-radius:0 8px 8px 0;padding:13px 16px;margin:16px 0}
+.box .t{font-weight:660;font-size:13px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:5px;color:var(--marino2)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.tip{border-left-color:var(--verde)} .tip .t{color:var(--verde)}
+.err{border-left-color:var(--acento)} .err .t{color:var(--acento2)}
+.nue{border-left-color:var(--ambar)} .nue .t{color:var(--ambar)}
+.key{background:var(--marino);color:#fff;border:none;border-radius:8px;padding:18px 20px;margin:22px 0}
+.key .t{color:#eecb8f}
+.key b{color:#fff}
+.key a{color:#c9c6f7}
+
+/* ---------- Tarjetas ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0 24px}
+.card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:9px;padding:15px 16px}
+.card h5{margin:0 0 7px;font-size:14px;color:var(--marino);font-weight:650}
+.card p,.card ul{font-size:13.3px;margin-bottom:0;color:#3b4552}
+.card ul{padding-left:18px}
+
+/* ---------- Chips ---------- */
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:11px;font-weight:640;letter-spacing:.3px;white-space:nowrap}
+.c-si{background:#e9e9f6;color:var(--verde)} .c-no{background:#fbe9ea;color:var(--acento2)}
+.c-lrs{background:#e6edf6;color:var(--marino2)} .c-par{background:#fdf2dd;color:var(--ambar)}
+
+/* ---------- Algoritmo ---------- */
+.algo{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:6px 0;margin:18px 0}
+.step{display:flex;gap:14px;padding:11px 18px;border-bottom:1px solid var(--linea)}
+.step:last-child{border-bottom:none}
+.step .n{flex:0 0 26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--marino2);color:#fff;font-size:12.5px;font-weight:640}
+.step .b{flex:1;font-size:13.8px}
+.step .b b{color:var(--marino)}
+.step.stop .n{background:var(--acento)}
+.step.go .n{background:var(--verde)}
+
+/* ---------- Casos ---------- */
+.caso{border:1px solid var(--linea);border-radius:9px;background:#fff;margin:20px 0;overflow:hidden}
+.caso .hd{background:#f0f3f6;padding:11px 17px;font-weight:650;color:var(--marino);font-size:14.5px;border-bottom:1px solid var(--linea)}
+.caso .bd{padding:15px 17px}
+.caso .lvl{float:right;font-size:11px;background:var(--marino2);color:#fff;padding:2px 9px;border-radius:10px;font-weight:600}
+details{margin:10px 0 0}
+details summary{cursor:pointer;font-weight:640;color:var(--acento2);font-size:13.6px;padding:7px 0;user-select:none}
+details[open] summary{margin-bottom:8px}
+details .ans{border-left:3px solid var(--verde);padding:2px 0 2px 14px;font-size:13.8px}
+
+/* ---------- Checklist ---------- */
+.chk{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:14px 18px;margin:16px 0}
+.chk h5{margin:0 0 10px;font-size:14.5px;color:var(--marino)}
+.chk label{display:flex;gap:10px;align-items:flex-start;font-size:13.6px;padding:4px 0;cursor:pointer}
+.chk input{margin-top:4px;accent-color:var(--marino2);flex:0 0 auto}
+.chk label.done{color:#93a0ad;text-decoration:line-through}
+
+/* ---------- Flashcards ---------- */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:13px;margin:18px 0}
+.fc{background:#fff;border:1px solid var(--linea);border-left:4px solid var(--marino2);border-radius:0 8px 8px 0;
+  padding:13px 15px;cursor:pointer;transition:.15s}
+.fc:hover{box-shadow:0 3px 10px rgba(13,77,74,.10)}
+.fc .q{font-size:13.6px;font-weight:640;color:var(--marino)}
+.fc .a{font-size:13.3px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--linea);color:#39424e;display:none}
+.fc.open .a{display:block}
+.fc .hint{font-size:11px;color:#9aa4b0;margin-top:6px}
+.fc.open .hint{display:none}
+
+/* ---------- Quiz ---------- */
+#quiz .q{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:15px 17px;margin:14px 0}
+#quiz .qh{font-weight:640;font-size:14.2px;color:var(--marino);margin-bottom:10px}
+#quiz .opt{display:block;padding:8px 11px;border:1px solid var(--linea);border-radius:6px;margin:6px 0;
+  cursor:pointer;font-size:13.6px;transition:.12s}
+#quiz .opt:hover{background:#f4f6f8}
+#quiz .opt.sel{border-color:var(--marino2);background:#eef2f7}
+#quiz .opt.ok{border-color:var(--verde);background:#eeeef8}
+#quiz .opt.bad{border-color:var(--acento);background:#fbebec}
+#quiz .exp{display:none;margin-top:10px;padding:10px 12px;background:#f6f8fa;border-radius:6px;font-size:13.2px;border-left:3px solid var(--marino2)}
+#quiz .exp.show{display:block}
+.qbtn{background:var(--marino);color:#fff;border:none;padding:10px 22px;border-radius:7px;font-size:14px;
+  font-weight:600;cursor:pointer;margin:6px 8px 6px 0}
+.qbtn:hover{background:var(--marino2)}
+.qbtn.alt{background:#fff;color:var(--marino);border:1px solid var(--marino)}
+#score{font-size:16px;font-weight:650;color:var(--marino);margin:16px 0;padding:14px 18px;background:#fff;
+  border:1px solid var(--linea);border-radius:9px;display:none}
+
+/* ---------- Misc ---------- */
+.refs{font-size:13px;counter-reset:r}
+.refs li{margin-bottom:7px}
+hr.sep{border:none;border-top:2px solid var(--linea);margin:44px 0 0}
+.mapa{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:16px 20px;font-family:"DM Mono","Cascadia Mono",Consolas,monospace;
+  font-size:12.6px;line-height:1.75;white-space:pre;overflow-x:auto;color:#2c3641}
+@media print{#nav{display:none}body{background:#fff}.inner{max-width:100%}details{display:block}details .ans{display:block}}
+@media (max-width:900px){#wrap{flex-direction:column}#nav{width:100%;height:auto;position:static;flex:none}.inner{padding:0 18px}}
+
+/* ===== Láminas insertadas (repositorio EII) ===== */
+.laminas{border:1px solid var(--linea);border-radius:10px;background:#fff;padding:16px 18px;margin:26px 0}
+.lam-h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--acento2);font-weight:700;margin-bottom:8px}
+.lam-n{font-size:13.2px;color:var(--gris);margin:0 0 12px}
+.lam-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+figure.lam{margin:0;border:1px solid var(--linea);border-radius:8px;overflow:hidden;background:#fbfcfd}
+figure.lam img{display:block;width:100%;height:auto;background:#fff}
+figure.lam a{display:block;line-height:0}
+figure.lam figcaption{font-size:12.2px;color:#3b4552;padding:9px 11px;border-top:1px solid var(--linea);line-height:1.45}
+figure.lam .cred{display:block;margin-top:4px;font-size:10.5px;color:#9aa4b0;letter-spacing:.3px}
+@media print{.laminas{page-break-inside:avoid}}
+
+
+header.hero .autor-g{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 15px;
+  border:1px solid rgba(255,255,255,.2);border-left:3px solid #e0a35e;
+  border-radius:0 10px 10px 0;max-width:600px;background:rgba(255,255,255,.07)}
+header.hero .autor-g .ini-g{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:#e0a35e;color:#123048;font-weight:700;font-size:.9rem;letter-spacing:.02em}
+header.hero .autor-g .n-g{font-weight:650;font-size:15.5px;line-height:1.25;color:#fff}
+header.hero .autor-g .r-g{font-size:12px;line-height:1.4;color:#a9c3dc}
+
+figure.lam.sinimg{background:rgba(128,128,128,.07)}
+figure.lam.sinimg figcaption{border-top:0;border-left:3px solid var(--acento);padding:10px 12px}
+
+#nav a.navback{display:block;margin:12px 14px 0;padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:6px;color:#fff;font-size:12.8px;font-weight:600;text-align:center;border-left-width:1px}
+#nav a.navback:hover{background:rgba(255,255,255,.1)}
+@media print{#nav a.navback{display:none}}
+
+/* ===== Añadidos del repositorio de endoscopia ===== */
+.pend{border:1px dashed var(--linea);border-radius:9px;background:#fff;padding:16px 18px;margin:18px 0;color:var(--gris);font-size:13.8px}
+.pend b{color:var(--marino)}
+#nav a.off{color:#8f8dc0;font-style:italic}
+#nav a.off::after{content:" · pendiente";font-size:10.5px;color:#8f8dc0}
+.fuente{font-size:12px;color:var(--gris);margin:-6px 0 14px}
+.cambio td:first-child{font-weight:640;color:var(--marino2);width:24%}
+.cambio .ant{color:#7b8592}
+.qz{margin:10px 0 6px}
+.qz .q{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:15px 17px;margin:14px 0}
+.qz .qh{font-weight:640;font-size:14.2px;color:var(--marino);margin-bottom:10px}
+.qz .opt{display:block;padding:8px 11px;border:1px solid var(--linea);border-radius:6px;margin:6px 0;cursor:pointer;font-size:13.6px;transition:.12s}
+.qz .opt:hover{background:#f4f6f8}
+.qz .opt.sel{border-color:var(--marino2);background:#ececf7}
+.qz .opt.ok{border-color:var(--verde);background:#eeeef8}
+.qz .opt.bad{border-color:var(--acento);background:#fbebec}
+.qz .exp{display:none;margin-top:10px;padding:10px 12px;background:#f6f8fa;border-radius:6px;font-size:13.2px;border-left:3px solid var(--marino2)}
+.qz .exp.show{display:block}
+.qz-score{font-size:15px;font-weight:650;color:var(--marino);margin:10px 0 18px;padding:12px 16px;background:#fff;border:1px solid var(--linea);border-radius:9px;display:none}
+.autoev{background:#efeff8;border-radius:10px;padding:4px 18px 14px;margin:30px 0 10px}
+.autoev>h3{margin-top:18px}
+.refs{font-size:12.8px}
+.refs li{margin-bottom:6px}
+.refs a{word-break:break-all}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0}
+.thr{display:flex;flex-wrap:wrap;gap:0;margin:16px 0 22px;border:1px solid var(--linea);border-radius:9px;overflow:hidden;background:#fff}
+.thr>div{flex:1 1 140px;padding:11px 13px;border-right:1px solid var(--linea);font-size:12.8px}
+.thr>div:last-child{border-right:none}
+.thr b{display:block;font-size:15px;color:var(--marino);margin-bottom:3px}
+.thr .v{background:#eeeef8}.thr .a{background:#fdf6e8}.thr .r{background:#fbecec}
+@media print{.qz .exp{display:block}.autoev{background:#fff}}
+/* ===== Perlas por patología ===== */
+.perla{background:#fdf8ee;border:1px solid #ecdcb8;border-left:4px solid #b8862b;border-radius:0 9px 9px 0;padding:12px 16px 10px;margin:12px 0 18px;font-size:13.6px}
+.perla .pt{font-weight:660;color:#7a5512;font-size:14.5px;margin-bottom:6px}
+.perla .pt span{display:inline-block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;background:#b8862b;color:#fff;border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
+.perla dl{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:4px 0 6px}
+.perla dt{font-weight:650;color:#8a6414;font-size:12.2px;padding-top:1px}
+.perla dd{margin:0}
+.perla .pq{border-top:1px dashed #e2cfa3;margin-top:8px;padding-top:7px}
+.perla .pq>b{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:#8a6414}
+.perla .pq ul{margin:4px 0 2px;padding-left:19px}
+.perla .pq li{margin-bottom:4px}
+#soloperlas{display:block;width:calc(100% - 28px);margin:-4px 14px 12px;padding:7px 10px;border-radius:6px;border:1px solid #b8862b;background:transparent;color:#f0d9a6;font-family:inherit;font-weight:600;font-size:12.5px;cursor:pointer}
+#soloperlas[aria-pressed="true"]{background:#b8862b;color:#fff}
+body.solo-perlas main>div.inner>*:not(h2[id^="b"]):not(.perla){display:none!important}
+body.solo-perlas main>div.inner>h2[id^="b"]{margin-top:34px}
+@media (max-width:640px){.perla dl{grid-template-columns:1fr;gap:1px}.perla dd{margin-bottom:6px}}
+@media print{.perla{break-inside:avoid}}
+/* Bloque 0 · láminas de histología (SVG en línea, fuentes/guia/figuras/histologia.py) */
+.histo{--h-panel:#ffffff;--h-panel2:#f2f4f7;--h-fg:var(--tinta);--h-fg2:var(--gris);--h-fg3:#8a94a0;--h-line2:#c7cfd8;
+ --h-marino:var(--marino);--h-marino2:#2e6aa3;--h-rojo:#a3302a;--h-verde:var(--verde);--h-ambar:var(--ambar);--h-zona:#b0561c}
+.histo svg{display:block;width:100%;height:auto}
+.histo svg text{font-family:inherit}
+.histo .h-wide{overflow-x:auto;border:1px solid var(--linea);border-radius:8px;background:#fff;padding:10px}
+.histo .h-wide svg{min-width:520px}
+.histo .h-wide.he{padding:0;border:0;background:none}
+.histo figure.lam svg{background:#fff}
+.histo figure.lam figcaption b{color:var(--tinta)}
+.histo .h-tres{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.histo .h-minis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.histo .h-minis figure.lam svg{padding:8px 8px 0}
+.h-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--gris);margin:10px 0 0}
+.h-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:640px){.histo .h-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.histo .h-wide{overflow:visible}.histo .h-wide svg{min-width:0}}
+.histo .hc{fill:#efb3c3;stroke:#cf8ca1;stroke-width:.8;stroke-linejoin:round}.histo .hn{fill:#4f3c86}.histo .hl{fill:#2b2160}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="buscador.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<div id="wrap">
+<aside id="nav">
+  <div class="brand"><span>Guía de estudio</span><b>Endoscopia 2026</b></div>
+  <a class="navback" href="./">← Volver al repositorio</a>
+  <input id="navsearch" type="search" placeholder="Buscar en todo el repositorio…" autocomplete="off" data-buscador readonly>
+  <button id="soloperlas" type="button" aria-pressed="false">Solo perlas</button>
+  <div id="navlinks">
+  <a href="#inicio">Cómo usar esta guía</a>
+  <div class="grp">Bases del procedimiento</div>
+  <a href="#b0">0 · Calidad · sistemática · antitrombóticos</a>
+  <a href="#b1">1 · Sedación · preparación · simeticona</a>
+  <div class="grp">Tubo digestivo alto</div>
+  <a href="#b2">2 · Esófago</a>
+  <a href="#b3">3 · Estómago · ACHED 2025</a>
+  <a href="#b4">4 · Duodeno · HDA</a>
+  <div class="grp">Intestino delgado</div>
+  <a href="#b5">5 · Cápsula · enteroscopia</a>
+  <div class="grp">Colon y recto</div>
+  <a href="#b6">6 · Pólipos · París · NICE · JNET</a>
+  <a href="#b7">7 · Vigilancia · EII · HDB</a>
+  <div class="grp">Cierre</div>
+  <a href="#fuentes">Fuentes del curso</a>
+  </div>
+</aside>
+
+<main>
+<header class="hero"><div class="inner">
+  <div class="kicker">Postgrado de Gastroenterología · Repaso integrado</div>
+  <h1>Endoscopia 2026</h1>
+  <p>Guía de estudio de endoscopía digestiva para el residente de gastroenterología: calidad y sistemática de examen, sedación y preparación,
+  semiología endoscópica del esófago, estómago, duodeno, intestino delgado (cápsula y enteroscopia) y colon, con las clasificaciones que el informe
+  debe usar (Los Ángeles, Praga, Kimura-Takemoto, EGGIM, OLGA/OLGIM, Forrest, Saurin, París, NICE, JNET, Kudo, Boston) y los intervalos de vigilancia
+  vigentes a diciembre de 2026 (ACHED 2025, MAPS III, ESGE 2023–2026, USMSTF 2020 y 2025, ACG/ASGE 2024–2025), con el marco chileno declarado.</p>
+  <div class="meta">
+    <div><b>Actualizado</b> · diciembre 2026</div>
+    <div><b>Nivel</b> · residente de gastroenterología</div>
+    <div><b>Marco local</b> · Chile</div>
+    <div><b>8 de 8 bloques</b> · 9 perlas · 44 flashcards · 32 preguntas</div>
+  </div>
+  <div class="autor-g">
+    <span class="ini-g">MO</span>
+    <div>
+      <div class="n-g">Dr. Moisés Oropeza</div>
+      <div class="r-g">Residente de Gastroenterología, Universidad de los Andes · Clínica Dávila / Clínica Universidad de los Andes — autoría y edición</div>
+    </div>
+  </div>
+</div></header>
+
+<div class="inner">
+
+<h2 id="inicio">Cómo usar esta guía</h2>
+<p class="lead">Cada bloque es autosuficiente y sigue la misma estructura, para que se pueda estudiar por separado o repasar en orden.</p>
+<div class="cards">
+  <div class="card"><h5>Contenido</h5><p>Definiciones y clasificaciones vigentes, umbrales numéricos y algoritmos con fármaco, dosis y criterio de falla.</p></div>
+  <div class="card"><h5>Qué cambió</h5><p>Tabla al inicio de cada bloque con lo nuevo frente a la guía previa (lo vigente antes de la última actualización de cada guía frente a lo vigente a diciembre de 2026).</p></div>
+  <div class="card"><h5>Perlas</h5><p>Caja ámbar en cada tema: definición, hallazgo endoscópico, histología, conducta y lo que se pregunta en la visita o el examen. El botón <b>Solo perlas</b> del índice deja visibles únicamente estas cajas para un repaso rápido.</p></div>
+  <div class="card"><h5>Marcadores</h5><p><b>Idea clave</b> para el examen oral, <b>error frecuente</b>, <b>perla</b> y <b>Chile</b> cuando la guía local (ACHED) o la disponibilidad cambian la conducta.</p></div>
+  <div class="card"><h5>Autoevaluación</h5><p>Cada bloque cierra con un caso clínico, flashcards (clic para ver la respuesta) y preguntas con corrección razonada.</p></div>
+</div>
+<div class="box nue"><div class="t">Sobre la evidencia</div>
+<p>No hay un texto base único: cada bloque se construyó sobre las guías vigentes de ESGE, ACG/ASGE, AGA, USMSTF y la guía chilena ACHED 2025, marcando dónde discrepan. Las dosis de sedación son orientativas para el adulto y se titulan según respuesta; la decisión final es del equipo que seda. Las imágenes endoscópicas no se incluyen en esta versión: el atlas usa esquemas propios y deja el espacio para fotos del autor.</p></div>
+
+<!-- ================= BLOQUE 0 ================= -->
+<h2 id="b0"><span class="num">0</span>Calidad, sistemática de examen, documentación y manejo periprocedimiento</h2>
+<p class="lead">Una endoscopía de calidad es la que tiene indicación, ve toda la mucosa que debe ver, describe lo que encuentra con una clasificación validada y lo fotografía, y no daña. Los indicadores de calidad son la versión medible de esa definición; las clasificaciones del resto del repositorio son su lenguaje.</p>
+
+<h3 id="b0-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>Antes</th><th>Ahora</th></tr></thead>
+<tbody>
+<tr><td>Calidad en endoscopía digestiva alta (EDA)</td><td class="ant">ESGE 2016: inspección ≥ 7 min, documentación básica.</td><td><b>ESGE 2025</b> (Endoscopy 2025;57:1268): cupo ≥ 20 min, ayuno ≥ 6 h sólidos y ≥ 2 h líquidos, <b>escala de visibilidad de mucosa</b> validada en el informe, fotodocumentación de reparos, ≥ 7 min, terminología estandarizada y biopsias según MAPS. <b>ACG/ASGE 2025</b> (Am J Gastroenterol 2025;120:290): 18 indicadores; fotodocumentación de 7 reparos ≥ 90 %, Los Ángeles ≥ 98 %, Praga ≥ 95 %.</td></tr>
+<tr><td>Calidad en colonoscopía</td><td class="ant">Tasa de detección de adenomas (ADR) ≥ 25 %; retiro ≥ 6 min.</td><td><b>ACG/ASGE 2024</b>: ADR ≥ <b>35 %</b> en tamizaje (≥ 40 % hombres, ≥ 30 % mujeres), detección de lesiones serradas sésiles (SSL) ≥ 6 %, tiempo de retiro ≥ <b>8 min</b>, intubación cecal ≥ 95 % en tamizaje. ESGE mantiene ADR ≥ 25 % como mínimo.</td></tr>
+<tr><td>Agonistas del receptor de GLP-1</td><td class="ant">Suspender 1 semana (ASA 2023).</td><td>Recomendación multisociedad 2024: en general <b>continuar</b> y dieta líquida 24 h antes; ESGE/ESGENA 2026: <b>individualizar</b>; ACHED 2025: omitir una dosis (1 semana en semanales). Ver controversia abajo.</td></tr>
+</tbody></table></div>
+
+<h3 id="b0-s2">Antes de entrar: indicación, consentimiento y riesgo</h3>
+<ul>
+<li><b>Indicación apropiada</b> documentada en ≥ 95 % (ACG/ASGE 2025). Si la indicación no es estándar, justificarla por escrito.</li>
+<li><b>Consentimiento</b> que incluya la sedación (ESGE/ESGENA 2026, recomendación fuerte).</li>
+<li><b>Ayuno</b>: ≥ 6 h sólidos, líquidos claros hasta 2 h antes (ESGE 2025, ACHED 2025).</li>
+<li><b>Riesgo anestésico</b>: clase ASA, vía aérea (Mallampati, apnea obstructiva del sueño, STOP-BANG), alergias, embarazo. Pasa al bloque 1.</li>
+<li><b>Pausa de seguridad</b> antes de iniciar (identidad, procedimiento, alergias, antitrombóticos, plan de sedación).</li>
+</ul>
+
+<h3 id="b0-s3">Antitrombóticos periendoscopía</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>Tres números para memorizar</div><dl><dt>Tratamiento</dt><dd><b>P2Y12 7 días</b>, <b>warfarina 5 días</b>, <b>ACOD 2 días</b> antes de un procedimiento de alto riesgo hemorrágico. La aspirina se mantiene casi siempre.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>¿Puente con heparina en fibrilación auricular no valvular con warfarina? <b>No</b>, salvo válvula protésica o estenosis mitral.</li><li>Stent farmacoactivo de 4 meses y polipectomía electiva: <b>diferir</b> hasta completar 12 meses de doble antiagregación.</li></ul></div></div>
+
+<p>Marco BSG/ESGE 2021 (actualización): se cruzan el <b>riesgo hemorrágico del procedimiento</b> y el <b>riesgo trombótico del paciente</b>.</p>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:24%">Procedimiento</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>Bajo riesgo hemorrágico</td><td>Diagnóstica con biopsias, CPRE con prótesis sin esfinterotomía, enteroscopía diagnóstica, cápsula, prótesis luminal, ablación con argón de Barrett.</td></tr>
+<tr><td>Alto riesgo hemorrágico</td><td>Polipectomía, EMR, ESD, esfinterotomía, ampulectomía, dilatación, PEG, ligadura de várices, punción por endosonografía con aguja, POEM, terapia de várices.</td></tr>
+</tbody></table></div>
+<div class="algo">
+<div class="step go"><span class="n">1</span><div class="b"><b>Bajo riesgo hemorrágico</b>: continuar aspirina, P2Y12 y warfarina (INR en rango terapéutico la semana previa). Anticoagulante oral directo (ACOD): <b>omitir la dosis de la mañana</b> del procedimiento.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Alto riesgo, P2Y12</b>: riesgo trombótico bajo → suspender clopidogrel, prasugrel o ticagrelor <b>7 días</b> antes y mantener aspirina. Riesgo alto (stent coronario reciente: farmacoactivo &lt; 12 meses, convencional &lt; 1 mes) → mantener aspirina y decidir con cardiología; diferir si es electivo.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Alto riesgo, warfarina</b>: suspender <b>5 días</b> antes; INR &lt; 1,5 el día del procedimiento. Puente con heparina de bajo peso molecular solo si el riesgo trombótico es alto (válvula mecánica mitral, fibrilación auricular con válvula protésica o estenosis mitral, tromboembolismo venoso &lt; 3 meses, trombofilia grave).</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Alto riesgo, ACOD</b>: última dosis <b>2 días</b> antes (3 días si dabigatrán con ClCr 30–50 mL/min; considerar 5 días si ClCr &lt; 30 con apixabán, rivaroxabán o edoxabán). Sin puente.</div></div>
+<div class="step stop"><span class="n">5</span><div class="b"><b>Reinicio</b>: warfarina la noche del procedimiento; ACOD a las 48–72 h según hemostasia; P2Y12 al día siguiente o cuando la hemostasia lo permita. Documentarlo en el informe.</div></div>
+</div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Suspender la aspirina en prevención secundaria para una polipectomía. El sangrado diferido con aspirina sola no aumenta de forma relevante; la suspensión sí aumenta los eventos cardiovasculares. La excepción es la ESD y la ampulectomía, donde se discute caso a caso.</p></div>
+
+<h3 id="b0-s4">Sistemática de examen y fotodocumentación</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:22%">Examen</th><th>Qué documentar</th><th>Meta</th></tr></thead>
+<tbody>
+<tr><td><b>EDA</b></td><td>Esófago, unión esofagogástrica, cardias/fondo en retroflexión, cuerpo, incisura, antro/píloro, segunda porción duodenal y cada hallazgo (ACG/ASGE 2025). En población de riesgo de cáncer gástrico: protocolo sistemático de <b>22 imágenes</b> (Yao) o equivalente.</td><td>Fotos ≥ 90 %; inspección ≥ 7 min; escala de limpieza gástrica (Toronto, Barcelona, PEACE o GRACE).</td></tr>
+<tr><td><b>Colonoscopía</b></td><td>Válvula ileocecal y orificio apendicular (intubación cecal), íleon si corresponde, retroflexión rectal, cada lesión con tamaño, morfología (París), localización y técnica de resección.</td><td>Intubación cecal ≥ 95 % (tamizaje); retiro ≥ 8 min; preparación adecuada ≥ 90 %.</td></tr>
+<tr><td><b>Barrett</b></td><td>Praga (C y M), islotes, lesiones visibles con París, una foto por centímetro.</td><td>≥ 1 min por cm de Barrett; cromoendoscopía virtual o con ácido acético.</td></tr>
+</tbody></table></div>
+<div class="box nue"><div class="t">Indicadores de mayor peso</div>
+<p><b>EDA</b>: indicación apropiada, EDA &lt; 24 h en hemorragia alta hospitalizada (≥ 80 %), Los Ángeles al describir esofagitis, Praga en Barrett, estigmas de Forrest en toda úlcera, tratamiento endoscópico de las úlceras con sangrado activo o vaso visible (≥ 90 %), biopsias por Sydney en riesgo de cáncer gástrico. <b>Colonoscopía</b>: ADR, tiempo de retiro, intubación cecal, preparación adecuada, intervalo de vigilancia correcto.</p></div>
+
+<h3 id="b0-s5">Ayuno, agonistas de GLP-1 y profilaxis antibiótica</h3>
+<ul>
+<li><b>Agonistas del receptor de GLP-1</b> (semaglutida, tirzepatida, liraglutida): enlentecen el vaciamiento y aumentan el residuo gástrico. Las guías no coinciden: la declaración multisociedad (AGA, ASA y otras, 2024) sugiere continuar y dieta líquida 24 h antes en la mayoría; ACHED 2025 propone omitir una dosis; ESGE/ESGENA 2026 pide individualizar. Si hay náuseas, distensión o se planifica sedación profunda: dieta líquida 24 h, considerar suspender y, si hay residuo, aspirar o diferir. La ecografía gástrica a pie de cama ayuda donde está disponible.</li>
+<li><b>Profilaxis antibiótica</b>: gastrostomía endoscópica percutánea (cefazolina 1–2 g EV), cirrosis con hemorragia digestiva (ceftriaxona 1 g/día hasta 7 días), CPRE con drenaje incompleto previsible o colangitis esclerosante, punción de lesiones mediastínicas. No en la endocarditis para endoscopía de rutina.</li>
+</ul>
+
+<h3 id="b0-s6">Endoscopía en el embarazo</h3>
+<ul>
+<li>Solo con indicación fuerte (hemorragia, sospecha de neoplasia, coledocolitiasis sintomática); si es diferible, segundo trimestre.</li>
+<li>Decúbito lateral izquierdo después de las 20 semanas (compresión aortocava); monitoreo fetal según edad gestacional y decisión obstétrica.</li>
+<li>Sedación: propofol o midazolam en dosis mínimas eficaces, con anestesia y obstetricia (ESGE/ESGENA 2026). Preparación de colon: polietilenglicol (PEG); evitar fosfato de sodio.</li>
+</ul>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Calidad = indicación + mucosa visible + tiempo de examen + clasificación validada + foto + intervalo correcto. En antitrombóticos: aspirina casi nunca se suspende; P2Y12 7 días, warfarina 5 días, ACOD 2 días antes de un procedimiento de alto riesgo.</p></div>
+
+<div class="autoev">
+<h3 id="b0-s7">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Hombre de 72 años con fibrilación auricular no valvular en apixabán 5 mg cada 12 h y stent farmacoactivo coronario hace 3 años, con aspirina 100 mg. ClCr 55 mL/min. Colonoscopía de seguimiento con alta probabilidad de polipectomía de una lesión de 25 mm.</p>
+<details><summary>¿Cómo maneja los antitrombóticos?</summary><div class="ans">
+<p>Polipectomía de una lesión grande = <b>alto riesgo hemorrágico</b>. Apixabán: última dosis 2 días antes (48 h), sin puente. Aspirina: <b>mantener</b> (prevención secundaria; stent antiguo). Reinicio de apixabán a las 48–72 h según la hemostasia lograda; cierre profiláctico con clips si la lesión es proximal al ángulo esplénico (ESGE 2024).</p>
+</div></details>
+</div></div>
+
+<h3 id="b0-s8">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Tiempo mínimo de inspección en una EDA diagnóstica (ESGE 2025)</div><div class="a">≥ 7 minutos desde la intubación a la extubación, en un cupo de ≥ 20 minutos.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">ADR mínima en colonoscopía de tamizaje (ACG/ASGE 2024)</div><div class="a">≥ 35 % (≥ 40 % hombres, ≥ 30 % mujeres); SSL ≥ 6 %; retiro ≥ 8 min.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Suspensión de clopidogrel antes de una polipectomía grande (riesgo trombótico bajo)</div><div class="a">7 días, manteniendo la aspirina.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">ACOD antes de un procedimiento de bajo riesgo hemorrágico</div><div class="a">Omitir solo la dosis de la mañana del procedimiento.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Siete reparos que la ACG/ASGE 2025 pide fotografiar en la EDA</div><div class="a">Esófago, unión esofagogástrica, cardias/fondo, cuerpo, incisura, antro/píloro y segunda porción duodenal.</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b0-s9">Preguntas</h3>
+<div class="qz" data-b="b0"></div>
+<script type="application/json" class="qz-data" data-b="b0">[
+{"p":"Paciente con warfarina por válvula mecánica mitral que requiere una polipectomía de 22 mm. ¿Conducta?","o":["Continuar warfarina con INR terapéutico","Suspender warfarina 5 días y puente con heparina de bajo peso molecular","Suspender warfarina 2 días sin puente","Diferir indefinidamente la polipectomía"],"c":1,"e":"Alto riesgo hemorrágico y alto riesgo trombótico (válvula mecánica mitral): suspender warfarina 5 días con puente de heparina de bajo peso molecular."},
+{"p":"¿Cuál de estos procedimientos es de bajo riesgo hemorrágico según BSG/ESGE 2021?","o":["Esfinterotomía","Gastrostomía endoscópica","Cápsula endoscópica","Dilatación esofágica"],"c":2,"e":"Cápsula, endoscopía diagnóstica con biopsias y enteroscopía diagnóstica son de bajo riesgo; las demás son de alto riesgo."},
+{"p":"Según ESGE 2025, el informe de una EDA diagnóstica debe incluir:","o":["Solo los hallazgos patológicos","Una escala validada de visibilidad de mucosa","La dosis de propofol exclusivamente","El tiempo de cada segmento por separado"],"c":1,"e":"ESGE 2025 agrega una escala de visibilidad de mucosa validada (por ejemplo, Toronto, Barcelona, PEACE o GRACE) como medida de calidad."},
+{"p":"Usuario de semaglutida semanal, sin síntomas digestivos, para EDA con sedación moderada. ¿Qué sugieren ACHED 2025 y la declaración multisociedad 2024?","o":["Ambas, suspender 4 semanas","ACHED: omitir una dosis; multisociedad: en general continuar con dieta líquida 24 h","Ambas, contraindicar la sedación","No hay recomendaciones"],"c":1,"e":"Las guías difieren: ACHED 2025 propone omitir una dosis (1 semana en semanales) y la declaración multisociedad 2024 sugiere continuar con dieta líquida 24 h antes; ESGE/ESGENA 2026 pide individualizar."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Areia M, Esposito G, Leclercq P, et al. Performance measures for upper gastrointestinal endoscopy: ESGE Quality Improvement Initiative – Update 2025. Endoscopy. 2025;57:1268-1297. doi:<a href="https://doi.org/10.1055/a-2674-4912">10.1055/a-2674-4912</a></li>
+<li>Yadlapati R, Early D, Iyer PG, et al. Quality indicators for upper GI endoscopy. Am J Gastroenterol. 2025;120:290-312. doi:<a href="https://doi.org/10.14309/ajg.0000000000003252">10.14309/ajg.0000000000003252</a></li>
+<li>Rex DK, Anderson JC, Butterly LF, et al. Quality indicators for colonoscopy. Gastrointest Endosc / Am J Gastroenterol. 2024.</li>
+<li>Veitch AM, Radaelli F, Alikhan R, et al. Endoscopy in patients on antiplatelet or anticoagulant therapy: BSG/ESGE guideline update. Gut. 2021;70:1611-1628.</li>
+<li>Latorre G, Espino A, Araya R, et al. Guía ACHED para la detección del cáncer gástrico incipiente y la vigilancia de condiciones premalignas gástricas. Gastroenterol Hepatol. 2025. doi:<a href="https://doi.org/10.1016/j.gastrohep.2025.502633">10.1016/j.gastrohep.2025.502633</a></li>
+<li>Triantafyllou K, Tziatzios G, Tham TC, et al. Sedation for gastrointestinal endoscopy: ESGE and ESGENA Guideline. Endoscopy. 2026. doi:<a href="https://doi.org/10.1055/a-2898-6540">10.1055/a-2898-6540</a></li>
+</ol>
+
+<!-- ================= BLOQUE 1 ================= -->
+<h2 id="b1"><span class="num">1</span>Sedación y preparación (alta, colon y cápsula)</h2>
+<p class="lead">La sedación decide la tolerancia y buena parte de los eventos adversos; la preparación decide si la endoscopía sirve. Ambas se planifican antes del día del examen y se documentan: el nivel de sedación alcanzado y la escala de limpieza son indicadores de calidad.</p>
+
+<h3 id="b1-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>Antes</th><th>Ahora</th></tr></thead>
+<tbody>
+<tr><td>Sedación</td><td class="ant">ESGE/ESGENA/ESA 2015 (propofol administrado por no anestesiólogos, NAAP); ASGE 2018.</td><td><b>ESGE/ESGENA 2026</b>: propofol de primera línea según recursos y legislación; midazolam con opioide cuando se requiere analgesia; <b>remimazolam</b> sugerido en adultos mayores y con comorbilidad cardiovascular o respiratoria; capnografía en alto riesgo de hipoxemia; antagonistas solo si fallan las maniobras no farmacológicas; escalas y listas de alta; acompañante obligatorio; opción sin sedación si el paciente la prefiere.</td></tr>
+<tr><td>Preparación de colon</td><td class="ant">USMSTF 2014; ESGE 2019.</td><td><b>USMSTF 2025</b>: dosis dividida para todos; dieta restringida <b>solo el día previo</b> (baja en residuos en desayuno y almuerzo); preferir 2 L sobre 4 L; <b>simeticona oral ≥ 320 mg</b> (sugerencia débil); meta de preparación adecuada ≥ 90 % por endoscopista y por unidad; repetir dentro de 1 año si fue inadecuada; esquema intensificado para riesgo de mala preparación.</td></tr>
+<tr><td>Preparación de EDA</td><td class="ant">Sin preparación de mucosa.</td><td><b>ACHED 2025</b>: solución de simeticona + N-acetilcisteína 20–30 min antes (ej. 100 mL de agua + simeticona 100–200 mg + N-acetilcisteína 600 mg).</td></tr>
+</tbody></table></div>
+
+<h3 id="b1-s2">Niveles de sedación y evaluación previa</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th>Nivel</th><th>Respuesta</th><th>Vía aérea y ventilación</th><th>Quién</th></tr></thead>
+<tbody>
+<tr><td>Mínima (ansiólisis)</td><td>Normal a la voz</td><td>Sin efecto</td><td>Equipo de endoscopía</td></tr>
+<tr><td>Moderada (consciente)</td><td>Intencionada a la voz o al tacto suave</td><td>Sin intervención; ventilación adecuada</td><td>Profesional dedicado a la sedación</td></tr>
+<tr><td>Profunda</td><td>Intencionada a estímulo repetido o doloroso</td><td>Puede requerir apoyo</td><td>Personal entrenado en rescate de vía aérea (propofol)</td></tr>
+<tr><td>Anestesia general</td><td>No despertable</td><td>Requiere apoyo frecuente</td><td>Anestesiólogo</td></tr>
+</tbody></table></div>
+<p>La sedación es un continuo: quien seda a nivel moderado debe poder rescatar al paciente de un nivel profundo. Evaluación previa: <b>clase ASA</b>, Mallampati, apnea obstructiva del sueño (STOP-BANG), obesidad, enfermedad pulmonar o cardíaca, consumo de benzodiacepinas, opioides o alcohol, alergia al huevo o la soya (no contraindica el propofol en la práctica actual).</p>
+<div class="box"><div class="t">Cuándo pedir anestesiólogo</div>
+<p>ASA ≥ IV o ASA III con vía aérea difícil, apnea obstructiva grave, embarazo, procedimiento largo o complejo (CPRE compleja, ESD, POEM), intolerancia previa a la sedación moderada, consumo crónico de opioides o benzodiacepinas, riesgo de aspiración y hemorragia con inestabilidad (ESGE/ESGENA 2026).</p></div>
+
+<h3 id="b1-s3">Fármacos: dosis en el adulto</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>Titular, no calcular</div><dl><dt>Fisiopatología</dt><dd>El midazolam tarda <b>3–5 min</b> en llegar a su pico; el propofol, 30–60 s. La sinergia con opioides reduce las dosis necesarias de ambos.</dd><dt>Tratamiento</dt><dd>Adulto mayor o ASA III–IV: <b>mitad de la dosis inicial</b> e incrementos más espaciados.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>¿Cuánto dura el flumazenil? <b>≈ 1 h</b>: menos que el midazolam; vigilar resedación.</li><li>¿El propofol tiene antagonista? <b>No</b>: el rescate es la vía aérea.</li></ul></div></div>
+
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:15%">Fármaco</th><th>Inicio y titulación</th><th>Adulto mayor (≥ 65–70) o ASA III–IV</th><th>Latencia · duración</th><th>Antagonista</th></tr></thead>
+<tbody>
+<tr><td><b>Midazolam</b></td><td>1–2 mg EV; luego 0,5–1 mg cada 2–3 min. Habitual total ≤ 5 mg (≈ 0,05–0,07 mg/kg)</td><td>0,5–1 mg; incrementos de 0,5 mg; total habitual ≤ 2,5–3 mg</td><td>1–2 min (pico 3–5) · 15–80 min</td><td>Flumazenil 0,2 mg EV en 15 s; repetir 0,2 mg cada 60 s, máximo 1 mg</td></tr>
+<tr><td><b>Fentanilo</b></td><td>50–100 µg EV; luego 25 µg cada 2–5 min. Habitual total ≤ 150–200 µg (≈ 1–1,5 µg/kg)</td><td>25–50 µg; total habitual ≤ 100 µg</td><td>1–2 min · 30–60 min</td><td>Naloxona 0,04–0,4 mg EV cada 2–3 min (titular de a 0,04 mg)</td></tr>
+<tr><td><b>Meperidina</b></td><td>25–50 mg EV; incrementos de 25 mg; total ≤ 100–150 mg</td><td>Evitar (normeperidina, delirio, convulsiones; contraindicada con IMAO)</td><td>3–6 min · 1–3 h</td><td>Naloxona</td></tr>
+<tr><td><b>Propofol</b></td><td>Bolo inicial 0,5–1 mg/kg (o 40 mg si &lt; 70 kg, 60 mg si ≥ 70 kg); luego 10–20 mg cada 30–60 s según respuesta. Sedación balanceada: midazolam 1 mg ± fentanilo 25–50 µg previo, con menos propofol</td><td>0,25–0,5 mg/kg, más lento; incrementos de 10 mg</td><td>30–60 s · 4–8 min</td><td>No tiene: soporte de vía aérea</td></tr>
+<tr><td><b>Remimazolam</b></td><td>5 mg EV en 1 min; luego 2,5 mg con ≥ 2 min de intervalo (ficha FDA)</td><td>ASA III–IV: 2,5–5 mg inicial según criterio</td><td>1–2 min · 10–20 min (metabolismo por esterasas)</td><td>Flumazenil</td></tr>
+</tbody></table></div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Repetir el midazolam antes del pico (3–5 min) porque "no hace efecto": se acumula y aparece la depresión respiratoria al terminar el examen. Con opioide asociado el efecto es sinérgico: bajar la dosis de ambos. El flumazenil dura menos que el midazolam: observar ≥ 2 h por resedación.</p></div>
+<div class="box"><div class="t">Chile</div>
+<p>Midazolam, fentanilo y propofol están en el arsenal habitual. El remimazolam no tiene uso habitual en Chile a diciembre de 2026 (verificar registro en el ISP). El propofol administrado por endoscopista depende de la normativa institucional: en la mayoría de los centros lo administra anestesia.</p></div>
+
+<h3 id="b1-s4">Monitoreo y alta</h3>
+<ul>
+<li>Profesional dedicado a la sedación, oximetría y presión arterial; ECG en cardiópatas; <b>capnografía</b> en alto riesgo de hipoxemia o sedación profunda (ESGE/ESGENA 2026, sugerencia). Oxígeno suplementario de rutina.</li>
+<li>Hipoxemia: primero maniobras (estímulo, tracción mandibular, aumentar O₂, retirar el endoscopio); antagonistas solo si no responde.</li>
+<li>Alta con escala estandarizada (Aldrete modificado ≥ 9 o PADSS ≥ 9) y <b>acompañante</b>; sin conducir ni firmar documentos por 24 h; información oral y escrita con teléfono de contacto.</li>
+</ul>
+
+<h3 id="b1-s5">Preparación de colon</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>La segunda dosis manda</div><dl><dt>Endoscopía</dt><dd>El intervalo entre la última toma y el examen es el principal determinante de la limpieza del colon derecho: iniciar <b>4–6 h antes</b>, terminar <b>≥ 2 h antes</b>.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>BBPS 6 con un segmento en 1: <b>inadecuada</b>.</li><li>Simeticona ≥ 320 mg: mejora la limpieza y las burbujas; <b>no</b> aumentó la ADR.</li></ul></div></div>
+
+<div class="algo">
+<div class="step go"><span class="n">1</span><div class="b"><b>Dieta</b>: solo el día previo; desayuno y almuerzo bajos en residuo (o líquidos completos), luego líquidos claros (USMSTF 2025). Restricciones más largas no mejoran la limpieza en el paciente estándar.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Dosis dividida</b>: mitad la tarde previa y mitad la mañana del examen, iniciando la segunda <b>4–6 h antes</b> y terminando <b>≥ 2 h antes</b> de la sedación. Para exámenes de la tarde, toda la preparación el mismo día es aceptable.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Agente</b>: PEG de 4 L, PEG de 2 L con ascorbato, PEG de 1 L, picosulfato de sodio con citrato de magnesio, o sulfatos orales. Preferir 2 L por tolerancia. Evitar hiperosmolares (picosulfato, sulfatos) en ERC, insuficiencia cardíaca, cirrosis descompensada; el fosfato de sodio está proscrito por nefropatía aguda por fosfato.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Simeticona</b>: agregar ≥ 320 mg a la preparación (USMSTF 2025; ESGE 2019 también la sugiere): más preparaciones adecuadas y menos burbujas, sin aumento demostrado de la ADR.</div></div>
+<div class="step stop"><span class="n">5</span><div class="b"><b>Riesgo de mala preparación</b> (cirrosis, Parkinson, diabetes, opioides, tricíclicos, gastroparesia, cirugía colorrectal previa, constipación, &gt; 65 años, preparación inadecuada previa): PEG 4 L dividido + <b>bisacodilo 15 mg</b> la tarde previa + dieta baja en residuos días 3 y 2 previos y líquidos claros el día 1.</div></div>
+</div>
+<div class="tw"><table class="sm">
+<thead><tr><th>Escala de Boston (BBPS)</th><th>Puntaje por segmento (derecho, transverso, izquierdo)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Segmento no preparado: mucosa no visible por heces sólidas que no se pueden limpiar</td></tr>
+<tr><td>1</td><td>Parte de la mucosa visible; otras áreas no por tinción, heces residuales o líquido opaco</td></tr>
+<tr><td>2</td><td>Restos menores de tinción, heces pequeñas o líquido opaco; mucosa bien visible</td></tr>
+<tr><td>3</td><td>Toda la mucosa bien visible, sin residuos</td></tr>
+</tbody></table></div>
+<p><b>Adecuada</b> = BBPS total ≥ 6 con <b>cada segmento ≥ 2</b>. Se puntúa <b>después</b> del lavado y la aspiración. Inadecuada → repetir dentro de 1 año (antes si hubo hallazgos o síntomas) con esquema intensificado; si el resto del examen fue adecuado y no se ven lesiones &gt; 5 mm, el intervalo puede mantenerse según el segmento comprometido.</p>
+
+<h3 id="b1-s6">Preparación de EDA y de cápsula</h3>
+<ul>
+<li><b>EDA</b> (ACHED 2025): 100 mL de agua + <b>simeticona 100–200 mg + N-acetilcisteína 600 mg</b> por boca 20–30 min antes. Mejora la visibilidad gástrica; no se ha demostrado aumento de la detección de neoplasias. Evitar en riesgo de aspiración, vómitos, reflujo grave o restricción de líquidos.</li>
+<li><b>Cápsula de delgado</b> (ESGE): PEG 2 L la tarde previa o la mañana del examen y simeticona antes de la ingesta; ayuno de 8–12 h; líquidos claros 2 h después y comida liviana 4 h después de ingerir la cápsula.</li>
+<li><b>Simeticona por el canal de trabajo</b>: útil en la irrigación, pero deja residuos en los canales. Usar la menor concentración eficaz, nunca en el frasco de agua del equipo, y asegurar el reprocesamiento según la normativa local.</li>
+</ul>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Sedación: titular, esperar el pico, bajar dosis en el adulto mayor y con opioide; antagonistas solo como rescate. Colon: dosis dividida, segunda toma 4–6 h antes y terminar ≥ 2 h antes, simeticona ≥ 320 mg, BBPS ≥ 2 en cada segmento.</p></div>
+
+<div class="autoev">
+<h3 id="b1-s7">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Mujer de 78 años, 52 kg, EPOC moderada y apnea del sueño sin CPAP, en tramadol crónico, para colonoscopía por anemia ferropénica. Colonoscopía previa suspendida por preparación inadecuada (BBPS 1-2-2).</p>
+<details><summary>¿Plan de sedación y preparación?</summary><div class="ans">
+<p><b>Sedación</b>: ASA III con vía aérea de riesgo y apnea no tratada: idealmente con anestesia; si se hace con sedación moderada, midazolam 0,5–1 mg y fentanilo 25 µg con incrementos lentos, capnografía y O₂. Remimazolam, donde esté disponible, es la alternativa que sugiere ESGE/ESGENA 2026 en este perfil. <b>Preparación</b>: riesgo de mala preparación (edad, opioide, preparación inadecuada previa): esquema intensificado con PEG 4 L dividido + bisacodilo 15 mg + dieta baja en residuos 3 días + simeticona ≥ 320 mg. Evitar hiperosmolares si hay ERC.</p>
+</div></details>
+</div></div>
+
+<h3 id="b1-s8">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Dosis máxima de flumazenil por episodio</div><div class="a">1 mg (0,2 mg cada 60 s). Observar ≥ 2 h por resedación.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Bolo inicial de propofol en el adulto sano</div><div class="a">0,5–1 mg/kg (40 mg &lt; 70 kg; 60 mg ≥ 70 kg), luego 10–20 mg según respuesta.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Definición de preparación adecuada con BBPS</div><div class="a">Total ≥ 6 y cada segmento ≥ 2.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Dosis de simeticona en la preparación de colon (USMSTF 2025)</div><div class="a">≥ 320 mg por vía oral.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Solución de premedicación de EDA según ACHED 2025</div><div class="a">100 mL agua + simeticona 100–200 mg + N-acetilcisteína 600 mg, 20–30 min antes.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Fármaco sugerido por ESGE/ESGENA 2026 en adultos mayores con comorbilidad cardiorrespiratoria</div><div class="a">Remimazolam (benzodiacepina de acción ultracorta, metabolismo por esterasas).</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b1-s9">Preguntas</h3>
+<div class="qz" data-b="b1"></div>
+<script type="application/json" class="qz-data" data-b="b1">[
+{"p":"Colonoscopía a las 8:00 h. ¿Cuándo debe iniciar la segunda mitad de una preparación dividida?","o":["La noche previa a las 22:00","4–6 h antes del examen, terminando ≥ 2 h antes","Al despertar, 1 h antes","No se divide en exámenes matinales"],"c":1,"e":"La segunda dosis se inicia 4–6 h antes y debe terminar al menos 2 h antes de la sedación. Para un examen a las 8:00 h significa tomarla de madrugada (≈ 3:00–4:00 h)."},
+{"p":"Durante una EDA con midazolam 3 mg y fentanilo 75 µg, la saturación cae a 86 %. ¿Primer paso?","o":["Flumazenil 0,5 mg","Naloxona 0,4 mg","Estímulo, tracción mandibular, aumentar O₂ y, si persiste, retirar el endoscopio","Intubación inmediata"],"c":2,"e":"ESGE/ESGENA 2026: los antagonistas se reservan para eventos que no responden a medidas no farmacológicas."},
+{"p":"BBPS 3-3-1 tras lavado. ¿Cómo se clasifica?","o":["Adecuada (total 7)","Inadecuada (un segmento &lt; 2)","Excelente","No aplica"],"c":1,"e":"Adecuada exige cada segmento ≥ 2, no solo un total ≥ 6."},
+{"p":"¿Cuál de estos pacientes requiere esquema intensificado de preparación según USMSTF 2025?","o":["Mujer de 50 años sana","Hombre de 68 años con Parkinson y constipación","Hombre de 45 años para tamizaje","Mujer de 60 años con hipotiroidismo compensado"],"c":1,"e":"Parkinson, constipación y edad &gt; 65 son factores de riesgo de preparación inadecuada."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Triantafyllou K, Tziatzios G, Tham TC, et al. Sedation for gastrointestinal endoscopy: ESGE and ESGENA Guideline. Endoscopy. 2026. doi:<a href="https://doi.org/10.1055/a-2898-6540">10.1055/a-2898-6540</a></li>
+<li>Dumonceau JM, Riphaus A, Schreiber F, et al. Non-anesthesiologist administration of propofol for GI endoscopy: ESGE, ESGENA and ESA Guideline – Updated June 2015. Endoscopy. 2015;47:1175-1189.</li>
+<li>ASGE Standards of Practice Committee. Guidelines for sedation and anesthesia in GI endoscopy. Gastrointest Endosc. 2018;87:327-337.</li>
+<li>Jacobson BC, Anderson JC, Burke CA, et al. Optimizing bowel preparation quality for colonoscopy: consensus recommendations by the US Multi-Society Task Force on Colorectal Cancer. Gastroenterology / Am J Gastroenterol / Gastrointest Endosc. 2025.</li>
+<li>Hassan C, East J, Radaelli F, et al. Bowel preparation for colonoscopy: ESGE Guideline – Update 2019. Endoscopy. 2019;51:775-794.</li>
+<li>Lai EJ, Calderwood AH, Doros G, et al. The Boston bowel preparation scale. Gastrointest Endosc. 2009;69:620-625.</li>
+<li>Latorre G, et al. Guía ACHED 2025 (recomendación 2.2). Gastroenterol Hepatol. 2025. doi:<a href="https://doi.org/10.1016/j.gastrohep.2025.502633">10.1016/j.gastrohep.2025.502633</a></li>
+</ol>
+
+<!-- ================= BLOQUE 2 ================= -->
+<h2 id="b2"><span class="num">2</span>Esófago: semiología endoscópica, esofagitis, Barrett, várices y neoplasia escamosa</h2>
+<p class="lead">El esófago se examina dos veces: al entrar, buscando lesiones antes de que el roce y la insuflación las alteren, y al salir, con cromoendoscopía virtual. Casi todo lo que se encuentra tiene una clasificación que el informe debe usar: Los Ángeles, Praga, París, EREFS, Zargar, Baveno.</p>
+
+<h3 id="b2-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>Antes</th><th>Ahora</th></tr></thead>
+<tbody>
+<tr><td>ERGE por endoscopía</td><td class="ant">Lyon 1.0 (2018): solo Los Ángeles C/D, Barrett largo y estenosis péptica eran concluyentes.</td><td><b>Lyon 2.0 (2023)</b>: <b>Los Ángeles B</b> pasa a ser evidencia concluyente de ERGE (junto a C, D, Barrett confirmado por biopsia y estenosis péptica). Los Ángeles A no es concluyente.</td></tr>
+<tr><td>Intervalos en Barrett</td><td class="ant">Un intervalo de 3–5 años para todo Barrett sin displasia.</td><td><b>ESGE 2023</b>: 1–3 cm cada 5 años; 3–10 cm cada 3 años; ≥ 10 cm en centro experto; &lt; 1 cm sin vigilancia; considerar suspender a los 75 años. <b>AGA 2025</b>: vigilancia condicional en Barrett sin displasia, en contra en mucosa columnar &lt; 1 cm, a favor (fuerte) de luz blanca de alta definición más cromoendoscopía e IBP diario.</td></tr>
+<tr><td>Displasia de bajo grado</td><td class="ant">Vigilancia o ablación indistintamente.</td><td>ESGE 2023 y AGA 2024: <b>ablación</b> si la displasia de bajo grado se confirma por un segundo patólogo experto (ESGE: en dos endoscopías).</td></tr>
+</tbody></table></div>
+
+<h3 id="b2-s2">Semiología normal y reparos</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:30%">Reparo</th><th>Distancia desde los incisivos (adulto)</th></tr></thead>
+<tbody>
+<tr><td>Esfínter esofágico superior</td><td>15–18 cm</td></tr>
+<tr><td>Impresión del arco aórtico y bronquio izquierdo</td><td>22–26 cm</td></tr>
+<tr><td>Impronta auricular izquierda (pulsátil)</td><td>30–35 cm</td></tr>
+<tr><td>Unión escamocolumnar (línea Z) y unión esofagogástrica</td><td>38–40 cm</td></tr>
+<tr><td>Pinzamiento diafragmático</td><td>A nivel o 1–2 cm bajo la unión</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Unión esofagogástrica</b> = extremo proximal de los pliegues gástricos (criterio occidental) o extremo distal de los vasos en empalizada (criterio japonés), con insuflación moderada.</li>
+<li><b>Hernia hiatal</b>: distancia ≥ 2 cm entre la unión y el pinzamiento diafragmático. En retroflexión, clasificación de la válvula de <b>Hill</b> (I: pliegue firme que abraza el endoscopio; II: menos definido, se abre con la respiración; III: pliegue ausente, hiato abierto; IV: hiato abierto con hernia y sin pliegue).</li>
+<li>Mucosa escamosa normal: rosada pálida con red vascular submucosa en ramas; con luz de banda estrecha (NBI) se ven los asas capilares intrapapilares (IPCL) como puntos finos.</li>
+</ul>
+
+<h3 id="b2-s3">Esofagitis por reflujo: Los Ángeles</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th>Grado</th><th>Definición</th><th>Lyon 2.0</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Una o más soluciones de continuidad ≤ 5 mm que no se extienden entre las crestas de dos pliegues</td><td>No concluyente</td></tr>
+<tr><td>B</td><td>Al menos una &gt; 5 mm, sin continuidad entre crestas de dos pliegues</td><td><b>Concluyente</b></td></tr>
+<tr><td>C</td><td>Continuas entre crestas de ≥ 2 pliegues, &lt; 75 % de la circunferencia</td><td>Concluyente</td></tr>
+<tr><td>D</td><td>≥ 75 % de la circunferencia</td><td>Concluyente; reevaluar tras 8 semanas de IBP para descartar Barrett</td></tr>
+</tbody></table></div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Biopsiar o describir Barrett sobre una esofagitis C o D. La inflamación simula y oculta la metaplasia: tratar 8–12 semanas con IBP en dosis doble y repetir la endoscopía.</p></div>
+
+<h3 id="b2-s4">Esófago de Barrett</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>Praga y Seattle en una línea</div><dl><dt>Definición</dt><dd><b>≥ 1 cm</b> de mucosa columnar sobre la unión + metaplasia intestinal.</dd><dt>Endoscopía</dt><dd>Informe <b>CxMy</b> desde el extremo de los pliegues gástricos; biopsias de lesiones visibles primero, luego <b>4 cuadrantes cada 2 cm</b>.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>Mucosa columnar &amp;lt; 1 cm: <b>no biopsiar ni vigilar</b>.</li><li>Displasia de bajo grado confirmada: <b>ablación</b>.</li></ul></div></div>
+
+<p><b>Definición</b>: ≥ 1 cm de mucosa columnar sobre la unión esofagogástrica con metaplasia intestinal en la biopsia (ACG 2022, ESGE 2023). <b>Praga</b>: C = extensión circunferencial (cm), M = extensión máxima, ambas desde la unión; las lenguas se describen; los islotes no se cuentan en M.</p>
+<div class="algo">
+<div class="step go"><span class="n">1</span><div class="b"><b>Examen</b>: luz blanca de alta definición + cromoendoscopía virtual o ácido acético; ≥ 1 min por cm; lesiones visibles con París y resección endoscópica (no biopsia) si son focales.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Biopsias</b>: primero las lesiones visibles (frasco aparte); luego protocolo de <b>Seattle</b>: 4 cuadrantes cada 2 cm (cada 1 cm si hay antecedente de displasia).</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Sin displasia</b>: ESGE 2023 → 1–3 cm cada 5 años, 3–10 cm cada 3 años, ≥ 10 cm centro experto; ACG 2022 → &lt; 3 cm cada 5 años, ≥ 3 cm cada 3 años. IBP diario.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Indefinido para displasia</b>: optimizar IBP y repetir en 6 meses. <b>Displasia de bajo grado</b> confirmada por segundo patólogo: ablación con radiofrecuencia (alternativa: vigilancia a 6 y 12 meses, luego anual).</div></div>
+<div class="step stop"><span class="n">5</span><div class="b"><b>Displasia de alto grado o T1a</b>: resección endoscópica de toda lesión visible + ablación del Barrett residual. T1b de bajo riesgo (≤ 500 µm, bien diferenciado, sin invasión linfovascular): resección en centro experto. Tras erradicación: displasia de alto grado o cáncer → control a 1, 2, 3, 4, 5, 7 y 10 años; bajo grado → 1, 3 y 5 años (ESGE 2023).</div></div>
+</div>
+
+<h3 id="b2-s5">Esofagitis eosinofílica</h3>
+<ul>
+<li><b>EREFS</b>: Edema (0–1), anillos (<i>Rings</i> 0–3), exudados (0–2), surcos (<i>Furrows</i> 0–1), estenosis (0–1). Documentarlo en ≥ 95 % de los casos sospechados (ACG/ASGE 2025).</li>
+<li><b>Biopsias</b>: ≥ 6 de al menos 2 niveles (proximal/medio y distal) en toda disfagia sin causa evidente, aunque la mucosa se vea normal. Diagnóstico: ≥ 15 eosinófilos por campo de gran aumento con clínica compatible.</li>
+</ul>
+
+<h3 id="b2-s6">Várices esofágicas</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th>Descriptor</th><th>Clasificación</th><th>Implicancia</th></tr></thead>
+<tbody>
+<tr><td>Tamaño (Baveno)</td><td><b>Pequeñas</b> &lt; 5 mm (desaparecen con insuflación) · <b>grandes</b> &gt; 5 mm</td><td>Grandes o pequeñas con signos rojos o Child C → profilaxis primaria (betabloqueador no selectivo preferido en Baveno VII; ligadura si no se puede)</td></tr>
+<tr><td>Signos rojos</td><td>Marcas en látigo, puntos rojo cereza, manchas hematoquísticas</td><td>Mayor riesgo de sangrado</td></tr>
+<tr><td>Várices gástricas (Sarin)</td><td>GOV1 (curvatura menor), GOV2 (fondo), IGV1 (fondo aisladas), IGV2 (ectópicas gástricas)</td><td>GOV1 se trata como esofágicas; GOV2/IGV1: cianoacrilato o TIPS/BRTO</td></tr>
+</tbody></table></div>
+
+<h3 id="b2-s7">Lesiones agudas: cáusticos, Mallory-Weiss, infecciones</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th>Zargar</th><th>Hallazgo</th><th>Pronóstico y conducta</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Normal</td><td>Alta precoz</td></tr>
+<tr><td>1</td><td>Edema e hiperemia</td><td>Realimentación precoz</td></tr>
+<tr><td>2a</td><td>Friabilidad, erosiones, exudados, úlceras superficiales</td><td>Bajo riesgo de estenosis</td></tr>
+<tr><td>2b</td><td>2a + úlceras profundas o circunferenciales</td><td>Estenosis en ≈ 70 %</td></tr>
+<tr><td>3a / 3b</td><td>Necrosis focal / extensa</td><td>Alto riesgo de estenosis, perforación y muerte; 3b considerar cirugía</td></tr>
+<tr><td>4</td><td>Perforación</td><td>Cirugía</td></tr>
+</tbody></table></div>
+<p>Endoscopía idealmente entre 12 y 48 h tras la ingesta; evitarla entre los días 5 y 15 (fase de mayor fragilidad de la pared). La TC con contraste predice mejor la necrosis transmural en los casos graves. <b>Candidiasis</b>: Kodsi I (pocas placas &lt; 2 mm) a IV (placas confluentes con estrechez luminal).</p>
+
+<h3 id="b2-s8">Neoplasia escamosa superficial</h3>
+<ul>
+<li><b>Lugol</b>: el epitelio displásico no capta yodo ("área lugol-negativa"); el <b>signo del color rosado</b> a los 2–3 min sugiere displasia de alto grado o carcinoma. Con NBI: área café (<i>brownish area</i>).</li>
+<li><b>Clasificación de la JES</b> (magnificación): tipo A (IPCL normales o levemente alterados, no neoplasia) · B1 (IPCL en asa dilatados y tortuosos: EP/LPM) · B2 (vasos sin asa, en red: MM/SM1) · B3 (vasos muy engrosados &gt; 60 µm: SM2 o más profundo).</li>
+<li>Indicación de ESD: lesiones limitadas a EP/LPM; MM/SM1 sin compromiso ganglionar es indicación relativa. Población de riesgo: alcohol, tabaco, cáncer de cabeza y cuello (cromoendoscopía virtual obligatoria según ESGE 2025), acalasia, cáusticos.</li>
+</ul>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Los Ángeles B ya es ERGE (Lyon 2.0). Barrett = ≥ 1 cm + metaplasia intestinal, Praga y Seattle; intervalos por longitud (5 años 1–3 cm, 3 años 3–10 cm). Toda lesión visible se reseca. Zargar 2b o peor predice estenosis.</p></div>
+
+<div class="autoev">
+<h3 id="b2-s9">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Hombre de 58 años con pirosis crónica. EDA: lengüeta circunferencial de mucosa asalmonada que llega a 4 cm sobre los pliegues gástricos, con extensión máxima a 7 cm. No hay lesiones visibles con NBI. Biopsias de Seattle: metaplasia intestinal sin displasia.</p>
+<details><summary>¿Cómo se informa y cuál es el intervalo?</summary><div class="ans">
+<p>Barrett <b>C4M7</b> sin displasia. Por longitud máxima 3–10 cm: <b>vigilancia cada 3 años</b> (ESGE 2023; ACG 2022 también 3 años para ≥ 3 cm), con alta definición, cromoendoscopía y Seattle cada 2 cm; IBP diario. Suspender a los 75 años o con expectativa de vida &lt; 5 años.</p>
+</div></details>
+</div></div>
+
+<h3 id="b2-s10">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Diferencia entre Los Ángeles A y B</div><div class="a">A: soluciones ≤ 5 mm; B: al menos una &gt; 5 mm, ambas sin continuidad entre pliegues.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Qué mide la M de Praga</div><div class="a">La extensión máxima de mucosa columnar (incluidas las lenguas) desde la unión esofagogástrica.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Protocolo de Seattle</div><div class="a">Biopsias de 4 cuadrantes cada 2 cm (cada 1 cm con antecedente de displasia), después de las lesiones visibles.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Cinco componentes de EREFS</div><div class="a">Edema, anillos, exudados, surcos y estenosis.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Signo del color rosado</div><div class="a">Área lugol-negativa que vira a rosado en 2–3 min: sugiere displasia de alto grado o carcinoma escamoso.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Ventana para evitar la endoscopía tras ingesta de cáusticos</div><div class="a">Días 5 a 15 (mayor fragilidad y riesgo de perforación).</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b2-s11">Preguntas</h3>
+<div class="qz" data-b="b2"></div>
+<script type="application/json" class="qz-data" data-b="b2">[
+{"p":"Esofagitis con una erosión de 8 mm que no une pliegues. Según Lyon 2.0, ¿qué significa?","o":["Los Ángeles A, no concluyente","Los Ángeles B, evidencia concluyente de ERGE","Los Ángeles C, concluyente","Requiere pH-metría para clasificar"],"c":1,"e":"Una erosión &gt; 5 mm sin continuidad entre pliegues es Los Ángeles B; Lyon 2.0 la considera concluyente."},
+{"p":"Mucosa columnar de 7 mm sobre la unión esofagogástrica, sin lesiones. ¿Conducta según ESGE 2023 y AGA 2025?","o":["Biopsias de Seattle y vigilancia a 5 años","Sin biopsias de rutina ni vigilancia","Ablación con radiofrecuencia","EDA anual"],"c":1,"e":"Línea Z irregular o mucosa columnar &lt; 1 cm: no se biopsia de rutina ni se vigila."},
+{"p":"Barrett C2M3 con displasia de bajo grado confirmada por un segundo patólogo en dos endoscopías. ¿Conducta?","o":["Vigilancia a 3 años","Ablación con radiofrecuencia","Esofagectomía","Suspender el IBP"],"c":1,"e":"ESGE 2023 recomienda ablación en la displasia de bajo grado confirmada; la vigilancia estrecha es alternativa solo por preferencia del paciente."},
+{"p":"Ingesta de cáustico hace 20 h. EDA: úlceras profundas circunferenciales sin necrosis. ¿Grado de Zargar y riesgo principal?","o":["2a, bajo riesgo de estenosis","2b, alto riesgo de estenosis","3b, perforación inminente","1, alta precoz"],"c":1,"e":"Úlceras profundas o circunferenciales = Zargar 2b; ≈ 70 % desarrolla estenosis."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Gyawali CP, Yadlapati R, Fass R, et al. Updates to the modern diagnosis of GERD: Lyon consensus 2.0. Gut. 2024;73:361-371.</li>
+<li>Weusten BLAM, Bisschops R, Dinis-Ribeiro M, et al. Diagnosis and management of Barrett esophagus: ESGE Guideline. Endoscopy. 2023;55:1124-1146. doi:<a href="https://doi.org/10.1055/a-2176-2440">10.1055/a-2176-2440</a></li>
+<li>Shaheen NJ, Falk GW, Iyer PG, et al. Diagnosis and management of Barrett's esophagus: an updated ACG guideline. Am J Gastroenterol. 2022;117:559-587.</li>
+<li>AGA Clinical Practice Guideline on Surveillance of Barrett's Esophagus. Gastroenterology. 2025. doi:<a href="https://doi.org/10.1053/j.gastro.2025.09.012">10.1053/j.gastro.2025.09.012</a></li>
+<li>Rubenstein JH, et al. AGA Clinical Practice Guideline on Endoscopic Eradication Therapy of Barrett's Esophagus and Related Neoplasia. Gastroenterology. 2024;166:1020-1055.</li>
+<li>Hirano I, Moy N, Heckman MG, et al. Endoscopic assessment of the oesophageal features of eosinophilic oesophagitis (EREFS). Gut. 2013;62:489-495.</li>
+<li>de Franchis R, Bosch J, Garcia-Tsao G, et al. Baveno VII – Renewing consensus in portal hypertension. J Hepatol. 2022;76:959-974.</li>
+<li>Zargar SA, Kochhar R, Mehta S, Mehta SK. The role of fiberoptic endoscopy in the management of corrosive ingestion. Gastrointest Endosc. 1991;37:165-169.</li>
+<li>Oyama T, Inoue H, Arima M, et al. Prediction of the invasion depth of superficial squamous cell carcinoma based on microvessel morphology: magnifying endoscopic classification of the Japan Esophageal Society. Esophagus. 2017;14:105-112.</li>
+</ol>
+
+<!-- ================= BLOQUE 3 ================= -->
+<h2 id="b3"><span class="num">3</span>Estómago: gastritis, condiciones premalignas (ACHED 2025, MAPS III) y cáncer gástrico incipiente</h2>
+<p class="lead">Chile es un país de alta incidencia de cáncer gástrico: toda EDA diagnóstica en un adulto es, además, un tamizaje oportunista. La guía ACHED 2025 convierte esa idea en conducta: estratificar el riesgo en cada examen, biopsiar según Sydney, clasificar con OLGA/OLGIM y vigilar solo a quien lo necesita.</p>
+
+<h3 id="b3-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>Antes</th><th>Ahora</th></tr></thead>
+<tbody>
+<tr><td>Guía chilena</td><td class="ant">ACHED 2014.</td><td><b>ACHED 2025</b> (con la Sociedad Chilena de Gastroenterología, GRADE y Delphi): tres categorías de riesgo, intervalos por OLGA/OLGIM y por endoscopía (Kimura-Takemoto, EGGIM), criterios explícitos para no vigilar.</td></tr>
+<tr><td>Guía europea</td><td class="ant">MAPS II (2019).</td><td><b>MAPS III (2025)</b>: cromoendoscopía virtual para guiar biopsias; biopsias en 2 frascos (antro/incisura y cuerpo); Kimura ≥ C3 o EGGIM ≥ 5 u OLGA/OLGIM III/IV → cada 3 años; suspender &gt; 80 años; criterios de resección curativa en 4 categorías de riesgo.</td></tr>
+<tr><td>Indicación de ESD</td><td class="ant">Indiferenciado ≤ 2 cm como indicación expandida.</td><td>Japón (JGES 2020) y MAPS III: diferenciado intramucoso de cualquier tamaño sin úlcera o ≤ 30 mm con úlcera = indicación estándar; indiferenciado intramucoso ≤ 20 mm sin úlcera = considerar.</td></tr>
+</tbody></table></div>
+
+<h3 id="b3-s2">Examen sistemático y limpieza</h3>
+<ul>
+<li>Premedicación con simeticona y N-acetilcisteína (bloque 1); lavado y aspiración hasta ver toda la mucosa; insuflación suficiente para borrar los pliegues del cuerpo.</li>
+<li>Recorrido sistemático en anteversión y retroflexión (cardias, fondo, curvatura menor alta, ángulo, antro), con fotodocumentación; tiempo de inspección ≥ 7 min. Escalas de limpieza validadas: <b>Toronto</b>, <b>Barcelona</b>, PEACE, GRACE.</li>
+<li><b>Mucosa normal sin Helicobacter</b>: disposición regular de las vénulas colectoras (<b>RAC</b>) en cuerpo y ángulo con luz blanca de alta definición; con magnificación, patrón en "panal de abejas". Con RAC presente ACHED 2025 permite omitir biopsias si el endoscopista está entrenado.</li>
+</ul>
+
+<h3 id="b3-s3">Gastritis: clasificación de Kyoto</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:24%">Hallazgo</th><th>Puntaje</th><th>Sugiere</th></tr></thead>
+<tbody>
+<tr><td>Atrofia (Kimura-Takemoto)</td><td>0: C0–C1 · 1: C2–C3 · 2: O1–O3</td><td>Infección actual o pasada</td></tr>
+<tr><td>Metaplasia intestinal</td><td>0: ninguna · 1: antro · 2: antro y cuerpo</td><td>Riesgo persistente</td></tr>
+<tr><td>Pliegues engrosados (≥ 5 mm)</td><td>0–1</td><td>Infección activa</td></tr>
+<tr><td>Nodularidad</td><td>0–1</td><td>Infección activa (frecuente en jóvenes)</td></tr>
+<tr><td>Enrojecimiento difuso</td><td>0: no · 1: leve o con RAC · 2: intenso</td><td>Infección activa</td></tr>
+</tbody></table></div>
+<p>Puntaje total 0–8: <b>≥ 2</b> sugiere infección por <i>H. pylori</i>; ≥ 4 se asocia a mayor riesgo de cáncer. Hallazgos de mucosa ya erradicada: enrojecimiento en mapa (<i>map-like redness</i>).</p>
+
+<h3 id="b3-s4">Atrofia y metaplasia por endoscopía</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th>Clasificación</th><th>Cómo se aplica</th><th>Alto riesgo</th></tr></thead>
+<tbody>
+<tr><td><b>Kimura-Takemoto</b></td><td>Borde de atrofia: <b>C1</b> (solo antro), <b>C2</b> (curvatura menor baja), <b>C3</b> (curvatura menor alta) · <b>O1</b> (borde entre curvatura menor y pared anterior), <b>O2</b> (pared anterior), <b>O3</b> (atrofia de todo el cuerpo)</td><td>≥ C3 (ACHED 2025, MAPS III)</td></tr>
+<tr><td><b>EGGIM</b></td><td>Metaplasia intestinal con cromoendoscopía virtual en 5 áreas (antro curvatura menor y mayor, incisura, cuerpo curvatura menor y mayor): 0 ninguna, 1 ≤ 30 %, 2 &gt; 30 % del área. Total 0–10</td><td>&gt; 4 (es decir, ≥ 5)</td></tr>
+</tbody></table></div>
+
+<h3 id="b3-s5">Biopsias y estadificación histológica</h3>
+<ul>
+<li><b>Sydney actualizado</b> en la primera EDA de todo adulto ≥ 40 años, o a cualquier edad con familiar de primer grado con cáncer gástrico o hallazgos sugerentes (ACHED 2025): antro (2), incisura (1) y cuerpo (2), más biopsias dirigidas a áreas sospechosas; frascos separados antro/incisura y cuerpo (MAPS III: al menos 2 frascos).</li>
+<li>Buscar <i>H. pylori</i> en todo adulto con EDA diagnóstica si no se ha estudiado (ACHED 2025, recomendación fuerte), y erradicar con confirmación posterior.</li>
+<li><b>OLGA</b> (atrofia) y <b>OLGIM</b> (metaplasia): combinan extensión en antro y cuerpo en estadios 0–IV; el informe debe incluir el subtipo de metaplasia (completa o incompleta).</li>
+</ul>
+
+<h3 id="b3-s6">Vigilancia según ACHED 2025</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>Los números chilenos</div><dl><dt>Endoscopía</dt><dd><b>Familiar de primer grado → 5 años · OLGA/OLGIM II → 4 años · III–IV o C3/EGGIM &amp;gt; 4 → 2 años · displasia sin lesión: bajo grado 6–12 meses, alto grado 3–6 meses</b>.</dd><dt>Patología</dt><dd>Sydney: 2 antro + 1 incisura + 2 cuerpo; informar OLGA, OLGIM y subtipo de metaplasia.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>¿Gastritis autoinmune sola? <b>Cada 4 años</b>.</li><li>¿Diferencia con MAPS III? Estadio avanzado <b>cada 3 años</b> en Europa.</li></ul></div></div>
+
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:44%">Situación</th><th>Intervalo de EDA</th></tr></thead>
+<tbody>
+<tr><td>Sin condición premaligna, con familiar de primer grado con cáncer gástrico</td><td><b>Cada 5 años</b></td></tr>
+<tr><td>OLGA u OLGIM II</td><td><b>Cada 4 años</b></td></tr>
+<tr><td>OLGA u OLGIM III–IV</td><td><b>Cada 2 años</b></td></tr>
+<tr><td>Endoscopía de alto riesgo: Kimura-Takemoto ≥ C3 o EGGIM &gt; 4</td><td><b>Cada 2 años</b></td></tr>
+<tr><td>Displasia de bajo grado sin lesión focal (tras nueva EDA por experto con IEE)</td><td>Cada <b>6–12 meses</b></td></tr>
+<tr><td>Displasia de alto grado sin lesión focal (tras nueva EDA por experto con IEE)</td><td>Cada <b>3–6 meses</b></td></tr>
+<tr><td>Neoplasia incipiente resecada (endoscópica o gastrectomía subtotal)</td><td>A los <b>3–6 meses</b> y luego <b>anual</b></td></tr>
+<tr><td>Gastritis atrófica autoinmune sin otros factores</td><td>Cada <b>4 años</b> (acortar si hay <i>H. pylori</i> o tumor neuroendocrino)</td></tr>
+</tbody></table></div>
+<div class="box nue"><div class="t">Cuándo no vigilar (ACHED 2025, 4.3)</div>
+<p>(1) Mucosa endoscópicamente normal (RAC o patrón normal con IEE) sin otros factores de riesgo; (2) OLGA/OLGIM 0 sin infección persistente ni familiar de primer grado; (3) atrofia o metaplasia leve, completa y limitada al antro (OLGA/OLGIM I) sin infección persistente ni familiar; (4) expectativa de vida limitada.</p></div>
+<div class="box"><div class="t">ACHED 2025 frente a MAPS III</div>
+<p>Ambas estratifican por OLGA/OLGIM y por endoscopía (Kimura ≥ C3, EGGIM ≥ 5). <b>ACHED</b> es más estricta para el estadio avanzado (cada <b>2 años</b>) y agrega <b>OLGA/OLGIM II cada 4 años</b> y familiar de primer grado cada 5 años, coherente con la alta incidencia chilena. <b>MAPS III</b> propone cada <b>3 años</b> para el estadio avanzado y no vigila la atrofia o metaplasia limitada al antro salvo factores de riesgo (antecedente familiar, metaplasia incompleta, infección persistente). En Chile manda ACHED.</p></div>
+
+<h3 id="b3-s7">Cáncer gástrico incipiente: reconocer, caracterizar, decidir</h3>
+<ul>
+<li><b>Definición</b>: limitado a mucosa o submucosa, independiente de los ganglios. Aspecto de gastritis focal, erosión, úlcera o pólipo; describir tamaño, <b>París</b>, patrón vascular y de superficie, y tomar 2 biopsias dirigidas (MAPS III).</li>
+<li><b>MESDA-G</b> (algoritmo simple con magnificación): <b>línea de demarcación</b> + <b>patrón microvascular irregular</b> o <b>microsuperficie irregular</b> = cáncer (sistema VS de Yao).</li>
+<li>Sin signos de invasión profunda no se pide endosonografía, TC ni PET de rutina antes de la resección (MAPS III).</li>
+</ul>
+<div class="tw"><table class="sm">
+<thead><tr><th>Resultado tras resección (MAPS III)</th><th>Criterios</th><th>Conducta</th></tr></thead>
+<tbody>
+<tr><td>Curativa, riesgo muy bajo (&lt; 0,5–1 %)</td><td>En bloque R0; displasia o pT1a diferenciado, sin invasión linfovascular; cualquier tamaño sin úlcera o ≤ 30 mm con úlcera</td><td>Solo vigilancia</td></tr>
+<tr><td>Curativa, riesgo bajo (&lt; 3 %)</td><td>En bloque R0, sin invasión linfovascular y: pT1b ≤ 500 µm diferenciado ≤ 30 mm, o pT1a indiferenciado ≤ 20 mm sin úlcera</td><td>Completar estadificación; comité</td></tr>
+<tr><td>Riesgo local</td><td>Resección fragmentada o margen lateral positivo en lesión por lo demás curativa</td><td>Vigilancia o retratamiento endoscópico</td></tr>
+<tr><td>No curativa (alto riesgo)</td><td>Margen vertical positivo, invasión linfovascular o &gt; 500 µm; indiferenciado con úlcera o &gt; 20 mm; pT1b &gt; 30 mm; intramucoso ulcerado &gt; 30 mm</td><td>Estadificación y cirugía</td></tr>
+</tbody></table></div>
+
+<h3 id="b3-s8">Úlcera, pólipos y otras lesiones gástricas</h3>
+<ul>
+<li><b>Úlcera gástrica</b>: biopsias de bordes y fondo o control endoscópico para descartar cáncer (≥ 80 %, ACG/ASGE 2025). Estadios de Sakita-Miwa: A1–A2 (activa), H1–H2 (en cicatrización), S1 (cicatriz roja) y S2 (cicatriz blanca).</li>
+<li><b>Pólipos</b>: de glándulas fúndicas (IBP; resecar si &gt; 10 mm o en poliposis), hiperplásicos (<i>H. pylori</i>; resecar si &gt; 10 mm o pediculados), adenomas (resecar y biopsiar la mucosa de fondo), tumores neuroendocrinos tipo 1 (gastritis autoinmune, múltiples, &lt; 1 cm: vigilancia o resección), tipo 3 (esporádico: tratar como cáncer).</li>
+<li><b>Gastropatía hipertensiva portal</b> (mosaico; leve o grave con manchas rojas) frente a <b>ectasia vascular antral</b> (bandas longitudinales "en sandía" o difusa en panal; asociada a cirrosis, esclerodermia, ERC): la ectasia se trata con argón o ligadura; la gastropatía no responde a terapia endoscópica.</li>
+<li><b>Lesiones subepiteliales</b>: describir capa de origen por endosonografía; signo de la almohada (lipoma); GIST ≥ 2 cm o con rasgos de riesgo → resecar.</li>
+</ul>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Toda EDA en Chile estratifica el riesgo: RAC normal = bajo riesgo; <i>H. pylori</i> sin atrofia = riesgo reversible (erradicar); atrofia o metaplasia = riesgo persistente (Sydney, OLGA/OLGIM y vigilancia: II cada 4 años, III–IV o C3/EGGIM &gt; 4 cada 2 años).</p></div>
+
+<div class="autoev">
+<h3 id="b3-s9">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Mujer de 55 años, de origen mapuche, con dispepsia. EDA: atrofia con borde en la pared anterior del cuerpo; con NBI, metaplasia en &gt; 30 % de antro (ambas curvaturas) e incisura, y focal en curvatura menor del cuerpo. Sydney: <i>H. pylori</i> positivo, OLGIM III con metaplasia incompleta.</p>
+<details><summary>¿Clasificación y plan?</summary><div class="ans">
+<p>Kimura-Takemoto <b>O2</b>; EGGIM 2+2+2+1+0 = <b>7</b>; OLGIM III con metaplasia incompleta: riesgo persistente alto. Plan: erradicar <i>H. pylori</i> y confirmar la erradicación; <b>EDA de vigilancia cada 2 años</b> por endoscopista entrenado con IEE (ACHED 2025; MAPS III diría 3 años). La etnia mapuche es factor de riesgo reconocido por la guía.</p>
+</div></details>
+</div></div>
+
+<h3 id="b3-s10">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Tres categorías de riesgo de ACHED 2025</div><div class="a">Bajo (sin infección, atrofia, metaplasia ni familiar), reversible (<i>H. pylori</i> sin atrofia ni metaplasia), persistente (atrofia o metaplasia).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Intervalo ACHED para OLGA/OLGIM III–IV</div><div class="a">Cada 2 años (MAPS III: cada 3 años).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Qué es RAC y qué significa</div><div class="a">Disposición regular de vénulas colectoras en el cuerpo: mucosa sin <i>H. pylori</i>, alto valor predictivo negativo.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Puntaje EGGIM de alto riesgo</div><div class="a">&gt; 4 (≥ 5) sobre 10.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Criterios de cáncer en MESDA-G</div><div class="a">Línea de demarcación más patrón microvascular o de microsuperficie irregular.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Biopsias del Sydney actualizado</div><div class="a">2 antro, 1 incisura, 2 cuerpo (más dirigidas), en frascos separados.</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b3-s11">Preguntas</h3>
+<div class="qz" data-b="b3"></div>
+<script type="application/json" class="qz-data" data-b="b3">[
+{"p":"Hombre de 45 años, padre con cáncer gástrico, EDA con mucosa normal y OLGA 0, <i>H. pylori</i> negativo. ¿Intervalo según ACHED 2025?","o":["No vigilar","Cada 5 años","Cada 3 años","Anual"],"c":1,"e":"Sin condición premaligna pero con familiar de primer grado: cada 5 años."},
+{"p":"OLGIM I con metaplasia completa limitada al antro, <i>H. pylori</i> erradicado, sin antecedentes familiares. ¿Conducta?","o":["Vigilancia cada 2 años","Vigilancia cada 4 años","No vigilar","ESD"],"c":2,"e":"ACHED 4.3: atrofia o metaplasia leve, completa, antral, OLGA/OLGIM I sin factores adicionales no requiere vigilancia."},
+{"p":"Displasia de alto grado en biopsias de Sydney sin lesión visible en la EDA índice. ¿Primer paso?","o":["Gastrectomía","Repetir EDA por endoscopista experto con IEE lo antes posible","Vigilancia anual","Erradicar y no controlar"],"c":1,"e":"ACHED 4.2: repetir por experto con alta definición e IEE; si no hay lesión, vigilancia cada 3–6 meses."},
+{"p":"ESD de un adenocarcinoma diferenciado de 25 mm, pT1a, ulcerado, R0, sin invasión linfovascular. ¿Categoría MAPS III?","o":["No curativa","Curativa de riesgo muy bajo","Riesgo local","Curativa de riesgo bajo con indicación de cirugía"],"c":1,"e":"pT1a diferenciado, sin invasión linfovascular, ≤ 30 mm con úlcera y en bloque R0 = curativa de riesgo muy bajo."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Latorre G, Espino A, Araya R, et al.; ACHED study group. Chilean Association of Digestive Endoscopy (ACHED) guidelines for the detection of early gastric cancer and surveillance of gastric premalignant conditions in high-risk populations. Gastroenterol Hepatol. 2025. doi:<a href="https://doi.org/10.1016/j.gastrohep.2025.502633">10.1016/j.gastrohep.2025.502633</a></li>
+<li>Dinis-Ribeiro M, et al. Management of epithelial precancerous conditions and early neoplasia of the stomach (MAPS III): ESGE, EHMSG and ESP Guideline update 2025. Endoscopy. 2025. doi:<a href="https://doi.org/10.1055/a-2529-5025">10.1055/a-2529-5025</a></li>
+<li>Kamada T, Haruma K, Inoue K, Shiotani A. Kyoto classification of gastritis. Nihon Shokakibyo Gakkai Zasshi. 2015;112:982-993.</li>
+<li>Kimura K, Takemoto T. An endoscopic recognition of the atrophic border and its significance in chronic gastritis. Endoscopy. 1969;1:87-97.</li>
+<li>Esposito G, Pimentel-Nunes P, Angeletti S, et al. Endoscopic grading of gastric intestinal metaplasia (EGGIM): a multicenter validation study. Endoscopy. 2019;51:515-521.</li>
+<li>Muto M, Yao K, Kaise M, et al. Magnifying endoscopy simple diagnostic algorithm for early gastric cancer (MESDA-G). Dig Endosc. 2016;28:379-393.</li>
+<li>Ono H, Yao K, Fujishiro M, et al. Guidelines for endoscopic submucosal dissection and endoscopic mucosal resection for early gastric cancer (second edition). Dig Endosc. 2021;33:4-20.</li>
+</ol>
+
+<!-- ================= BLOQUE 4 ================= -->
+<h2 id="b4"><span class="num">4</span>Duodeno y hemorragia digestiva alta (ESGE 2026)</h2>
+<p class="lead">El duodeno se examina hasta la segunda porción con la papila a la vista; en la hemorragia, la úlcera duodenal posterior es la lesión que más sangra y más resangra. La actualización ESGE 2026 de la úlcera sangrante cambió el momento de la endoscopía y el lugar del clip sobre el endoscopio (OTSC).</p>
+
+<h3 id="b4-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>ESGE 2021</th><th>ESGE 2026 (úlcera péptica sangrante)</th></tr></thead>
+<tbody>
+<tr><td>Momento de la EDA</td><td class="ant">≤ 24 h tras la reanimación; no ≤ 12 h de rutina.</td><td><b>No</b> emergente (≤ 6 h) ni urgente (≤ 12 h) salvo inestabilidad pese a reanimación adecuada. Se mantiene ≤ 24 h como estándar.</td></tr>
+<tr><td>Procinético</td><td class="ant">Eritromicina 250 mg EV.</td><td>Si no hay eritromicina, <b>metoclopramida EV</b> en hemorragia grave o activa.</td></tr>
+<tr><td>Forrest Ia/Ib</td><td class="ant">OTSC solo como rescate.</td><td><b>OTSC en monoterapia</b> como alternativa de primera línea (menos resangrado). Pinza hemostática con coagulación suave en monoterapia para Ia, Ib y IIa.</td></tr>
+<tr><td>Coágulo adherido (IIb)</td><td class="ant">Considerar remoción.</td><td>Sugiere <b>remover el coágulo</b> y tratar si el endoscopista tiene la competencia.</td></tr>
+<tr><td>Después de la hemostasia</td><td class="ant">IBP en dosis alta 72 h.</td><td>Embolización profiláctica en casos seleccionados (inestabilidad inicial, pared posterior duodenal, úlcera &gt; 2 cm, hemostasia dudosa); hierro antes del alta; <b>alimentación oral dentro de 24 h</b>; sin consenso sobre bloqueadores ácidos competitivos de potasio.</td></tr>
+</tbody></table></div>
+
+<h3 id="b4-s2">Duodeno normal y hallazgos frecuentes</h3>
+<ul>
+<li><b>Bulbo</b> liso, sin pliegues; <b>ángulo superior</b> (giro a derecha y hacia arriba) hacia D2 con pliegues circulares (Kerckring). La <b>papila mayor</b> en la pared medial de D2; para evaluarla bien se necesita visión lateral (duodenoscopio o capuchón).</li>
+<li><b>Enfermedad celíaca</b>: festoneado de pliegues, patrón en mosaico, reducción de pliegues y nodularidad, con sensibilidad baja: <b>biopsiar aunque la mucosa sea normal</b> si hay sospecha. ≥ 4 de duodeno distal + 1–2 del bulbo (ACG 2023), con el paciente consumiendo gluten. Clasificación de <b>Marsh-Oberhuber</b>: 0 normal · 1 linfocitosis intraepitelial (&gt; 25/100 enterocitos) · 2 + hiperplasia de criptas · 3a/3b/3c atrofia vellositaria parcial, subtotal y total.</li>
+<li><b>Adenoma duodenal y poliposis adenomatosa familiar</b>: clasificación de <b>Spigelman</b> (número, tamaño, histología y displasia; estadios 0–IV). Intervalos clásicos: 0–I cada 5 años (estadio I: 3–5), II cada 3 años, III cada 1–2 años, IV evaluación para resección endoscópica o cirugía.</li>
+<li><b>Ampuloma</b>: biopsias, endosonografía si &gt; 1 cm o sospecha de invasión, ampulectomía endoscópica si no hay extensión intraductal &gt; 1 cm.</li>
+</ul>
+
+<h3 id="b4-s3">Hemorragia digestiva alta: antes de la endoscopía</h3>
+<div class="algo">
+<div class="step go"><span class="n">1</span><div class="b"><b>Reanimación</b>: dos vías, cristaloides; transfusión restrictiva con meta de <b>Hb 7–9 g/dL</b> (umbral 8 y meta ≥ 10 en enfermedad cardiovascular). Revertir anticoagulación según riesgo; no retrasar la endoscopía por un INR &lt; 2,5.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Estratificar</b>: <b>Glasgow-Blatchford ≤ 1</b> → manejo ambulatorio sin endoscopía urgente. Rockall completo después de la endoscopía para pronóstico.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>IBP</b>: bolo de 80 mg EV y luego dosis alta (infusión de 8 mg/h o 40 mg EV cada 12 h); no debe retrasar la endoscopía. <b>Eritromicina 250 mg EV</b> 30–120 min antes (metoclopramida si no está disponible).</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Sospecha de várices</b> (cirrosis): vasoactivo (terlipressina 2 mg cada 4 h u octreótido 50 µg bolo y 50 µg/h), ceftriaxona 1 g/día, EDA ≤ 12 h, ligadura; TIPS preventivo (ideal &lt; 72 h) en Child C 10–13 o Child B &gt; 7 con sangrado activo (Baveno VII).</div></div>
+<div class="step stop"><span class="n">5</span><div class="b"><b>Momento</b>: EDA dentro de 24 h; antes solo si persiste la inestabilidad pese a la reanimación (ESGE 2026).</div></div>
+</div>
+
+<h3 id="b4-s4">Forrest: describir, pronosticar, tratar</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>Qué se trata y qué no</div><dl><dt>Endoscopía</dt><dd><b>Ia, Ib, IIa → tratar</b>; IIb → remover el coágulo si hay competencia; <b>IIc y III → no tratar</b>.</dd><dt>Tratamiento</dt><dd>Adrenalina <b>nunca sola</b>. ESGE 2026: OTSC en monoterapia como primera línea posible en Ia/Ib.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>¿Second look de rutina? <b>No</b>.</li><li>Resangrado: segunda endoscopía (OTSC) → embolización → cirugía.</li></ul></div></div>
+
+<div class="tw"><table class="sm">
+<thead><tr><th>Forrest</th><th>Hallazgo</th><th>Resangrado sin tratamiento</th><th>Conducta (ESGE 2026)</th></tr></thead>
+<tbody>
+<tr><td>Ia</td><td>Sangrado en chorro</td><td>≈ 55 % (Ia + Ib)</td><td rowspan="2">Tratamiento endoscópico: combinado (adrenalina + térmico o clip), <b>OTSC en monoterapia</b>, o pinza hemostática con coagulación suave. Nunca adrenalina sola. Polvos hemostáticos no como monoterapia de primera línea</td></tr>
+<tr><td>Ib</td><td>Sangrado en napa</td><td></td></tr>
+<tr><td>IIa</td><td>Vaso visible no sangrante</td><td>≈ 43 %</td><td>Térmico, mecánico (clips o OTSC) o esclerosante, solos o con adrenalina</td></tr>
+<tr><td>IIb</td><td>Coágulo adherido</td><td>≈ 22 %</td><td>Remover el coágulo y tratar el estigma subyacente si hay competencia; si no, IBP en dosis alta</td></tr>
+<tr><td>IIc</td><td>Mancha pigmentada plana</td><td>≈ 10 %</td><td>Sin tratamiento endoscópico; IBP oral</td></tr>
+<tr><td>III</td><td>Fondo limpio</td><td>≈ 5 %</td><td>Sin tratamiento; alta precoz si no hay otras causas</td></tr>
+</tbody></table></div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Inyectar adrenalina como única terapia en un Forrest Ia o IIa. Su efecto es transitorio: el indicador de calidad exige una segunda modalidad (térmica o mecánica) en ≥ 98 % de los casos tratados con adrenalina.</p></div>
+
+<h3 id="b4-s5">Después de la hemostasia</h3>
+<ul>
+<li>IBP en dosis alta por 72 h tras terapia endoscópica, luego cada 12 h hasta completar 14 días, después diario según la etiología.</li>
+<li><b>Resangrado</b>: segunda endoscopía, preferentemente con <b>OTSC</b>; si falla, <b>embolización transcatéter</b>; cirugía si no hay radiología intervencional o fracasa. No se recomienda second look de rutina.</li>
+<li>Biopsias para <i>H. pylori</i> (repetir la prueba si fue negativa durante la hemorragia) y erradicación con confirmación. Reiniciar aspirina en prevención secundaria precozmente (idealmente en 3–5 días) y la anticoagulación según riesgo trombótico. Hierro antes del alta si hay ferropenia.</li>
+</ul>
+
+<h3 id="b4-s6">Otras causas de hemorragia alta</h3>
+<ul>
+<li><b>Mallory-Weiss</b>: la mayoría cede sola; tratar si hay sangrado activo (clip o térmico).</li>
+<li><b>Dieulafoy</b>: arteria submucosa aberrante, habitualmente en el fondo gástrico; tratamiento mecánico (clips, ligadura) o combinado.</li>
+<li><b>Angiectasias</b>: argón; en recurrencia buscar en delgado (bloque 5).</li>
+<li><b>Tumor sangrante</b>: polvo hemostático como puente; radioterapia o embolización.</li>
+</ul>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Glasgow-Blatchford ≤ 1 se va a casa; el resto, EDA en ≤ 24 h. Forrest Ia, Ib y IIa se tratan; IIb se destapa si se sabe; IIc y III no. OTSC ya es primera línea posible en Ia/Ib (ESGE 2026). Adrenalina nunca sola.</p></div>
+
+<div class="autoev">
+<h3 id="b4-s7">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Hombre de 66 años con melena y lipotimia; usa aspirina por cardiopatía coronaria. PA 92/58, FC 112, Hb 8,1 g/dL, BUN 48 mg/dL. Tras 2 L de cristaloides: PA 112/70, FC 94. EDA a las 10 h: úlcera de 22 mm en la pared posterior del bulbo con vaso visible no sangrante.</p>
+<details><summary>¿Clasificación, tratamiento y plan?</summary><div class="ans">
+<p>Glasgow-Blatchford alto (BUN, Hb, FC, melena, síncope, cardiopatía). Forrest <b>IIa</b>: tratamiento endoscópico (térmico o clips, o OTSC en monoterapia; adrenalina solo combinada). Úlcera &gt; 2 cm en pared posterior duodenal: considerar <b>embolización profiláctica</b> de la gastroduodenal (ESGE 2026). IBP en dosis alta 72 h, alimentación oral en 24 h si la hemostasia es firme, hierro, biopsias o test para <i>H. pylori</i>, reiniciar aspirina en 3–5 días.</p>
+</div></details>
+</div></div>
+
+<h3 id="b4-s8">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Corte de Glasgow-Blatchford para manejo ambulatorio</div><div class="a">≤ 1 (ESGE y guías internacionales).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Dosis de eritromicina previa a la EDA</div><div class="a">250 mg EV, 30–120 min antes.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Forrest IIa</div><div class="a">Vaso visible no sangrante (protuberancia pigmentada); resangrado ≈ 43 % sin tratamiento.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Biopsias duodenales en sospecha de celíaca</div><div class="a">≥ 4 de duodeno distal + 1–2 del bulbo, con dieta con gluten.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Rescate tras falla de la segunda endoscopía en úlcera sangrante</div><div class="a">Embolización transcatéter; cirugía si no está disponible o fracasa.</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b4-s9">Preguntas</h3>
+<div class="qz" data-b="b4"></div>
+<script type="application/json" class="qz-data" data-b="b4">[
+{"p":"Paciente estable, sin comorbilidad, con melena única, Hb 13,8 g/dL, BUN 16 mg/dL, PAS 128, FC 82. Glasgow-Blatchford = 1. ¿Conducta?","o":["EDA urgente en 6 h","Hospitalizar en UPC","Manejo ambulatorio con EDA electiva","Transfusión"],"c":2,"e":"Glasgow-Blatchford ≤ 1 identifica bajo riesgo de intervención: manejo ambulatorio."},
+{"p":"Úlcera gástrica con sangrado en chorro. Según ESGE 2026, ¿cuál es una opción de primera línea?","o":["Adrenalina sola","Polvo hemostático en monoterapia","OTSC en monoterapia","Solo IBP"],"c":2,"e":"ESGE 2026 sugiere el OTSC en monoterapia como alternativa al tratamiento combinado en Forrest Ia/Ib."},
+{"p":"Úlcera con mancha pigmentada plana. ¿Forrest y conducta?","o":["IIa, tratamiento térmico","IIc, sin tratamiento endoscópico","IIb, remover","III, cirugía"],"c":1,"e":"Mancha plana = Forrest IIc, riesgo ≈ 10 %; no requiere terapia endoscópica."},
+{"p":"Hemorragia variceal en Child C 11. Tras ligadura exitosa, ¿qué agrega Baveno VII?","o":["Nada más","TIPS preventivo, idealmente dentro de 72 h","Escleroterapia semanal","Suspender la ceftriaxona"],"c":1,"e":"Child C &lt; 14 (o B &gt; 7 con sangrado activo): TIPS preventivo precoz mejora la sobrevida."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Gralnek IM, Morris J, Laursen SB, et al. Endoscopic diagnosis and management of peptic ulcer bleeding: ESGE Guideline – Update 2026. Endoscopy. 2026. doi:<a href="https://doi.org/10.1055/a-2863-8314">10.1055/a-2863-8314</a></li>
+<li>Gralnek IM, Stanley AJ, Morris AJ, et al. Endoscopic diagnosis and management of nonvariceal upper GI hemorrhage: ESGE Guideline – Update 2021. Endoscopy. 2021;53:300-332.</li>
+<li>Laine L, Barkun AN, Saltzman JR, et al. ACG Clinical Guideline: upper gastrointestinal and ulcer bleeding. Am J Gastroenterol. 2021;116:899-917.</li>
+<li>Laine L, Peterson WL. Bleeding peptic ulcer. N Engl J Med. 1994;331:717-727.</li>
+<li>de Franchis R, et al. Baveno VII. J Hepatol. 2022;76:959-974.</li>
+<li>Rubio-Tapia A, Hill ID, Semrad C, et al. ACG guidelines update: diagnosis and management of celiac disease. Am J Gastroenterol. 2023;118:59-76.</li>
+<li>Spigelman AD, Williams CB, Talbot IC, et al. Upper gastrointestinal cancer in patients with familial adenomatous polyposis. Lancet. 1989;2:783-785.</li>
+</ol>
+
+<!-- ================= BLOQUE 5 ================= -->
+<h2 id="b5"><span class="num">5</span>Intestino delgado: cápsula endoscópica y enteroscopia asistida</h2>
+<p class="lead">La cápsula es la puerta de entrada al delgado: ve toda la mucosa sin sedación, pero no toma biopsias ni trata. La enteroscopia asistida por dispositivo confirma y trata lo que la cápsula encontró, y la ruta (anterógrada o retrógrada) se elige con el tiempo de tránsito de la cápsula.</p>
+
+<h3 id="b5-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>Antes</th><th>Ahora (ESGE 2022, ESGE 2026)</th></tr></thead>
+<tbody>
+<tr><td>Momento en la hemorragia manifiesta</td><td class="ant">Dentro de 14 días.</td><td><b>Lo antes posible, idealmente ≤ 48 h</b>: mayor rendimiento diagnóstico y terapéutico.</td></tr>
+<tr><td>Second look</td><td class="ant">Repetir EDA y colonoscopía antes de la cápsula.</td><td>No de rutina; solo si hay sospecha concreta de lesión no vista (ESGE 2022).</td></tr>
+<tr><td>Cápsula negativa de buena calidad</td><td class="ant">Repetir estudios.</td><td><b>Manejo conservador</b> en hemorragia sospechada de delgado con cápsula negativa de alta calidad.</td></tr>
+<tr><td>Hemorragia alta</td><td class="ant">Cápsula como triage en urgencia (estudios pequeños).</td><td>ESGE 2026: <b>no</b> usar cápsula ni cápsulas sensoras de sangre de rutina en la hemorragia digestiva alta sospechada.</td></tr>
+</tbody></table></div>
+
+<h3 id="b5-s2">Indicaciones</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:32%">Indicación</th><th>Comentario</th></tr></thead>
+<tbody>
+<tr><td><b>Hemorragia sospechada de delgado</b> (antes "oscura")</td><td>Primera línea tras EDA y colonoscopía de calidad negativas. Rendimiento 55–60 %; mayor en manifiesta y precoz.</td></tr>
+<tr><td><b>Anemia ferropénica</b> con estudio bidireccional negativo</td><td>Primera línea cuando se decide estudiar el delgado (descartar antes celíaca con serología o biopsia).</td></tr>
+<tr><td><b>Sospecha de Crohn</b> con ileocolonoscopía negativa</td><td>Primera modalidad si no hay síntomas obstructivos ni estenosis conocida; en Crohn establecido, <b>cápsula de permeabilidad</b> antes.</td></tr>
+<tr><td>Poliposis (Peutz-Jeghers, PAF)</td><td>Vigilancia del delgado (alternativa a enterorresonancia).</td></tr>
+<tr><td>Celíaca complicada o refractaria</td><td>Úlceras, yeyunoileítis ulcerativa, linfoma.</td></tr>
+<tr><td>Tumores del delgado</td><td>Complementaria a enterotomografía o enterorresonancia; puede no ver lesiones submucosas.</td></tr>
+</tbody></table></div>
+
+<h3 id="b5-s3">Contraindicaciones y retención</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>La cápsula que no sale</div><dl><dt>Definición</dt><dd>Retención = <b>≥ 2 semanas</b> en el tubo digestivo.</dd><dt>Clínica</dt><dd>Riesgo ≈ 1–2 % en hemorragia; <b>5–13 % en Crohn establecido</b>; AINE, radioterapia y cirugía previa lo aumentan.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>¿Cómo se previene? <b>Cápsula de permeabilidad</b> (se disuelve a las ≈ 30 h).</li><li>¿Marcapasos? <b>No</b> contraindica.</li></ul></div></div>
+
+<ul>
+<li><b>Contraindicaciones</b>: obstrucción o estenosis conocida sin cápsula de permeabilidad exitosa; trastorno de deglución (colocar con endoscopio); embarazo (relativa). Marcapasos y desfibriladores <b>no</b> son contraindicación con los equipos actuales.</li>
+<li><b>Retención</b> = cápsula en el tubo digestivo ≥ 2 semanas. Riesgo ≈ 1–2 % en hemorragia, hasta 5–13 % en Crohn establecido, mayor con AINE crónicos, radioterapia o cirugía previa. La mayoría es asintomática; se extrae con enteroscopia o en la cirugía que trata la estenosis.</li>
+<li><b>Cápsula de permeabilidad</b>: se disuelve a las ≈ 30 h; si se elimina intacta o no se ve en el abdomen (radiografía o escáner) a las 30–33 h, el delgado es permeable.</li>
+</ul>
+
+<h3 id="b5-s4">Preparación y técnica</h3>
+<ul>
+<li>Ayuno de 8–12 h; <b>PEG 2 L</b> (mejor visualización y rendimiento diagnóstico) y <b>simeticona</b> antes de la ingesta; procinéticos no de rutina (en gastroparesia o retención gástrica, colocar en duodeno).</li>
+<li>Líquidos claros 2 h después y comida liviana 4 h después. Revisar en tiempo real la llegada al duodeno si el equipo lo permite.</li>
+<li>Calidad: estudio completo (llega al ciego) en ≥ 95 %; limpieza adecuada; lectura por endoscopista entrenado con velocidad acorde al hallazgo.</li>
+</ul>
+
+<h3 id="b5-s5">Semiología de la cápsula</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th>Hallazgo</th><th>Aspecto</th></tr></thead>
+<tbody>
+<tr><td>Vellosidades normales</td><td>Aterciopeladas, digitiformes; en íleon, placas de Peyer como relieves nodulares</td></tr>
+<tr><td>Angiectasia</td><td>Lesión roja plana, en helecho o estrellada, de 1–10 mm; la lesión vascular más frecuente en &gt; 60 años</td></tr>
+<tr><td>Linfangiectasia</td><td>Puntos o placas blancas (vellosidades llenas de linfa); puede ser normal y focal</td></tr>
+<tr><td>Úlceras y erosiones</td><td>Crohn (lineales, aftas, estenosis), AINE (diafragmas, úlceras circunferenciales), isquemia</td></tr>
+<tr><td>Tumor</td><td>Masa, abombamiento de la pared, signo de puente de pliegues, umbilicación (GIST, linfoma, adenocarcinoma, TNE, metástasis)</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="sm">
+<thead><tr><th>Clasificación</th><th>Categorías</th></tr></thead>
+<tbody>
+<tr><td><b>Saurin</b> (potencial de sangrado)</td><td><b>P0</b> sin potencial (venas, linfangiectasia, nódulos) · <b>P1</b> potencial incierto (manchas rojas, erosiones pequeñas) · <b>P2</b> alto potencial (angiectasias, úlceras grandes, tumores, várices)</td></tr>
+<tr><td><b>Yano-Yamamoto</b> (vasculares, por enteroscopia)</td><td>1a punto eritematoso &lt; 1 mm · 1b mancha 1–3 mm (angiectasias) · 2a puntiforme &lt; 1 mm con sangrado pulsátil · 2b protrusión roja pulsátil sin dilatación venosa (lesiones de Dieulafoy) · 3 pulsátil con dilatación venosa (malformación arteriovenosa) · 4 no clasificable</td></tr>
+<tr><td><b>Lewis</b> (inflamación, Crohn)</td><td>Vellosidades edematosas, úlceras y estenosis por tercil de tránsito. &lt; 135 normal o no significativo · 135–790 leve · ≥ 790 moderado a grave</td></tr>
+<tr><td><b>CECDAI</b></td><td>Inflamación, extensión y estenosis en delgado proximal y distal (0–36)</td></tr>
+</tbody></table></div>
+
+<h3 id="b5-s6">Enteroscopia asistida por dispositivo</h3>
+<div class="algo">
+<div class="step go"><span class="n">1</span><div class="b"><b>Indicación</b>: confirmar, biopsiar y tratar lo hallado en cápsula o imagen (argón para angiectasias, clips, polipectomía, dilatación de estenosis, extracción de cápsula o cuerpo extraño); CPRE en anatomía alterada (salvo Billroth II).</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Ruta</b>: lesión en el primer 60–75 % del tiempo de tránsito de la cápsula por el delgado → <b>anterógrada</b>; más distal → <b>retrógrada</b>. Enteroscopia completa solo cuando hace falta (combinando ambas rutas).</div></div>
+<div class="step stop"><span class="n">3</span><div class="b"><b>Equipos</b>: doble balón, balón único, espiral manual. Riesgos: perforación (mayor en anastomosis y con terapia), pancreatitis (anterógrada con doble balón), sangrado. Marcar con tinta para facilitar la ruta contraria o la cirugía.</div></div>
+</div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Indicar cápsula en un paciente con Crohn estenosante sin cápsula de permeabilidad, o en dolor abdominal aislado sin otro elemento: el rendimiento es bajo y la retención es real.</p></div>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Hemorragia de delgado: cápsula precoz (≤ 48 h si es manifiesta), sin second look de rutina; negativa y de buena calidad → conservador. Crohn establecido: permeabilidad primero. Ruta de enteroscopia por el tiempo de tránsito.</p></div>
+
+<div class="autoev">
+<h3 id="b5-s7">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Mujer de 74 años con estenosis aórtica y anemia ferropénica transfusión-dependiente. EDA y colonoscopía recientes de buena calidad, normales. Serología celíaca negativa.</p>
+<details><summary>¿Siguiente paso y cómo se trata lo que probablemente encuentre?</summary><div class="ans">
+<p><b>Cápsula de delgado</b> (sin second look de rutina). Lo más probable son <b>angiectasias</b> (síndrome de Heyde: estenosis aórtica + angiectasias + déficit adquirido de factor de von Willebrand), Saurin P2. Si están en el primer 60–75 % del tránsito, <b>enteroscopia anterógrada</b> con argón. Recurrencia: tratar la valvulopatía (TAVI corrige el déficit de von Willebrand), hierro EV; octreótido o talidomida en refractarios.</p>
+</div></details>
+</div></div>
+
+<h3 id="b5-s8">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Definición de retención de cápsula</div><div class="a">Permanencia ≥ 2 semanas en el tubo digestivo.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Momento ideal de la cápsula en hemorragia manifiesta</div><div class="a">Lo antes posible, idealmente dentro de 48 h.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Saurin P2</div><div class="a">Lesiones de alto potencial de sangrado: angiectasias, úlceras grandes, tumores, várices.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Lewis ≥ 790</div><div class="a">Inflamación moderada a grave del delgado (Crohn).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Cómo elegir la ruta de enteroscopia</div><div class="a">Lesión en el primer 60–75 % del tránsito de la cápsula → anterógrada; más distal → retrógrada.</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b5-s9">Preguntas</h3>
+<div class="qz" data-b="b5"></div>
+<script type="application/json" class="qz-data" data-b="b5">[
+{"p":"Crohn ileal establecido con dolor posprandial. Se quiere evaluar el delgado con cápsula. ¿Primer paso?","o":["Cápsula directamente","Cápsula de permeabilidad o enterorresonancia","Enteroscopia de doble balón","Laparoscopía"],"c":1,"e":"En Crohn establecido ESGE recomienda cápsula de permeabilidad antes de la cápsula de delgado para reducir la retención."},
+{"p":"Hemorragia sospechada de delgado con cápsula completa, buena limpieza y sin hallazgos. Hb estable. ¿Conducta?","o":["Enteroscopia completa de inmediato","Laparotomía exploradora","Manejo conservador con hierro y vigilancia","Repetir cápsula en 48 h"],"c":2,"e":"Cápsula negativa de alta calidad → manejo conservador (ESGE 2022); se reestudia si hay resangrado."},
+{"p":"Angiectasia vista en la cápsula al 85 % del tiempo de tránsito de delgado. ¿Ruta de enteroscopia?","o":["Anterógrada","Retrógrada","Cualquiera","Intraoperatoria"],"c":1,"e":"Lesiones más allá del 60–75 % del tránsito se alcanzan mejor por vía retrógrada."},
+{"p":"¿Cuál NO es contraindicación de la cápsula endoscópica?","o":["Estenosis intestinal conocida sin prueba de permeabilidad","Marcapasos definitivo","Obstrucción intestinal","Trastorno grave de deglución sin colocación endoscópica"],"c":1,"e":"Marcapasos y desfibriladores no interfieren con los equipos actuales."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Pennazio M, Rondonotti E, Despott EJ, et al. Small-bowel capsule endoscopy and device-assisted enteroscopy for diagnosis and treatment of small-bowel disorders: ESGE Guideline – Update 2022. Endoscopy. 2023;55:58-95. doi:<a href="https://doi.org/10.1055/a-1973-3796">10.1055/a-1973-3796</a></li>
+<li>Rondonotti E, Spada C, Adler S, et al. Small-bowel capsule endoscopy and device-assisted enteroscopy: ESGE Technical Review. Endoscopy. 2018;50:423-446.</li>
+<li>Gralnek IM, et al. ESGE Guideline – Update 2026, peptic ulcer bleeding (recomendación 1). Endoscopy. 2026. doi:<a href="https://doi.org/10.1055/a-2863-8314">10.1055/a-2863-8314</a></li>
+<li>Saurin JC, Delvaux M, Gaudin JL, et al. Diagnostic value of endoscopic capsule in patients with obscure digestive bleeding. Endoscopy. 2003;35:576-584.</li>
+<li>Yano T, Yamamoto H, Sunada K, et al. Endoscopic classification of vascular lesions of the small intestine. Gastrointest Endosc. 2008;67:169-172.</li>
+<li>Gralnek IM, Defranchis R, Seidman E, et al. Development of a capsule endoscopy scoring index for small bowel mucosal inflammatory change (Lewis score). Aliment Pharmacol Ther. 2008;27:146-154.</li>
+<li>Gerson LB, Fidler JL, Cave DR, Leighton JA. ACG Clinical Guideline: diagnosis and management of small bowel bleeding. Am J Gastroenterol. 2015;110:1265-1287.</li>
+</ol>
+
+<!-- ================= BLOQUE 6 ================= -->
+<h2 id="b6"><span class="num">6</span>Pólipos colorrectales: morfología, caracterización óptica y resección</h2>
+<p class="lead">Frente a un pólipo se responden cuatro preguntas en orden: qué forma tiene (París, LST), qué histología predice (NICE, JNET, Kudo, WASP), si hay invasión submucosa profunda, y con qué técnica se saca en bloque o en fragmentos. La respuesta a la tercera decide todo lo demás.</p>
+
+<h3 id="b6-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>ESGE 2017</th><th>ESGE 2024</th></tr></thead>
+<tbody>
+<tr><td>Pólipos de 6–9 mm</td><td class="ant">Asa fría recomendada.</td><td><b>Asa fría</b> con 1–2 mm de margen sano para ≤ 5 y 6–9 mm (fuerte, alta calidad); <b>en contra de la pinza fría</b> por resección incompleta.</td></tr>
+<tr><td>Lesiones serradas sésiles</td><td class="ant">EMR caliente o fría.</td><td><b>Asa fría o EMR fría (fragmentada si es necesario) para SSL de todo tamaño</b> sin sospecha de displasia.</td></tr>
+<tr><td>Lesiones ≥ 20 mm no pediculadas (LNPCP)</td><td class="ant">EMR; ablación del margen sugerida.</td><td>EMR convencional; EMR subacuática como alternativa; <b>coagulación suave con punta de asa del margen obligatoria</b> tras EMR fragmentada; <b>cierre con clips</b> en colon derecho; ESD en casos seleccionados.</td></tr>
+<tr><td>Sospecha de invasión superficial</td><td class="ant">ESD en centros expertos.</td><td>Técnicas <b>en bloque</b> (EMR en bloque, ESD, disección intermuscular, resección de espesor completo o cirugía).</td></tr>
+</tbody></table></div>
+
+<h3 id="b6-s2">Morfología: París y LST</h3>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:18%">París</th><th>Definición</th><th>Implicancia</th></tr></thead>
+<tbody>
+<tr><td>0-Ip</td><td>Pediculado</td><td>Asa caliente; profilaxis mecánica del pedículo si cabeza ≥ 20 mm o pedículo ≥ 10 mm (asa desechable o clips)</td></tr>
+<tr><td>0-Isp</td><td>Subpediculado</td><td>Como pediculado o sésil según base</td></tr>
+<tr><td>0-Is</td><td>Sésil: altura &gt; 2,5 mm (más que la pinza cerrada)</td><td>Mayor riesgo de invasión que el plano a igual tamaño</td></tr>
+<tr><td>0-IIa</td><td>Plano elevado ≤ 2,5 mm</td><td>EMR</td></tr>
+<tr><td>0-IIb</td><td>Plano</td><td>Difícil de ver: cromoendoscopía</td></tr>
+<tr><td>0-IIc</td><td>Deprimido</td><td>Alto riesgo de invasión submucosa aun si es pequeño</td></tr>
+<tr><td>0-III</td><td>Excavado (úlcera)</td><td>Sugiere invasión profunda en el colon</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="sm">
+<thead><tr><th>Lesión de extensión lateral (LST, ≥ 10 mm)</th><th>Riesgo de invasión submucosa</th></tr></thead>
+<tbody>
+<tr><td>Granular homogénea (LST-G-H)</td><td>&lt; 1 %</td></tr>
+<tr><td>Granular nodular mixta (LST-G-NM)</td><td>≈ 7–10 % (bajo el nódulo mayor: resecarlo en bloque y enviarlo aparte)</td></tr>
+<tr><td>No granular plana elevada (LST-NG-F)</td><td>≈ 5 %</td></tr>
+<tr><td>No granular seudodeprimida (LST-NG-PD)</td><td>≈ 30 %: candidata a técnica en bloque</td></tr>
+</tbody></table></div>
+
+<h3 id="b6-s3">Caracterización óptica</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>NICE en tres palabras</div><dl><dt>Endoscopía</dt><dd><b>Tipo 1</b> claro, sin vasos, puntos → hiperplásico/SSL · <b>tipo 2</b> café, vasos alrededor de estructuras blancas → adenoma · <b>tipo 3</b> vasos interrumpidos, superficie amorfa → invasión profunda.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>JNET separa el tipo 2 en <b>2A</b> (bajo grado) y <b>2B</b> (alto grado o invasión superficial).</li><li>NICE 3 o JNET 3: <b>tatuar y operar</b>, no resecar en la sala.</li></ul></div></div>
+
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:18%">NICE (sin magnificación)</th><th>Tipo 1</th><th>Tipo 2</th><th>Tipo 3</th></tr></thead>
+<tbody>
+<tr><td>Color</td><td>Igual o más claro que el fondo</td><td>Más café que el fondo</td><td>Café a café oscuro, áreas blancas</td></tr>
+<tr><td>Vasos</td><td>Ausentes o finos aislados</td><td>Vasos café que rodean estructuras blancas</td><td>Áreas con vasos interrumpidos o ausentes</td></tr>
+<tr><td>Superficie</td><td>Puntos oscuros o blancos uniformes, o ausente</td><td>Estructuras blancas ovales, tubulares o ramificadas</td><td>Patrón amorfo o ausente</td></tr>
+<tr><td>Histología</td><td>Hiperplásico o SSL</td><td>Adenoma (incluye mucoso e invasión superficial)</td><td>Invasión submucosa profunda</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="sm">
+<thead><tr><th>JNET (con magnificación)</th><th>Vasos</th><th>Superficie</th><th>Histología</th></tr></thead>
+<tbody>
+<tr><td>Tipo 1</td><td>Invisibles</td><td>Puntos regulares oscuros o blancos, similar al fondo</td><td>Hiperplásico o SSL</td></tr>
+<tr><td>Tipo 2A</td><td>Calibre y distribución regulares (red o espiral)</td><td>Regular (tubular, ramificada, papilar)</td><td>Displasia de bajo grado</td></tr>
+<tr><td>Tipo 2B</td><td>Calibre o distribución variable</td><td>Irregular u oscura</td><td>Displasia de alto grado o invasión superficial (T1a/SM superficial)</td></tr>
+<tr><td>Tipo 3</td><td>Áreas avasculares, vasos gruesos interrumpidos</td><td>Áreas amorfas</td><td>Invasión submucosa profunda</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Kudo</b> (patrón de criptas, cromoendoscopía con magnificación): I redondeado (normal) · II estrellado (hiperplásico) · III<sub>S</sub> tubular pequeño (deprimido, adenoma o cáncer) · III<sub>L</sub> tubular grande (adenoma) · IV ramificado o giriforme (adenoma, a menudo velloso) · V<sub>I</sub> irregular (displasia de alto grado o invasión superficial) · V<sub>N</sub> no estructural (invasión profunda).</li>
+<li><b>WASP</b> (serradas): NICE 1 + ≥ 2 de: superficie en nube, bordes indefinidos, forma irregular, puntos oscuros dentro de las criptas → SSL. Cualquier rasgo adenomatoso dentro de una SSL sugiere displasia.</li>
+<li><b>Estrategias que permite la caracterización</b> (umbrales PIVI de la ASGE): <i>diagnosticar y dejar</i> pólipos ≤ 5 mm de rectosigmoides con diagnóstico hiperplásico de alta confianza (VPN ≥ 90 % para adenoma); <i>resecar y descartar</i> pólipos ≤ 5 mm (concordancia de intervalo ≥ 90 %). Exigen auditoría local; la inteligencia artificial de caracterización (CADx) ayuda a alcanzarlos.</li>
+</ul>
+
+<h3 id="b6-s4">Elegir la técnica de resección</h3>
+<div class="algo">
+<div class="step go"><span class="n">1</span><div class="b"><b>≤ 9 mm (cualquier histología)</b>: <b>asa fría</b> con 1–2 mm de margen; nada de pinza fría salvo ≤ 2–3 mm cuando el asa no es posible.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>10–19 mm adenomatoso no pediculado</b>: asa caliente (o EMR fría/caliente). <b>SSL de cualquier tamaño sin displasia</b>: asa fría o EMR fría, fragmentada si es necesario.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>≥ 20 mm (LNPCP) adenomatoso</b>: EMR convencional (o subacuática); fragmentos grandes; <b>coagulación suave con punta de asa</b> de todo el margen; <b>clips</b> profilácticos si es proximal al ángulo esplénico. Considerar referencia si SMSA 4.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Sospecha de invasión superficial</b> (JNET 2B, Kudo V<sub>I</sub>, LST-NG-PD, LST-G-NM con nódulo grande, depresión): técnica <b>en bloque</b> (EMR en bloque si ≤ 20 mm, ESD o resección de espesor completo).</div></div>
+<div class="step stop"><span class="n">5</span><div class="b"><b>Sospecha de invasión profunda</b> (NICE 3, JNET 3, Kudo V<sub>N</sub>, París 0-III, falta de elevación con causa no cicatricial): biopsiar, <b>tatuar</b> (2–3 cm distal, en 2–3 cuadrantes) y derivar a cirugía con estadificación.</div></div>
+</div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Biopsiar varias veces un LST grande "para saber qué es" antes de la EMR: produce fibrosis submucosa, falta de elevación y resecciones incompletas. Se caracteriza ópticamente, se fotografía y se reseca o deriva; si se biopsia, una muestra dirigida a la zona más sospechosa.</p></div>
+
+<h3 id="b6-s5">Pólipo maligno: cuándo basta la endoscopía</h3>
+<ul>
+<li><b>Resección curativa</b> de un pT1: en bloque, margen profundo libre (≥ 1 mm), bien o moderadamente diferenciado, sin invasión linfovascular, <b>budding</b> bajo (Bd1) e invasión submucosa &lt; 1.000 µm (no pediculados) o nivel de Haggitt 1–3 (pediculados).</li>
+<li>Cualquier criterio desfavorable → riesgo ganglionar ≥ 10 % → comité y cirugía oncológica. Haggitt: 0 intramucoso · 1 cabeza · 2 cuello · 3 tallo · 4 submucosa bajo el tallo (equivale a sésil). Kikuchi (sésiles): sm1, sm2, sm3 por tercios de la submucosa.</li>
+</ul>
+
+<h3 id="b6-s6">SMSA: dificultad de la polipectomía</h3>
+<p><b>S</b>ize (tamaño), <b>M</b>orphology (morfología), <b>S</b>ite (localización) y <b>A</b>ccess (acceso) suman puntos: nivel 1 (4–5) a nivel 4 (&gt; 12). Nivel 4 = lesión compleja: endoscopista experto o centro de referencia.</p>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>Asa fría para todo &lt; 10 mm y para SSL de cualquier tamaño; EMR con ablación del margen y clips en colon derecho para ≥ 20 mm; en bloque si se sospecha invasión superficial; tatuar y operar si se sospecha profunda. NICE/JNET 3 no se reseca en la endoscopía de rutina.</p></div>
+
+<div class="autoev">
+<h3 id="b6-s7">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Fellow</span></div><div class="bd">
+<p>Colonoscopía de tamizaje en un hombre de 62 años: lesión de 35 mm en el colon ascendente, granular con un nódulo de 12 mm. Con NBI: superficie tubular y ramificada regular en la mayor parte (JNET 2A) y, sobre el nódulo, vasos de calibre variable (JNET 2B). Elevación adecuada con la inyección.</p>
+<details><summary>¿Clasificación, riesgo y técnica?</summary><div class="ans">
+<p><b>LST-G-NM</b> (París 0-IIa+Is), SMSA alto. El nódulo con JNET 2B concentra el riesgo de invasión superficial: <b>resecar el nódulo en bloque</b> (o ESD de toda la lesión en centro experto) y el resto por EMR fragmentada; enviar el nódulo en frasco aparte. Coagulación suave con punta de asa del margen y cierre con clips (colon derecho). Control a los 6 meses (USMSTF) o 3–6 meses (ESGE) para ver la cicatriz.</p>
+</div></details>
+</div></div>
+
+<h3 id="b6-s8">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Corte de altura entre 0-Is y 0-IIa</div><div class="a">2,5 mm (altura de la pinza de biopsia cerrada).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">LST con mayor riesgo de invasión submucosa</div><div class="a">No granular seudodeprimida (≈ 30 %).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">JNET 2B</div><div class="a">Displasia de alto grado o invasión superficial: resección en bloque.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Medida que ESGE 2024 exige tras EMR fragmentada caliente</div><div class="a">Coagulación suave con punta de asa de todo el margen.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Criterios de resección curativa de un pT1</div><div class="a">En bloque, margen ≥ 1 mm, G1–G2, sin invasión linfovascular, budding bajo, &lt; 1.000 µm (o Haggitt 1–3).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Dónde y cómo tatuar</div><div class="a">2–3 cm distal a la lesión, en 2–3 cuadrantes, con habón de suero previo.</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b6-s9">Preguntas</h3>
+<div class="qz" data-b="b6"></div>
+<script type="application/json" class="qz-data" data-b="b6">[
+{"p":"Pólipo de 7 mm, NICE 2, en el colon transverso. ¿Técnica según ESGE 2024?","o":["Pinza fría","Asa fría con margen de 1–2 mm","Asa caliente","Biopsia y control"],"c":1,"e":"Asa fría para pólipos ≤ 9 mm; ESGE recomienda en contra de la pinza fría."},
+{"p":"SSL de 30 mm en el ciego, NICE 1, sin rasgos de displasia. ¿Técnica preferida?","o":["EMR caliente en bloque","Asa fría o EMR fría fragmentada","ESD obligatoria","Cirugía"],"c":1,"e":"ESGE 2024: asa fría o EMR fría (fragmentada) para SSL de todo tamaño sin displasia sospechada."},
+{"p":"Lesión de 18 mm con área deprimida y patrón JNET 3. ¿Conducta?","o":["EMR fragmentada","Asa fría","Biopsia, tatuaje y derivación quirúrgica con estadificación","Ablación con argón"],"c":2,"e":"JNET 3 predice invasión submucosa profunda: no es candidata a resección endoscópica estándar."},
+{"p":"pT1 sésil resecado en bloque, margen 2 mm, G2, sin invasión linfovascular, budding Bd1, invasión de 1.800 µm. ¿Conducta?","o":["Resección curativa, vigilancia","Riesgo ganglionar elevado: comité y cirugía","Repetir EMR","Quimioterapia"],"c":1,"e":"La invasión ≥ 1.000 µm en una lesión no pediculada es criterio desfavorable."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Ferlitsch M, Hassan C, Bisschops R, et al. Colorectal polypectomy and endoscopic mucosal resection: ESGE Guideline – Update 2024. Endoscopy. 2024;56:516-545. doi:<a href="https://doi.org/10.1055/a-2304-3219">10.1055/a-2304-3219</a></li>
+<li>Participants in the Paris Workshop. The Paris endoscopic classification of superficial neoplastic lesions. Gastrointest Endosc. 2003;58(6 Suppl):S3-43.</li>
+<li>Hewett DG, Kaltenbach T, Sano Y, et al. Validation of a simple classification system for endoscopic diagnosis of small colorectal polyps using NBI (NICE). Gastroenterology. 2012;143:599-607.</li>
+<li>Sano Y, Tanaka S, Kudo SE, et al. Narrow-band imaging magnifying endoscopic classification of colorectal tumors proposed by the Japan NBI Expert Team (JNET). Dig Endosc. 2016;28:526-533.</li>
+<li>IJspeert JEG, Bastiaansen BAJ, van Leerdam ME, et al. Development and validation of the WASP classification system. Gut. 2016;65:963-970.</li>
+<li>Gupta S, Miskovic D, Bhandari P, et al. A novel method for determining the difficulty of colonoscopic polypectomy (SMSA). Frontline Gastroenterol. 2013;4:244-248.</li>
+<li>Kaltenbach T, Anderson JC, Burke CA, et al. Endoscopic removal of colorectal lesions: recommendations by the US Multi-Society Task Force. Gastroenterology. 2020;158:1095-1129.</li>
+</ol>
+
+<!-- ================= BLOQUE 7 ================= -->
+<h2 id="b7"><span class="num">7</span>Vigilancia post-polipectomía, EII y otros hallazgos colónicos</h2>
+<p class="lead">El intervalo de vigilancia es parte del informe y un indicador de calidad. Las guías estadounidense y europea parten de los mismos datos y llegan a intervalos distintos para el riesgo bajo; conocer ambas es necesario porque el paciente chileno llega con informes de las dos escuelas.</p>
+
+<h3 id="b7-s1">Qué cambió</h3>
+<div class="tw"><table class="sm cambio">
+<thead><tr><th>Tema</th><th>Antes (2012–2017)</th><th>Ahora (vigente a diciembre 2026)</th></tr></thead>
+<tbody>
+<tr><td>1–2 adenomas &lt; 10 mm</td><td class="ant">5–10 años.</td><td><b>USMSTF 2020</b>: 7–10 años. <b>ESGE 2020</b>: sin vigilancia; volver al tamizaje (o 10 años si no hay programa).</td></tr>
+<tr><td>3–4 adenomas &lt; 10 mm</td><td class="ant">3 años.</td><td>USMSTF: 3–5 años. ESGE: sin vigilancia (bajo riesgo).</td></tr>
+<tr><td>Componente velloso</td><td class="ant">Avanzado → 3 años.</td><td>USMSTF lo mantiene (3 años); <b>ESGE ya no lo considera</b> criterio de alto riesgo.</td></tr>
+<tr><td>Después de la primera vigilancia</td><td class="ant">Indefinido.</td><td>ESGE: sin hallazgos de alto riesgo → 5 años y luego volver al tamizaje. USMSTF: tabla de segunda vigilancia según los hallazgos basales y de seguimiento.</td></tr>
+<tr><td>Tendencia 2025–2026</td><td class="ant">—</td><td>Estudios con inmunoquímico fecal (FIT) y hemoglobina fecal para afinar la vigilancia de bajo riesgo; aún no cambian las guías. No hay guía chilena de vigilancia post-polipectomía: se usa USMSTF o ESGE declarando cuál.</td></tr>
+</tbody></table></div>
+
+<h3 id="b7-s2">Intervalos tras la colonoscopía basal</h3>
+<div class="perla"><div class="pt"><span>Perlas</span>Lo que coincide entre ambas guías</div><dl><dt>Endoscopía</dt><dd><b>3 años</b> si ≥ 5 adenomas, adenoma ≥ 10 mm, displasia de alto grado, SSL ≥ 10 mm o con displasia, adenoma serrado tradicional.</dd></dl><div class="pq"><b>Lo que preguntan</b><ul><li>Fragmentada ≥ 20 mm: <b>6 meses (USMSTF) o 3–6 meses (ESGE)</b>.</li><li>Bajo riesgo: USMSTF 7–10 años; ESGE vuelve al tamizaje.</li></ul></div></div>
+
+<p>Requisitos: colonoscopía completa, preparación adecuada (BBPS ≥ 2 en cada segmento) y resección completa. Si no se cumplen, los intervalos no aplican.</p>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:36%">Hallazgo basal</th><th>USMSTF 2020</th><th>ESGE 2020</th></tr></thead>
+<tbody>
+<tr><td>Normal</td><td>10 años</td><td>Volver al tamizaje (10 años)</td></tr>
+<tr><td>1–2 adenomas tubulares &lt; 10 mm</td><td>7–10 años</td><td>Volver al tamizaje (10 años)</td></tr>
+<tr><td>3–4 adenomas &lt; 10 mm</td><td>3–5 años</td><td>Volver al tamizaje (10 años)</td></tr>
+<tr><td>5–10 adenomas &lt; 10 mm</td><td>3 años</td><td>3 años</td></tr>
+<tr><td>Adenoma ≥ 10 mm</td><td>3 años</td><td>3 años</td></tr>
+<tr><td>Adenoma con displasia de alto grado</td><td>3 años</td><td>3 años</td></tr>
+<tr><td>Adenoma tubulovelloso o velloso &lt; 10 mm (bajo grado)</td><td>3 años</td><td>Volver al tamizaje</td></tr>
+<tr><td>&gt; 10 adenomas</td><td>1 año + consejería genética</td><td>Consejería genética</td></tr>
+<tr><td>Resección fragmentada ≥ 20 mm</td><td><b>6 meses</b>, luego 1 año, luego 3 años</td><td><b>3–6 meses</b>, luego 12 meses (alto riesgo)</td></tr>
+<tr><td>Pólipos hiperplásicos &lt; 10 mm (rectosigmoides o no)</td><td>10 años</td><td>Volver al tamizaje</td></tr>
+<tr><td>Hiperplásico ≥ 10 mm</td><td>3–5 años</td><td>3 años</td></tr>
+<tr><td>1–2 SSL &lt; 10 mm</td><td>5–10 años</td><td>Volver al tamizaje</td></tr>
+<tr><td>3–4 SSL &lt; 10 mm</td><td>3–5 años</td><td>Volver al tamizaje</td></tr>
+<tr><td>5–10 SSL &lt; 10 mm</td><td>3 años</td><td>3 años (≥ 5 lesiones premalignas)</td></tr>
+<tr><td>SSL ≥ 10 mm, SSL con displasia o adenoma serrado tradicional</td><td>3 años</td><td>3 años</td></tr>
+<tr><td>Síndrome de poliposis serrada (criterios OMS 2019)</td><td colspan="2">Colonoscopía anual hasta despejar; luego 1–2 años; consejería genética</td></tr>
+</tbody></table></div>
+<div class="box"><div class="t">Edad para suspender</div>
+<p><b>ESGE</b>: suspender a los 80 años (antes si la comorbilidad limita la expectativa de vida). <b>USMSTF</b>: individualizar después de los 75 años según la salud, el riesgo y la preferencia.</p></div>
+<div class="box err"><div class="t">Error frecuente</div>
+<p>Indicar control a 3 años por "un pólipo" sin mirar tamaño, número ni histología, o a 1 año por "preparación regular" con BBPS 2-2-2. La sobrevigilancia es la desviación más frecuente en las auditorías y consume capacidad de endoscopía que necesitan los pacientes de alto riesgo.</p></div>
+
+<h3 id="b7-s3">Enfermedad inflamatoria intestinal</h3>
+<ul>
+<li><b>Actividad</b>: Mayo endoscópico (0–3) y <b>UCEIS</b> (patrón vascular 0–2, sangrado 0–3, erosiones y úlceras 0–3; total 0–8) en colitis ulcerosa; <b>SES-CD</b> en Crohn; <b>Rutgeerts</b> (i0–i4; i2a/i2b modificado) en la recurrencia posquirúrgica. Detalle y calculadoras en el repositorio EII 2026.</li>
+<li><b>Vigilancia de displasia</b>: inicio a los 8 años del diagnóstico (colitis más allá del recto o Crohn con ≥ 1/3 del colon); al diagnóstico si hay colangitis esclerosante primaria (luego anual). Intervalo por riesgo (BSG 2019, ECCO 2023): <b>anual</b> (inflamación extensa moderada a grave, estenosis, displasia en los últimos 5 años, colangitis esclerosante, familiar con cáncer colorrectal &lt; 50 años), <b>3 años</b> (inflamación leve, seudopólipos, familiar &gt; 50 años), <b>5 años</b> (sin inflamación ni otros factores).</li>
+<li><b>Técnica</b>: en remisión, alta definición con cromoendoscopía (tinción o virtual) y biopsias dirigidas (SCENIC); las biopsias aleatorias se reservan para colangitis esclerosante o antecedente de displasia. Lesiones visibles con París; displasia invisible → repetir por experto con cromoendoscopía.</li>
+</ul>
+
+<h3 id="b7-s4">Hemorragia digestiva baja</h3>
+<ul>
+<li><b>Oakland ≤ 8</b> (edad, sexo, hemorragia previa, tacto rectal, FC, PAS, Hb): alta segura con estudio ambulatorio (BSG 2019).</li>
+<li>Inestable o shock: descartar fuente alta (EDA si BUN/creatinina alto o sospecha) y <b>angio-TC</b> antes de la colonoscopía; embolización si es positiva (ACG 2023).</li>
+<li>Estable: colonoscopía en la hospitalización tras preparación completa (la urgente &lt; 24 h no mejora el resangrado ni la mortalidad). Divertículo con estigma: clips o ligadura con banda; angiectasias con argón; úlcera post-polipectomía: clips.</li>
+</ul>
+
+<h3 id="b7-s5">Otros hallazgos frecuentes</h3>
+<ul>
+<li><b>Diarrea crónica con mucosa normal</b>: biopsias para colitis microscópica (≥ 2 del colon derecho y ≥ 2 del izquierdo, frascos separados).</li>
+<li><b>Colitis isquémica</b>: segmentaria, ángulo esplénico y sigmoides, signo de la franja única; respeta el recto.</li>
+<li><b>Colitis por <i>C. difficile</i></b>: seudomembranas amarillas de 2–10 mm; la endoscopía no es necesaria para el diagnóstico.</li>
+<li><b>Melanosis coli</b>: pigmentación café por antraquinonas; los pólipos destacan pálidos sobre ella.</li>
+<li><b>Tumor neuroendocrino rectal</b>: nódulo subepitelial amarillento; &lt; 10 mm → resección endoscópica modificada (EMR con ligadura o ESD); 10–20 mm → endosonografía y comité.</li>
+</ul>
+
+<div class="key"><div class="t">Idea clave</div>
+<p>3 años si hay ≥ 5 adenomas, uno ≥ 10 mm, displasia de alto grado o SSL ≥ 10 mm/con displasia (ambas guías). Lo de bajo riesgo: USMSTF 7–10 años; ESGE vuelve al tamizaje. Fragmentada ≥ 20 mm: revisar la cicatriz a los 3–6 meses.</p></div>
+
+<div class="autoev">
+<h3 id="b7-s6">Autoevaluación</h3>
+<div class="caso"><div class="hd">Caso clínico <span class="lvl">Residente</span></div><div class="bd">
+<p>Mujer de 63 años, colonoscopía completa con BBPS 3-3-2. Se resecan 3 adenomas tubulares de 4, 6 y 8 mm con displasia de bajo grado y una SSL de 12 mm sin displasia en el ascendente (asa fría fragmentada en 2 piezas).</p>
+<details><summary>¿Intervalo según USMSTF y ESGE?</summary><div class="ans">
+<p>La SSL ≥ 10 mm define el intervalo: <b>3 años en ambas guías</b>. La resección fragmentada de una lesión &lt; 20 mm no obliga a control a 6 meses (ese criterio es para ≥ 20 mm), pero conviene fotografiar y documentar la resección completa. Si en la primera vigilancia no hay hallazgos de alto riesgo, ESGE propone 5 años y luego volver al tamizaje.</p>
+</div></details>
+</div></div>
+
+<h3 id="b7-s7">Flashcards</h3>
+<div class="fc-grid">
+<div class="fc"><div class="q">Intervalo USMSTF para 1–2 adenomas tubulares &lt; 10 mm</div><div class="a">7–10 años (ESGE: volver al tamizaje).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Control tras EMR fragmentada de 30 mm</div><div class="a">USMSTF 6 meses; ESGE 3–6 meses; luego al año.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Lesiones serradas que definen 3 años</div><div class="a">SSL ≥ 10 mm, SSL con displasia, adenoma serrado tradicional (y 5–10 SSL &lt; 10 mm).</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Oakland para alta segura en hemorragia baja</div><div class="a">≤ 8 puntos.</div><div class="hint">Clic para ver</div></div>
+<div class="fc"><div class="q">Inicio de la vigilancia de displasia en colitis ulcerosa extensa</div><div class="a">8 años tras el diagnóstico; al diagnóstico y anual si hay colangitis esclerosante primaria.</div><div class="hint">Clic para ver</div></div>
+</div>
+
+<h3 id="b7-s8">Preguntas</h3>
+<div class="qz" data-b="b7"></div>
+<script type="application/json" class="qz-data" data-b="b7">[
+{"p":"Colonoscopía de calidad con 2 adenomas tubulares de 5 mm. ¿Intervalo según ESGE 2020?","o":["3 años","5 años","Volver al tamizaje (10 años si no hay programa)","1 año"],"c":2,"e":"ESGE 2020 clasifica 1–4 adenomas &lt; 10 mm sin displasia de alto grado como bajo riesgo sin vigilancia."},
+{"p":"Adenoma tubulovelloso de 8 mm con displasia de bajo grado. ¿En qué difieren USMSTF y ESGE?","o":["Ambas 3 años","USMSTF 3 años; ESGE vuelve al tamizaje","USMSTF 10 años; ESGE 3 años","Ambas 5 años"],"c":1,"e":"ESGE eliminó el componente velloso como criterio de alto riesgo; USMSTF lo mantiene."},
+{"p":"Hemorragia baja con PAS 82 mmHg y FC 124 pese a volumen. ¿Siguiente estudio tras descartar fuente alta?","o":["Colonoscopía sin preparación","Angio-TC","Cápsula","Rectosigmoidoscopía ambulatoria"],"c":1,"e":"En el paciente inestable, la angio-TC localiza la fuente y guía la embolización (ACG 2023)."},
+{"p":"Colitis ulcerosa extensa de 10 años, en remisión endoscópica, sin colangitis ni antecedentes familiares. ¿Técnica e intervalo?","o":["Biopsias aleatorias cada 10 cm, anual","Cromoendoscopía con biopsias dirigidas, cada 5 años","No vigilar","Colectomía profiláctica"],"c":1,"e":"Bajo riesgo (sin inflamación ni otros factores): cada 5 años con cromoendoscopía y biopsias dirigidas."}
+]</script>
+</div>
+
+<h4>Referencias del bloque</h4>
+<ol class="refs">
+<li>Gupta S, Lieberman D, Anderson JC, et al. Recommendations for follow-up after colonoscopy and polypectomy: US Multi-Society Task Force on Colorectal Cancer. Gastroenterology. 2020;158:1131-1153.</li>
+<li>Hassan C, Antonelli G, Dumonceau JM, et al. Post-polypectomy colonoscopy surveillance: ESGE Guideline – Update 2020. Endoscopy. 2020;52:687-700. doi:<a href="https://doi.org/10.1055/a-1185-3109">10.1055/a-1185-3109</a></li>
+<li>Rutter MD, East J, Rees CJ, et al. BSG/ACPGBI/PHE post-polypectomy and post-colorectal cancer resection surveillance guidelines. Gut. 2020;69:201-223.</li>
+<li>Lamb CA, Kennedy NA, Raine T, et al. BSG consensus guidelines on the management of IBD in adults. Gut. 2019;68(Suppl 3):s1-s106.</li>
+<li>Gordon H, Biancone L, Fiorino G, et al. ECCO guidelines on inflammatory bowel disease and malignancies. J Crohns Colitis. 2023;17:827-854.</li>
+<li>Sengupta N, Feuerstein JD, Jairath V, et al. ACG Clinical Guideline: management of acute lower gastrointestinal bleeding. Am J Gastroenterol. 2023;118:208-231.</li>
+<li>Oakland K, Chadwick G, East JE, et al. Diagnosis and management of acute lower GI bleeding: BSG guidelines. Gut. 2019;68:776-789.</li>
+</ol>
+
+
+<!-- ================= FUENTES ================= -->
+<h2 id="fuentes">Fuentes</h2>
+<p class="lead">Material de base y guías sobre las que se construyó la guía. Las referencias de cada tema están al final de su bloque.</p>
+<div class="tw"><table class="sm">
+<thead><tr><th style="width:30%">Fuente</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><b>Calidad y bases</b></td><td>ESGE 2025 (EDA, Endoscopy 2025;57:1268) · ACG/ASGE 2025 (EDA) y 2024 (colonoscopía) · BSG/ESGE 2021 (antitrombóticos).</td></tr>
+<tr><td><b>Sedación y preparación</b></td><td>ESGE/ESGENA 2026 · ESGE/ESGENA/ESA 2015 (NAAP) · ASGE 2018 · USMSTF 2025 (preparación) · ESGE 2019 (preparación) · ACHED 2025 (premedicación de EDA).</td></tr>
+<tr><td><b>Esófago</b></td><td>Lyon 2.0 (2023) · ESGE 2023, ACG 2022 y AGA 2024–2025 (Barrett) · EREFS · Baveno VII · Zargar · JES.</td></tr>
+<tr><td><b>Estómago y duodeno</b></td><td><b>ACHED 2025</b> · MAPS III (2025) · Kyoto · Kimura-Takemoto · EGGIM · MESDA-G · JGES 2020 · ESGE 2026 (úlcera sangrante) · ACG 2021 y 2023.</td></tr>
+<tr><td><b>Intestino delgado</b></td><td>ESGE 2022 (cápsula y enteroscopia) · ESGE 2018 (revisión técnica) · ACG 2015 · Saurin · Yano-Yamamoto · Lewis.</td></tr>
+<tr><td><b>Colon</b></td><td>ESGE 2024 (polipectomía) · USMSTF 2020 (resección y vigilancia) · ESGE 2020 y BSG 2020 (vigilancia) · París · NICE · JNET · Kudo · WASP · SMSA · BSG 2019 y ECCO 2023 (EII) · ACG 2023 y BSG 2019 (hemorragia baja).</td></tr>
+</tbody></table></div>
+<p class="small">Generado con <code>fuentes/guia/actualizar.py</code> el 2026-12-10.</p>
+
+</div>
+</main>
+</div>
+<script src="buscador.js"></script>
+<script>
+/* ---------- Navegación activa ---------- */
+var links=[].slice.call(document.querySelectorAll('#navlinks a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function onScroll(){
+  var y=window.scrollY+140,idx=0;
+  for(var i=0;i<secs.length;i++){ if(secs[i]&&secs[i].offsetTop<=y) idx=i; }
+  links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+}
+window.addEventListener('scroll',onScroll); onScroll();
+
+/* ---------- Buscador: destino dentro de la guía ---------- */
+(function(){
+  if(!window.Buscador) return;
+  Buscador.prefer='g';
+  function irSeccion(id,q){
+    var el=document.getElementById(id); if(!el) return;
+    if(document.body.classList.contains('solo-perlas')){ var sp=document.getElementById('soloperlas'); if(sp) sp.click(); }
+    var mk=Buscador.resaltar(el,q,function(e){return /^H[23]$/.test(e.nodeName);});
+    var y=(mk||el).getBoundingClientRect().top+window.scrollY-(mk?120:16);
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  }
+  Buscador.alAbrir=function(it,q){
+    if(it.m!=='g') return false;
+    var id=it.h.split('#')[1];
+    try{ history.pushState(null,'','?q='+encodeURIComponent(q)+'#'+id); }catch(e){ location.hash=id; }
+    irSeccion(id,q); return true;
+  };
+  function desdeUrl(){ var id=location.hash.slice(1), q=Buscador.qDeUrl(); if(id&&q) setTimeout(function(){irSeccion(id,q);},60); }
+  window.addEventListener('load',desdeUrl);
+  window.addEventListener('popstate',desdeUrl);
+})();
+
+/* ---------- Flashcards ---------- */
+[].forEach.call(document.querySelectorAll('.fc'),function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+/* ---------- Checklists ---------- */
+[].forEach.call(document.querySelectorAll('.chk label'),function(l){
+  var cb=l.querySelector('input');
+  cb.addEventListener('change',function(){l.classList.toggle('done',cb.checked);});
+});
+
+/* ---------- Quiz por bloque ----------
+   Cada bloque declara sus preguntas en <script type="application/json" class="qz-data" data-b="bN">
+   y un contenedor <div class="qz" data-b="bN"></div>. */
+(function(){
+  var datos={};
+  [].forEach.call(document.querySelectorAll('script.qz-data'),function(s){
+    try{ datos[s.getAttribute('data-b')]=JSON.parse(s.textContent); }catch(e){ console.warn('Quiz mal formado en',s.getAttribute('data-b'),e); }
+  });
+  [].forEach.call(document.querySelectorAll('div.qz'),function(box){
+    var b=box.getAttribute('data-b'), P=datos[b]||[], resp={};
+    function pintar(){
+      box.innerHTML='';
+      P.forEach(function(q,i){
+        var d=document.createElement('div'); d.className='q';
+        d.innerHTML='<div class="qh">'+(i+1)+'. '+q.p+'</div>';
+        q.o.forEach(function(op,j){
+          var o=document.createElement('div'); o.className='opt'; o.innerHTML=String.fromCharCode(65+j)+') '+op;
+          o.addEventListener('click',function(){
+            if(d.classList.contains('corr')) return;
+            resp[i]=j;
+            [].forEach.call(d.querySelectorAll('.opt'),function(x){x.classList.remove('sel');});
+            o.classList.add('sel');
+          });
+          d.appendChild(o);
+        });
+        var e=document.createElement('div'); e.className='exp'; e.innerHTML='<b>Respuesta: '+String.fromCharCode(65+q.c)+'.</b> '+q.e;
+        d.appendChild(e); box.appendChild(d);
+      });
+    }
+    pintar();
+    var bar=document.createElement('div');
+    var sc=document.createElement('div'); sc.className='qz-score';
+    var b1=document.createElement('button'); b1.className='qbtn'; b1.textContent='Corregir';
+    var b2=document.createElement('button'); b2.className='qbtn alt'; b2.textContent='Reiniciar';
+    b1.onclick=function(){
+      var ok=0;
+      [].forEach.call(box.querySelectorAll('.q'),function(d,i){
+        d.classList.add('corr');
+        var ops=d.querySelectorAll('.opt');
+        ops[P[i].c].classList.add('ok');
+        if(resp[i]!==undefined && resp[i]!==P[i].c) ops[resp[i]].classList.add('bad');
+        if(resp[i]===P[i].c) ok++;
+        d.querySelector('.exp').classList.add('show');
+      });
+      sc.style.display='block'; sc.textContent='Resultado: '+ok+' de '+P.length+' ('+Math.round(100*ok/P.length)+'%)';
+    };
+    b2.onclick=function(){ resp={}; sc.style.display='none'; pintar(); };
+    bar.appendChild(b1); bar.appendChild(b2);
+    box.parentNode.insertBefore(bar, box.nextSibling);
+    bar.parentNode.insertBefore(sc, bar.nextSibling);
+  });
+})();
+
+/* ---------- Modo «Solo perlas» ---------- */
+(function(){
+  var b=document.getElementById('soloperlas'); if(!b) return;
+  function fijar(on){document.body.classList.toggle('solo-perlas',on); b.setAttribute('aria-pressed',on); b.textContent=on?'Ver guía completa':'Solo perlas';
+    try{localStorage.setItem('endoscopia-soloperlas',on?'1':'0')}catch(e){}}
+  var ini=false; try{ini=localStorage.getItem('endoscopia-soloperlas')==='1'}catch(e){}
+  fijar(ini);
+  b.addEventListener('click',function(){var on=!document.body.classList.contains('solo-perlas'); fijar(on); if(window.onScroll)onScroll();});
+})();
+
+</script>
+<style>
+
+#pwa-ui{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Manrope,-apple-system,"Segoe UI",sans-serif}
+#pwa-ui button{border:0;border-radius:999px;padding:9px 16px;font:600 .82rem Manrope,-apple-system,sans-serif;background:#2b2a6b;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.22);cursor:pointer}
+#pwa-ios{max-width:300px;background:#ffffff;color:#1d1c33;border:1px solid #dcdbe8;border-radius:12px;padding:11px 14px;font-size:.8rem;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#pwa-ios b{display:block;margin-bottom:3px}#pwa-ios .x{float:right;background:none;border:0;color:#6f7a86;font-size:1rem;padding:0 0 0 8px;box-shadow:none;cursor:pointer}
+#pwa-back{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:300;border-radius:999px;padding:8px 14px;font:600 .8rem Manrope,-apple-system,sans-serif;background:#ffffff;color:#2b2a6b;border:1px solid #c9c0b2;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+@media (prefers-color-scheme:dark){#pwa-ios{background:#191829;color:#e6e9ed;border-color:#2d2c45}#pwa-back{background:#191829;color:#a8cdf0;border-color:#3d4956}}
+@media print{#pwa-ui,#pwa-back{display:none}}
+
+</style>
+<div id="pwa-ui"></div>
+<script>
+(function(){
+  var SW="sw.js", KEY="pwa-ios-endoscopia", APP="Endoscopia 2026";
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){
+    window.addEventListener('load',function(){navigator.serviceWorker.register(SW).catch(function(){})});
+  }
+  if(standalone)return;
+  var ui=document.getElementById('pwa-ui'),dp=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;
+    var b=document.createElement('button');b.type='button';b.textContent='Instalar '+APP;
+    b.onclick=function(){dp.prompt();dp.userChoice.finally(function(){b.remove()})};ui.appendChild(b)});
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&/safari/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  var seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+  if(ios&&!seen){var d=document.createElement('div');d.id='pwa-ios';
+    d.innerHTML='<button class="x" type="button" aria-label="Cerrar">✕</button><b>Instalar '+APP+'</b>Toca <span aria-label="Compartir">Compartir ⬆︎</span> y luego «Agregar a inicio». Funcionará sin conexión.';
+    d.querySelector('.x').onclick=function(){d.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};ui.appendChild(d)}
+})();
+</script>
+</body>
+</html>

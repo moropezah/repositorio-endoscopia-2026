@@ -1,0 +1,34 @@
+{
+  "titulo": "Endoscopia 2026",
+  "actualizado": "diciembre 2026",
+  "grupos": [
+    {
+      "nombre": "Bases del procedimiento",
+      "bloques": [
+        {"id": "b0", "num": 0, "titulo": "Calidad, sistemática de examen, documentación y manejo periprocedimiento", "corto": "Calidad · sistemática · antitrombóticos", "archivo": "b00_calidad.html"},
+        {"id": "b1", "num": 1, "titulo": "Sedación y preparación (alta, colon y cápsula)", "corto": "Sedación · preparación · simeticona", "archivo": "b01_sedacion_prep.html"}
+      ]
+    },
+    {
+      "nombre": "Tubo digestivo alto",
+      "bloques": [
+        {"id": "b2", "num": 2, "titulo": "Esófago: semiología endoscópica, esofagitis, Barrett, várices y neoplasia escamosa", "corto": "Esófago", "archivo": "b02_esofago.html"},
+        {"id": "b3", "num": 3, "titulo": "Estómago: gastritis, condiciones premalignas (ACHED 2025, MAPS III) y cáncer gástrico incipiente", "corto": "Estómago · ACHED 2025", "archivo": "b03_estomago.html"},
+        {"id": "b4", "num": 4, "titulo": "Duodeno y hemorragia digestiva alta (ESGE 2026)", "corto": "Duodeno · HDA", "archivo": "b04_duodeno_hda.html"}
+      ]
+    },
+    {
+      "nombre": "Intestino delgado",
+      "bloques": [
+        {"id": "b5", "num": 5, "titulo": "Intestino delgado: cápsula endoscópica y enteroscopia asistida", "corto": "Cápsula · enteroscopia", "archivo": "b05_capsula.html"}
+      ]
+    },
+    {
+      "nombre": "Colon y recto",
+      "bloques": [
+        {"id": "b6", "num": 6, "titulo": "Pólipos colorrectales: morfología, caracterización óptica y resección", "corto": "Pólipos · París · NICE · JNET", "archivo": "b06_polipos.html"},
+        {"id": "b7", "num": 7, "titulo": "Vigilancia post-polipectomía, EII y otros hallazgos colónicos", "corto": "Vigilancia · EII · HDB", "archivo": "b07_vigilancia_colon.html"}
+      ]
+    }
+  ]
+}
