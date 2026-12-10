@@ -4,7 +4,7 @@ El progreso se guarda siempre en el navegador. Para sincronizarlo entre disposit
 
 ## Activar la conexión (una sola vez, ~5 minutos)
 
-1. Cree una hoja nueva llamada **Quiz Endoscopia 2026 · Progreso** y pegue su ID (el texto entre `/d/` y `/edit` de la URL) en `SHEET_ID` de `Code.gs`.
+1. La hoja ya existe: **Quiz Endoscopia 2026 · Progreso** (https://docs.google.com/spreadsheets/d/15TUH6UXWQ6BChoubUZcHO5Pr-f0j6L8NYDTKvjvjGZU/edit). Su ID ya está escrito en `Code.gs`.
 2. En la hoja → **Extensiones → Apps Script**. Borre el contenido de `Código.gs`, pegue el de `fuentes/quiz/Code.gs` (ya trae el ID) y guarde.
 3. **Implementar → Nueva implementación** → tipo **Aplicación web**.
    - Ejecutar como: **Yo**.

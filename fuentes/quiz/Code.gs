@@ -7,7 +7,7 @@
  *
  * Instrucciones en INSTRUCCIONES.md (misma carpeta).
  */
-const SHEET_ID = '';   // pegar aquí el ID de la hoja "Quiz Endoscopia 2026 · Progreso"
+const SHEET_ID = '15TUH6UXWQ6BChoubUZcHO5Pr-f0j6L8NYDTKvjvjGZU';   // hoja "Quiz Endoscopia 2026 · Progreso"
 const TOKEN = 'endoscopia-2026';          // debe coincidir con la clave configurada en el quiz
 const TROZO = 45000;                  // caracteres por celda (límite de Sheets: 50.000)
 
