@@ -37,11 +37,20 @@ SIG = [
     ["OLGA / OLGIM", "Estadificación de gastritis (atrofia / metaplasia intestinal)"], ["OTSC", "Clip sobre el endoscopio"],
     ["PAF", "Poliposis adenomatosa familiar"], ["PEG", "Polietilenglicol"], ["SSL", "Lesión serrada sésil"],
     ["TIPS", "Derivación portosistémica intrahepática transyugular"], ["USMSTF", "US Multi-Society Task Force on Colorectal Cancer"],
+    ["BRTO", "Obliteración transvenosa retrógrada con balón"], ["CEP", "Colangitis esclerosante primaria"],
+    ["ENETS", "European Neuroendocrine Tumor Society"], ["FNB", "Aguja de biopsia guiada por ecoendoscopía"],
+    ["GIST", "Tumor del estroma gastrointestinal"], ["GOV / IGV", "Várices gastroesofágicas / gástricas aisladas (Sarin)"],
+    ["IPCL", "Asas capilares intrapapilares"], ["JES", "Japan Esophageal Society"], ["LCI", "Linked color imaging"],
+    ["MESDA-G", "Algoritmo de diagnóstico simple por magnificación para cáncer gástrico incipiente"],
+    ["PIVI", "Preservation and Incorporation of Valuable endoscopic Innovations (ASGE)"], ["RAC", "Vénulas colectoras en disposición regular"],
+    ["RDI", "Red dichromatic imaging"], ["SCENIC", "Consenso internacional de vigilancia de displasia en EII"],
+    ["SES-CD", "Simple Endoscopic Score for Crohn's Disease"], ["TNE", "Tumor neuroendocrino"], ["TXI", "Texture and color enhancement imaging"],
+    ["UCEIS", "Ulcerative Colitis Endoscopic Index of Severity"],
 ]
 
 VALIDA = r"""
 const fs=require('fs');const files=process.argv.slice(1);let src=files.map(f=>fs.readFileSync(f,'utf8')).join('\n');
-src+='\nmodule.exports=[...Q1,...Q2,...Q3,...Q4,...Q5,...Q6];';const m={exports:{}};new Function('module',src)(m);
+const qs=[...src.matchAll(/const (Q\d+)\s*=/g)].map(m=>m[1]);src+='\nmodule.exports=['+qs.map(q=>'...'+q).join(',')+'];';const m={exports:{}};new Function('module',src)(m);
 const T=JSON.parse(process.env.TMAP);const ids=new Set();const err=[];
 for(const q of m.exports){
   if(ids.has(q.id))err.push('id repetido '+q.id);ids.add(q.id);
