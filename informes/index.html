@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Dr. Moisés Oropeza">
+<meta name="description" content="Plantillas de informe de endoscopía digestiva alta y colonoscopía: campos fijos, selectores de Boston, Toronto, Hill, Kimura, Los Ángeles, Praga, Forrest, MES, UCEIS, SES-CD y Rutgeerts, copiar por campo e imprimir.">
+<meta name="theme-color" content="#2b2a6b">
+<title>Informes Endoscopia</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f5f4f9; --panel:#ffffff; --panel-2:#ecebf4; --fg:#1d1c33; --fg-2:#46455e;
+  --fg-3:#73728a; --line:#dcdbe8; --line-2:#c4c2d8;
+  --marino:#2b2a6b; --marino-2:#4a47a3; --acento:#b7791f;
+  --verde:#2b7a4b; --rojo:#a12d28; --ambar:#94650f;
+  --sh:0 1px 2px rgba(28,37,48,.06),0 4px 14px rgba(28,37,48,.05);
+  --r:12px;
+  --ff-s:"Newsreader",Georgia,serif;
+  --ff-b:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --ff-m:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111020; --panel:#191829; --panel-2:#222136; --fg:#e8e7f2; --fg-2:#b6b5cc;
+  --fg-3:#8d8ca6; --line:#2d2c45; --line-2:#3f3d5e;
+  --marino:#aeaaf2; --marino-2:#c9c6f7; --acento:#f0bf63;
+  --verde:#72c99a; --rojo:#ee8d86; --ambar:#e0b862;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111020; --panel:#191829; --panel-2:#222136; --fg:#e8e7f2; --fg-2:#b6b5cc;
+  --fg-3:#8d8ca6; --line:#2d2c45; --line-2:#3f3d5e;
+  --marino:#aeaaf2; --marino-2:#c9c6f7; --acento:#f0bf63;
+  --verde:#72c99a; --rojo:#ee8d86; --ambar:#e0b862;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-b);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--ff-s);font-weight:700;color:var(--fg);text-decoration:none;white-space:nowrap}
+.dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--marino),var(--acento));display:grid;place-items:center;color:var(--bg);font:700 .6rem var(--ff-b)}
+.top a.back{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--fg-2);text-decoration:none;padding:6px 10px;border-radius:7px}
+.top a.back:hover{background:var(--panel-2)}
+.tema{background:none;border:1px solid var(--line-2);color:var(--fg-2);border-radius:7px;width:30px;height:30px;cursor:pointer}
+.lay{max-width:1180px;margin:0 auto;padding:22px 20px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+nav.side input{width:100%;padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.85rem;margin-bottom:10px}
+nav.side h6{margin:14px 0 4px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acento)}
+nav.side a{display:block;padding:5px 9px;border-radius:7px;color:var(--fg-2);text-decoration:none;font-size:.86rem}
+nav.side a:hover{background:var(--panel-2)}
+nav.side a[aria-current="true"]{background:var(--marino);color:var(--bg);font-weight:600}
+.selm{display:none}
+h1{font-family:var(--ff-s);font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 4px;letter-spacing:-.02em}
+.desc{color:var(--fg-2);margin:0 0 18px;max-width:72ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 18px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .lb{font-size:.78rem;font-weight:600;color:var(--fg-2)}
+.f .u{font-weight:500;color:var(--fg-3)}
+.f input.num{font-variant-numeric:tabular-nums}
+.f input[type=text],.f select{width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.95rem}
+.f input:focus,.f select:focus{outline:2px solid var(--marino-2);outline-offset:1px}
+.f.chk{flex-direction:row;align-items:center;gap:8px}
+.f.chk input{width:18px;height:18px;accent-color:var(--marino)}
+.f.chk label{font-weight:500;color:var(--fg)}
+.f.full{grid-column:1/-1}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.vals{display:flex;gap:12px;flex-wrap:wrap}
+.val{background:var(--panel-2);border-radius:10px;padding:10px 14px;min-width:120px}
+.val small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.val b{font-family:var(--ff-s);font-size:1.7rem;line-height:1.15;color:var(--marino)}
+.val.ok b{color:var(--verde)}.val.mid b{color:var(--ambar)}.val.bad b{color:var(--rojo)}
+.interp{margin-top:12px;color:var(--fg-2);font-size:.93rem}
+.interp b{color:var(--fg)}
+.interp table{border-collapse:collapse;width:100%;margin-top:8px;font-size:.86rem}
+.interp td,.interp th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.interp th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.si{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}
+.falta{color:var(--fg-3);font-size:.88rem;margin-top:16px}
+.ref{font-size:.76rem;color:var(--fg-3);margin-top:16px;font-style:italic}
+.uso{display:inline-flex;align-items:center;gap:6px;font:700 .66rem var(--ff-b);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid currentColor;margin:0 0 10px}
+.uso.r{color:var(--verde)}.uso.s{color:var(--acento)}.uso.x{color:var(--fg-3)}
+.uso span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+nav.side a i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+i.r{background:var(--verde)}i.s{background:var(--acento)}i.x{background:var(--line-2)}
+.ficha{background:var(--panel-2);border-radius:10px;padding:12px 16px;margin:0 0 16px;max-width:860px}
+.ficha summary{cursor:pointer;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2)}
+.ficha dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:.9rem}
+.ficha dt{font-weight:700;color:var(--acento);font-size:.78rem;padding-top:2px}
+.ficha dd{margin:0;color:var(--fg-2)}.ficha dd b{color:var(--fg)}
+.ejs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.ejs small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-right:4px}
+.ejs button{border:1px solid var(--line-2);background:var(--bg);color:var(--fg-2);border-radius:99px;padding:5px 12px;font:600 .8rem var(--ff-b);cursor:pointer}
+.ejs button:hover{border-color:var(--marino-2);color:var(--marino-2)}
+.ejs button[aria-pressed="true"]{background:var(--marino);border-color:var(--marino);color:var(--bg)}
+.ejs button.lim{margin-left:auto;border-style:dashed}
+.esc{margin-top:14px}
+.esc h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+.esc table{border-collapse:collapse;width:100%;font-size:.86rem}
+.esc td,.esc th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.esc th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.esc tr.on td{background:color-mix(in srgb,var(--marino-2) 14%,transparent);color:var(--fg);font-weight:600}
+.esc tr.on td:first-child{box-shadow:inset 3px 0 0 var(--marino-2)}
+.cur table{border-collapse:collapse;width:100%;font-size:.87rem;background:var(--panel)}
+.cur td,.cur th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cur th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3);background:var(--panel-2)}
+.cur td a{color:var(--marino-2);font-weight:600;text-decoration:none}
+.cur h2{font-family:var(--ff-s);font-size:1.15rem;margin:24px 0 8px}
+.cur .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.cur ul{color:var(--fg-2);font-size:.92rem;padding-left:20px}
+nav.side a.curl{font-weight:700;color:var(--acento);border:1px dashed var(--line-2);margin-bottom:6px}
+nav.side a.curl[aria-current="true"]{color:var(--bg)}
+.ley{font-size:.72rem;color:var(--fg-3);margin:0 0 4px 2px}.ley i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 8px}.ley i:first-child{margin-left:0}
+@media (max-width:600px){.ficha dl{grid-template-columns:1fr;gap:2px}.ficha dd{margin-bottom:6px}.ejs button.lim{margin-left:0}}
+@media (max-width:820px){
+  .lay{grid-template-columns:1fr;padding:14px 16px 80px;gap:12px}
+  nav.side{display:none}
+  .selm{display:block;width:100%;padding:9px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--fg);font:600 .95rem var(--ff-b)}
+  .grid{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
+}
+@media (max-width:440px){.grid{grid-template-columns:1fr}.brand span{display:none}}
+
+.card{margin-bottom:16px}
+.card h3{font-family:var(--ff-s);font-size:1.1rem;margin:0 0 2px}
+.hint{font-size:.8rem;color:var(--fg-3);margin:0 0 12px}
+.ph{background:color-mix(in srgb,var(--acento) 22%,transparent);color:var(--fg);border-radius:4px;padding:0 3px}
+.tk{background:color-mix(in srgb,var(--marino-2) 18%,transparent);border-radius:4px;padding:0 3px;font-family:var(--ff-m);font-size:.85em}
+.nota{border-left:3px solid var(--acento);background:var(--panel-2);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:.9rem;color:var(--fg-2);max-width:860px}
+.nota b{color:var(--fg)}
+.grid4{display:grid;grid-template-columns:2fr .7fr 1fr 1.6fr;gap:10px 14px}
+.pcard .hint{margin:10px 0 0}
+.wgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 18px}
+.wg h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.wg.full{grid-column:1/-1}
+.wg select,.wg input,.campo select,.campo input,.les select,.les input{padding:7px 9px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.88rem;max-width:100%}
+.wg>select{width:100%}
+.mini{display:flex;gap:8px;flex-wrap:wrap}
+.mini label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;font-weight:600;color:var(--fg-2);flex:1;min-width:70px}
+.mini input{width:100%}
+table.ses{border-collapse:collapse;width:100%;font-size:.8rem;min-width:620px}
+table.ses th,table.ses td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+table.ses th{font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3)}
+table.ses select{font-size:.78rem;padding:4px 6px;width:100%}
+.stot{font-family:var(--ff-s);font-weight:700;font-size:1.1rem;color:var(--marino);text-align:center!important}
+.tw{overflow-x:auto}
+.les{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.les label{flex:1 1 150px}.les label:nth-of-type(2){flex:0 0 70px}
+.les label{display:flex;flex-direction:column;gap:3px;font-size:.7rem;font-weight:600;color:var(--fg-2);min-width:0}
+.les select,.les input{width:100%}
+.nl{font-family:var(--ff-s);font-weight:700;color:var(--acento);padding-bottom:8px}
+button.x{border:1px solid var(--line-2);background:var(--bg);color:var(--fg-3);border-radius:8px;height:32px;cursor:pointer;font-size:1rem}
+button.x:hover{color:var(--rojo);border-color:var(--rojo)}
+button.mas{margin-top:10px;border:1px dashed var(--line-2);background:none;color:var(--marino-2);border-radius:99px;padding:5px 12px;font:600 .8rem var(--ff-b);cursor:pointer}
+.campo{margin:0 0 14px}
+.campo>label{display:block;font-size:.78rem;font-weight:700;color:var(--fg-2);margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.campo textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.92rem;line-height:1.5;resize:vertical;overflow:hidden}
+.campo textarea:focus,.campo input:focus,.wg select:focus{outline:2px solid var(--marino-2);outline-offset:1px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row input[type=number]{width:90px}
+.row .u{font-size:.8rem;color:var(--fg-3)}
+label.in{display:flex;gap:6px;align-items:center;font-size:.85rem;font-weight:600;color:var(--fg-2)}
+.frs{margin-top:8px}
+.fr{display:grid;grid-template-columns:1fr 70px 32px;gap:8px;margin-bottom:6px}
+.fr input{width:100%}
+.warn{color:var(--rojo);font-size:.85rem;font-weight:600;margin:-6px 0 12px;min-height:0}
+.warn:empty{display:none}
+.bar{position:sticky;top:58px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0;margin:6px 0 10px;border-bottom:1px solid var(--line)}
+.bar button{border:1px solid var(--line-2);background:var(--panel);color:var(--fg);border-radius:99px;padding:7px 15px;font:600 .86rem var(--ff-b);cursor:pointer}
+.bar button.pri{background:var(--marino);border-color:var(--marino);color:var(--bg)}
+.pend{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--ambar)}.pend.ok{color:var(--verde)}
+.hoja{background:#fff;color:#1b1b1b;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:34px 40px;max-width:820px;font-size:.93rem;line-height:1.55}
+.hoja .hd{border-bottom:2px solid #2b2a6b;padding-bottom:10px;margin-bottom:14px}
+.hoja h2{font-family:var(--ff-s);font-size:1.35rem;margin:0 0 8px;color:#2b2a6b}
+.hoja .pac{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem}
+.hoja .ln{display:inline-block;width:180px;border-bottom:1px solid #999;height:1em;vertical-align:-2px}.hoja .ln.sh{width:70px}
+.hoja .sec{margin:0 0 10px;break-inside:avoid}
+.hoja .lab{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#2b2a6b;display:flex;align-items:center;gap:8px}
+.hoja .vv{white-space:pre-wrap}
+.hoja .concl .vv{font-weight:700}
+.hoja .ph{background:#fbe9c6;color:#1b1b1b}
+.hoja .tk{background:#e6e5f6}
+.cp{border:0;background:none;color:#8a89a6;font:600 .68rem var(--ff-b);cursor:pointer;padding:0;text-transform:none;letter-spacing:0}
+.cp:hover{color:#4a47a3;text-decoration:underline}
+.firma{margin-top:40px;display:flex;flex-direction:column;align-items:flex-end;font-size:.85rem;color:#444}
+.firma .ln{width:240px;margin-bottom:4px}
+details.reglas{font-size:.82rem;color:var(--fg-2);padding:4px 9px}
+details.reglas summary{cursor:pointer;font-weight:600}
+details.reglas ul{padding-left:16px;margin:8px 0}details.reglas li{margin-bottom:5px}
+@media (max-width:820px){.grid4{grid-template-columns:1fr 1fr}.hoja{padding:22px 18px}.bar{top:54px}}
+@media print{
+  @page{margin:16mm 16mm}
+  .top,nav.side,.selm,#app>*:not(.hoja),.cp,#bq-fab,#bq{display:none!important}
+  body{background:#fff}
+  .lay{display:block;padding:0;max-width:none}
+  .hoja{border:0;box-shadow:none;padding:0;max-width:none;font-size:11pt}
+  .hoja .ph{background:none;border-bottom:1px dotted #999}
+}
+</style>
+
+<link rel="stylesheet" href="../buscador.css">
+<script src="../buscador.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.Buscador)Buscador.prefer="g";});</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><span class="dot">END</span><span>Informes · Endoscopia 2026</span></a>
+  <a class="back" href="../">← Repositorio</a>
+  <button class="tema" id="tema" type="button" aria-label="Cambiar tema">◐</button>
+</div></header>
+<div class="lay">
+  <nav class="side" id="side" aria-label="Plantillas"></nav>
+  <main>
+    <select class="selm" id="selm" aria-label="Elegir plantilla"></select>
+    <div id="app"></div>
+  </main>
+</div>
+<script src="plantillas.js"></script>
+<script>
+(function(){
+var D=window.INFORMES, LS='endoscopia-informe-v1';
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var store={}; try{store=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+store.v=store.v||{};
+var pac={nombre:'',edad:'',fecha:new Date().toLocaleDateString('es-CL'),medico:''};
+function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+function tpl(id){return D.plantillas.find(function(p){return p.id===id})}
+
+/* ---------- opciones de los selectores ---------- */
+var O={
+ hill:[["I","Hill tipo I, pliegue prominente que abraza el endoscopio"],["II","Hill tipo II, pliegue menos marcado que se abre con la respiración"],["III","Hill tipo III, pliegue apenas visible, hiato abierto"],["IV","Hill tipo IV, sin pliegue, hiato abierto con hernia hiatal"]],
+ kimura:[["0","Sin atrofia endoscópica"],["C1","Atrofia endoscópica Kimura-Takemoto C1"],["C2","Atrofia endoscópica Kimura-Takemoto C2"],["C3","Atrofia endoscópica Kimura-Takemoto C3"],["O1","Atrofia endoscópica Kimura-Takemoto O1"],["O2","Atrofia endoscópica Kimura-Takemoto O2"],["O3","Atrofia endoscópica Kimura-Takemoto O3"]],
+ la:[["0","Sin esofagitis","Sin erosiones en esófago distal."],
+     ["A","Los Ángeles A","En esófago distal se observan erosiones menores de 5 mm que no se extienden entre las crestas de dos pliegues (esofagitis Los Ángeles A)."],
+     ["B","Los Ángeles B","En esófago distal se observan erosiones mayores de 5 mm que no se extienden entre las crestas de dos pliegues (esofagitis Los Ángeles B)."],
+     ["C","Los Ángeles C","En esófago distal se observan erosiones que se extienden entre las crestas de dos o más pliegues, con compromiso menor al 75 % de la circunferencia (esofagitis Los Ángeles C)."],
+     ["D","Los Ángeles D","En esófago distal se observan erosiones que comprometen al menos el 75 % de la circunferencia (esofagitis Los Ángeles D)."]],
+ forrest:[["Ia","sangrado en chorro"],["Ib","sangrado en napa"],["IIa","vaso visible no sangrante"],["IIb","coágulo adherido"],["IIc","fondo con hematina"],["III","fondo limpio"]],
+ mes:[["0","mucosa normal o inactiva"],["1","eritema, patrón vascular disminuido, friabilidad leve"],["2","eritema marcado, sin patrón vascular, friabilidad, erosiones"],["3","úlceras y sangrado espontáneo"]],
+ uceis:[["Patrón vascular",["0 normal","1 parcheado obliterado","2 obliterado"]],["Sangrado",["0 ninguno","1 mucoso","2 luminal leve","3 luminal moderado o grave"]],["Erosiones y úlceras",["0 ninguna","1 erosiones ≤ 5 mm","2 úlcera superficial > 5 mm","3 úlcera profunda excavada"]]],
+ sescd:{seg:["Íleon","Colon derecho","Transverso","Colon izquierdo","Recto"],v:[["Úlceras",["0 ninguna","1 aftoides 0,1–0,5 cm","2 grandes 0,5–2 cm","3 muy grandes > 2 cm"]],["Sup. ulcerada",["0 ninguna","1 < 10 %","2 10–30 %","3 > 30 %"]],["Sup. afectada",["0 no afectado","1 < 50 %","2 50–75 %","3 > 75 %"]],["Estenosis",["0 ninguna","1 única franqueable","2 múltiples franqueables","3 no franqueable"]]]},
+ rutg:[["i0","sin lesiones en el neoíleon"],["i1","5 o menos lesiones aftoideas"],["i2a","lesiones confinadas a la anastomosis"],["i2b","más de 5 aftas con mucosa normal interpuesta, o lesiones más grandes salteadas"],["i3","ileítis aftoidea difusa con mucosa inflamada"],["i4","inflamación difusa con úlceras grandes, nódulos o estenosis"]],
+ toronto:["Fondo","Cuerpo","Antro","Duodeno"],
+ boston:["Colon derecho","Transverso","Colon izquierdo"],
+ seg:["ciego","colon ascendente","ángulo hepático","colon transverso","ángulo esplénico","colon descendente","sigmoides","recto"],
+ paris:["0-Ip","0-Isp","0-Is","0-IIa","0-IIb","0-IIc","0-IIa+IIc","LST granular homogénea","LST granular nodular mixta","LST no granular plana elevada","LST no granular seudodeprimida"],
+ car:["","NICE 1","NICE 2","NICE 3","JNET 1","JNET 2A","JNET 2B","JNET 3"],
+ tec:["asa fría","asa caliente","pinza fría","mucosectomía (EMR)","disección submucosa (ESD)","biopsia sin resección"],
+ lecho:["sin sangrado ni lesión residual","con sangrado en napa que cede con un clip hemostático","que se cierra con [X] clips","sin lesión residual; se tatúa a 2 cm distal"]
+};
+var NUM=['Cero','Una','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez'];
+
+/* ---------- datos de una plantilla ---------- */
+function nuevo(t){
+  var b=D.base[t.tipo], d={f:{},w:{},bx:clone(t.bx||b.bx),tests:clone(t.tests||b.tests||{}),tiempo:t.tiempo||b.tiempo,les:[]};
+  D.campos[t.tipo].forEach(function(c){var k=c[0];if(['boston','tests','bx','tiempo'].indexOf(k)<0)d.f[k]=(t[k]!==undefined?t[k]:(b[k]||''));});
+  d.w={toronto:[3,3,3,3],hill:'I',kimura:'0',la:'0',praga:{c:0,m:0},forrest:'IIa',boston:[3,3,3],mes:t.id==='col-cu-act'?'2':'0',uceis:[0,0,0],sescd:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],rutg:'i0'};
+  if(t.id==='col-polipos')d.les=[{seg:'colon ascendente',mm:6,paris:'0-IIa',car:'JNET 2A',tec:'asa fría',modo:'bloque',lecho:'sin sangrado ni lesión residual'}];
+  if(t.id==='col-displasia')d.les=[{seg:'colon transverso',mm:12,paris:'0-IIa',car:'JNET 2A',tec:'mucosectomía (EMR)',modo:'bloque',lecho:'sin lesión residual; se tatúa a 2 cm distal'}];
+  return d;
+}
+function widgets(t){return t.w||D.base[t.tipo].w}
+
+/* ---------- textos calculados ---------- */
+function sum(a){return a.reduce(function(x,y){return x+(+y||0)},0)}
+function tokens(t,d){
+  var w=d.w,T={},s;
+  s=w.toronto;T.TORONTO='Toronto '+s.join('+')+' = '+sum(s);
+  var h=O.hill.find(function(x){return x[0]===w.hill});T.HILL=h[1];T.HILL_C='Hill tipo '+w.hill;
+  T.KIMURA=O.kimura.find(function(x){return x[0]===w.kimura})[1];
+  var la=O.la.find(function(x){return x[0]===w.la});T.LA=la[2];T.LA_C=w.la==='0'?'Sin esofagitis erosiva':'Esofagitis erosiva '+la[1];
+  var c=+w.praga.c||0,m=+w.praga.m||0;
+  if(m<=0){T.PRAGA='Sin segmento de mucosa de aspecto columnar sobre la unión esofagogástrica.';T.PRAGA_C='Sin esófago de Barrett endoscópico'}
+  else if(m<1){T.PRAGA='Línea Z irregular con lengüetas menores de 1 cm (no se aplica Praga).';T.PRAGA_C='Línea Z irregular (< 1 cm)'}
+  else{T.PRAGA='Mucosa de aspecto columnar sobre la unión esofagogástrica, Praga C'+c+'M'+m+', sin lesiones visibles bajo luz blanca de alta definición y cromoendoscopía digital.';T.PRAGA_C='Segmento de mucosa columnar Praga C'+c+'M'+m+' (sospecha de esófago de Barrett '+(m>=3?'largo':'corto')+'), pendiente histología'}
+  var f=O.forrest.find(function(x){return x[0]===w.forrest});T.FORREST='Forrest '+f[0]+' ('+f[1]+')';T.FORREST_C='Forrest '+f[0];
+  var bo=w.boston,bt=sum(bo),bad=bo.some(function(x){return +x<2});
+  T.BOSTON=bo[0]+' (CD) + '+bo[1]+' (CT) + '+bo[2]+' (CIzq) = '+bt+'.';T.BOSTON_C='Boston '+bt+(bad?' (preparación inadecuada: algún segmento < 2)':'');
+  T.MES='MES '+w.mes;
+  var u=w.uceis;T.UCEIS='UCEIS '+sum(u)+' (patrón vascular '+u[0]+', sangrado '+u[1]+', erosiones y úlceras '+u[2]+')';
+  var ss=w.sescd.map(sum),st=sum(ss),sn=['íleon','colon derecho','transverso','colon izquierdo','recto'];
+  T.SESCD='SES-CD = '+st+' ('+ss.map(function(v,i){return sn[i]+' '+v}).join('; ')+')';
+  T.SESCD_I=st<=2?'remisión endoscópica':st<=6?'actividad endoscópica leve':st<=15?'actividad endoscópica moderada':'actividad endoscópica grave';
+  var r=O.rutg.find(function(x){return x[0]===w.rutg}),rec=['i0','i1'].indexOf(w.rutg)<0;
+  T.RUTG=(rec?'Recurrencia endoscópica postoperatoria':'Sin recurrencia endoscópica postoperatoria')+': score de Rutgeerts modificado '+r[0]+' ('+r[1]+')';
+  T.RUTG_C=!rec?'Mantener profilaxis y control según esquema.':w.rutg==='i2a'?'Lesiones confinadas a la anastomosis: seguimiento estrecho.':'Se sugiere optimización de la terapia de mantención.';
+  /* lesiones */
+  var L=d.les;
+  T.LESIONES=L.map(function(l){var tb=l.tec.indexOf('biopsia')===0;
+    return 'En '+l.seg+' se observa lesión de '+(l.mm||'[X]')+' mm, '+l.paris+' de la clasificación de París'+(l.car?', '+l.car:'')+(tb?', de la que se toman biopsias.':', que se reseca con '+l.tec+(l.modo==='fragmentada'?' en forma fragmentada':' en bloque')+'; lecho '+l.lecho+'.')}).join('\n')||'Sin lesiones.';
+  if(!L.length)T.LESIONES_C='Sin lesiones';
+  else{var mm=L.map(function(l){return l.mm||'[X]'}),lis=mm.length>1?mm.slice(0,-1).join(', ')+' y '+mm[mm.length-1]:mm[0],
+    res=L.filter(function(l){return l.tec.indexOf('biopsia')<0}).length,frag=L.some(function(l){return l.modo==='fragmentada'&&+l.mm>=20});
+    T.LESIONES_C=(NUM[L.length]||L.length)+(L.length>1?' lesiones':' lesión')+' ('+lis+' mm)'+(res===L.length?(L.length>1?' resecadas':' resecada')+(L.some(function(l){return l.modo==='fragmentada'})?'':' en bloque'):', '+res+' resecada'+(res===1?'':'s'))+(frag?'. Resección fragmentada ≥ 20 mm: control de la cicatriz a los 6 meses':'')}
+  var tecs=[];L.forEach(function(l){if(l.tec.indexOf('biopsia')<0&&tecs.indexOf(l.tec)<0)tecs.push(l.tec)});
+  T.TECNICAS=tecs.length?'Sí, '+tecs.join(' y ')+'.':'No.';
+  return T;
+}
+function fill(txt,T){return String(txt).replace(/\{([A-Z_]+)\}/g,function(m,k){return T[k]!==undefined?T[k]:m})}
+function frascos(d){var fr=[];if(d.bx.auto)d.les.forEach(function(l){fr.push(['Lesión de '+l.seg+' ('+(l.mm||'[X]')+' mm)',''])});return fr.concat(d.bx.fr)}
+function secciones(t,d){
+  var T=tokens(t,d),out=[];
+  D.campos[t.tipo].forEach(function(c){var k=c[0],v;
+    if(k==='boston')v=T.BOSTON;
+    else if(k==='tiempo')v=(d.tiempo||'[X]')+' minutos.';
+    else if(k==='tests')v='Test de lactasa: '+d.tests.lac+'. Test de ureasa: '+d.tests.ure+'.';
+    else if(k==='bx'){var fr=frascos(d);v=d.bx.si?'SI'+(fr.length?'\n'+fr.map(function(x,i){return 'Frasco '+(i+1)+': '+x[0]+(x[1]?' ('+x[1]+')':'')+'.'}).join('\n'):'')+'\nDebe retirar el resultado de sus biopsias y controlarse con tratante.':'NO.'}
+    else v=fill(d.f[k],T);
+    out.push([c[1],v,k]);});
+  return out;
+}
+function titulo(t){return t.tipo==='eda'?'Informe de endoscopía digestiva alta':'Informe de colonoscopía'}
+function textoPlano(t,d){
+  var s=titulo(t).toUpperCase()+'\nPaciente: '+(pac.nombre||'[nombre]')+'   Edad: '+(pac.edad||'[X]')+'   Fecha: '+(pac.fecha||'[fecha]')+'\n\n';
+  secciones(t,d).forEach(function(x){s+=x[0]+':\n'+x[1]+'\n\n'});
+  return s+'Endoscopista: '+(pac.medico||'[nombre]');
+}
+
+/* ---------- interfaz ---------- */
+var cur=null,dat=null;
+function sel(opts,val,attr){return '<select '+attr+'>'+opts.map(function(o){var v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?(o.length>2?o[1]:o[0]+(o[1]?' · '+o[1]:'')):o;return '<option value="'+esc(v)+'"'+(String(v)===String(val)?' selected':'')+'>'+esc(l||'—')+'</option>'}).join('')+'</select>'}
+function wHTML(t,d){
+  var W=widgets(t),w=d.w,h='';
+  W.forEach(function(k){
+    if(k==='toronto')h+='<div class="wg"><h4>Toronto (limpieza)</h4><div class="mini">'+O.toronto.map(function(n,i){return '<label>'+n+sel([0,1,2,3],w.toronto[i],'data-w="toronto" data-i="'+i+'"')+'</label>'}).join('')+'</div></div>';
+    if(k==='boston')h+='<div class="wg"><h4>Boston</h4><div class="mini">'+O.boston.map(function(n,i){return '<label>'+n+sel([0,1,2,3],w.boston[i],'data-w="boston" data-i="'+i+'"')+'</label>'}).join('')+'</div></div>';
+    if(k==='hill')h+='<div class="wg"><h4>Hill (retroversión)</h4>'+sel(O.hill.map(function(x){return [x[0],x[1]]}),w.hill,'data-w="hill"')+'</div>';
+    if(k==='kimura')h+='<div class="wg"><h4>Kimura-Takemoto</h4>'+sel(O.kimura.map(function(x){return [x[0],x[1].replace('Atrofia endoscópica ','')]}),w.kimura,'data-w="kimura"')+'</div>';
+    if(k==='la')h+='<div class="wg"><h4>Los Ángeles</h4>'+sel(O.la.map(function(x){return [x[0],x[1],1]}),w.la,'data-w="la"')+'</div>';
+    if(k==='praga')h+='<div class="wg"><h4>Praga (cm)</h4><div class="mini"><label>C<input type="number" min="0" step="1" value="'+w.praga.c+'" data-w="praga" data-i="c"></label><label>M<input type="number" min="0" step="0.5" value="'+w.praga.m+'" data-w="praga" data-i="m"></label></div></div>';
+    if(k==='forrest')h+='<div class="wg"><h4>Forrest</h4>'+sel(O.forrest,w.forrest,'data-w="forrest"')+'</div>';
+    if(k==='mes')h+='<div class="wg"><h4>Mayo endoscópico (MES)</h4>'+sel(O.mes,w.mes,'data-w="mes"')+'</div>';
+    if(k==='uceis')h+='<div class="wg"><h4>UCEIS (segmento más afectado)</h4><div class="mini">'+O.uceis.map(function(x,i){return '<label>'+x[0]+sel(x[1].map(function(l,j){return [j,l,1]}),w.uceis[i],'data-w="uceis" data-i="'+i+'"')+'</label>'}).join('')+'</div></div>';
+    if(k==='rutg')h+='<div class="wg"><h4>Rutgeerts modificado</h4>'+sel(O.rutg,w.rutg,'data-w="rutg"')+'</div>';
+    if(k==='sescd'){h+='<div class="wg full"><h4>SES-CD por segmento</h4><div class="tw"><table class="ses"><thead><tr><th></th>'+O.sescd.v.map(function(v){return '<th>'+v[0]+'</th>'}).join('')+'<th>Total</th></tr></thead><tbody>';
+      O.sescd.seg.forEach(function(sg,i){h+='<tr><td><b>'+sg+'</b></td>'+O.sescd.v.map(function(v,j){return '<td>'+sel(v[1].map(function(l,q){return [q,l,1]}),w.sescd[i][j],'data-w="sescd" data-i="'+i+'" data-j="'+j+'"')+'</td>'}).join('')+'<td class="stot" data-s="'+i+'">'+sum(w.sescd[i])+'</td></tr>'});
+      h+='</tbody></table></div></div>'}
+    if(k==='lesiones'){h+='<div class="wg full"><h4>Lesiones (una fila por lesión)</h4>';
+      d.les.forEach(function(l,i){h+='<div class="les"><span class="nl">'+(i+1)+'</span>'+
+        '<label>Segmento'+sel(O.seg,l.seg,'data-l="seg" data-i="'+i+'"')+'</label>'+
+        '<label>mm<input type="number" min="1" value="'+esc(l.mm)+'" data-l="mm" data-i="'+i+'"></label>'+
+        '<label>París'+sel(O.paris,l.paris,'data-l="paris" data-i="'+i+'"')+'</label>'+
+        '<label>NICE / JNET'+sel(O.car,l.car,'data-l="car" data-i="'+i+'"')+'</label>'+
+        '<label>Técnica'+sel(O.tec,l.tec,'data-l="tec" data-i="'+i+'"')+'</label>'+
+        '<label>Resección'+sel([['bloque','en bloque'],['fragmentada','fragmentada']].map(function(x){return [x[0],x[1],1]}),l.modo,'data-l="modo" data-i="'+i+'"')+'</label>'+
+        '<label>Lecho'+sel(O.lecho,l.lecho,'data-l="lecho" data-i="'+i+'"')+'</label>'+
+        '<button type="button" class="x" data-del="'+i+'" aria-label="Quitar lesión">×</button></div>'});
+      h+='<button type="button" class="mas" id="addles">+ Agregar lesión</button></div>'}
+  });
+  return h?'<div class="card wcard"><h3>Selectores y scores</h3><p class="hint">Completan solos los textos marcados entre llaves.</p><div class="wgs">'+h+'</div></div>':'';
+}
+function fHTML(t,d){
+  var h='<div class="card"><h3>Campos del informe</h3><p class="hint">Edita libremente. Lo que está entre <span class="ph">[corchetes]</span> es tuyo; lo que está entre <span class="tk">{llaves}</span> sale de los selectores.</p>';
+  D.campos[t.tipo].forEach(function(c){var k=c[0];
+    if(k==='boston'||k==='concl')return;
+    h+='<div class="campo"><label>'+c[1]+'</label>';
+    if(k==='tiempo')h+='<div class="row"><input type="number" min="0" value="'+esc(d.tiempo)+'" data-k="tiempo"> <span class="u">minutos · objetivo '+(t.tipo==='eda'?'≥ 7 en EDA diagnóstica':'≥ 6 de retiro sin resección')+'</span></div>';
+    else if(k==='tests')h+='<div class="row"><label class="in">Lactasa '+sel(['NO','SI'],d.tests.lac,'data-t="lac"')+'</label><label class="in">Ureasa '+sel(['NO','SI'],d.tests.ure,'data-t="ure"')+'</label></div>';
+    else if(k==='bx'){h+='<div class="row"><label class="in">'+sel(['NO','SI'],d.bx.si?'SI':'NO','data-b="si"')+'</label>'+(d.bx.auto?'<span class="u">Las lesiones se agregan solas como frascos.</span>':'')+'</div>';
+      if(d.bx.si){h+='<div class="frs">';d.bx.fr.forEach(function(f,i){h+='<div class="fr"><input type="text" value="'+esc(f[0])+'" data-f="0" data-i="'+i+'" placeholder="Sitio"><input type="text" class="n" value="'+esc(f[1])+'" data-f="1" data-i="'+i+'" placeholder="n.º"><button type="button" class="x" data-delf="'+i+'" aria-label="Quitar frasco">×</button></div>'});
+        h+='<button type="button" class="mas" id="addfr">+ Agregar frasco</button></div>'}}
+    else h+='<textarea data-k="'+k+'" rows="2">'+esc(d.f[k])+'</textarea>';
+    h+='</div>'});
+  h+='<div class="campo"><label>Conclusión</label><textarea data-k="concl" rows="3">'+esc(d.f.concl)+'</textarea></div></div>';
+  return h;
+}
+function marcar(v){return esc(v).replace(/\[[^\]\n]*\]/g,function(m){return '<span class="ph">'+m+'</span>'}).replace(/\{[A-Z_]+\}/g,function(m){return '<span class="tk">'+m+'</span>'})}
+function preview(){
+  var t=cur,d=dat,S=secciones(t,d),pend=0;
+  S.forEach(function(x){pend+=(x[1].match(/\[[^\]\n]*\]/g)||[]).length});
+  var h='<div class="hd"><h2>'+titulo(t)+'</h2><div class="pac"><span>Paciente: <b>'+(esc(pac.nombre)||'<span class="ln"></span>')+'</b></span><span>Edad: <b>'+(esc(pac.edad)||'<span class="ln sh"></span>')+'</b></span><span>Fecha: <b>'+(esc(pac.fecha)||'<span class="ln sh"></span>')+'</b></span></div></div>';
+  S.forEach(function(x,i){h+='<section class="sec'+(x[2]==='concl'?' concl':'')+'"><div class="lab">'+x[0]+'<button type="button" class="cp" data-cp="'+i+'" title="Copiar solo este campo">copiar</button></div><div class="vv">'+marcar(x[1])+'</div></section>'});
+  h+='<div class="firma"><span class="ln"></span><span>'+(esc(pac.medico)||'Endoscopista')+'</span></div>';
+  $('#hoja').innerHTML=h;
+  $('#pend').textContent=pend?pend+' dato'+(pend>1?'s':'')+' por completar':'Sin datos pendientes';
+  $('#pend').className='pend'+(pend?'':' ok');
+  var bo=d.w.boston;if(widgets(t).indexOf('boston')>=0){var el=$('#bwarn');if(el)el.textContent=bo.some(function(x){return +x<2})?'Algún segmento < 2: preparación inadecuada aunque el total sea ≥ 6.':''}
+  document.querySelectorAll('.stot').forEach(function(td){td.textContent=sum(d.w.sescd[+td.dataset.s])});
+  store.tpl=t.id;store.v[t.id]=d;save();
+}
+function abrir(id,reset){
+  cur=tpl(id)||D.plantillas[0];
+  dat=(!reset&&store.v[cur.id])?store.v[cur.id]:nuevo(cur);
+  document.querySelectorAll('#side a[data-id]').forEach(function(a){a.setAttribute('aria-current',a.dataset.id===cur.id?'true':'false')});
+  $('#selm').value=cur.id;
+  if(location.hash.slice(1)!==cur.id)history.replaceState(null,'','#'+cur.id);
+  var h='<h1>'+esc(cur.n)+'</h1><p class="desc">'+esc(cur.d)+' Rellena, revisa la vista previa y copia o imprime.</p>';
+  if(cur.nota)h+='<div class="nota"><b>Ojo al informar:</b> '+esc(cur.nota)+'</div>';
+  h+='<div class="card pcard"><div class="grid4"><div class="f"><label>Paciente</label><input type="text" data-p="nombre" value="'+esc(pac.nombre)+'"></div><div class="f"><label>Edad</label><input type="text" data-p="edad" value="'+esc(pac.edad)+'"></div><div class="f"><label>Fecha</label><input type="text" data-p="fecha" value="'+esc(pac.fecha)+'"></div><div class="f"><label>Endoscopista</label><input type="text" data-p="medico" value="'+esc(pac.medico)+'"></div></div><p class="hint">Estos datos no se guardan: desaparecen al cerrar la página.</p></div>';
+  h+=wHTML(cur,dat)+(widgets(cur).indexOf('boston')>=0?'<p class="warn" id="bwarn"></p>':'')+fHTML(cur,dat);
+  h+='<div class="bar"><button type="button" class="pri" id="copiar">Copiar informe</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="reset">Restablecer plantilla</button><span class="pend" id="pend"></span></div>';
+  h+='<article class="hoja" id="hoja"></article>';
+  $('#app').innerHTML=h;
+  document.querySelectorAll('#app textarea').forEach(auto);
+  preview();
+}
+function auto(ta){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px'}
+function copiar(txt,btn){
+  var ok=function(){var o=btn.textContent;btn.textContent='Copiado ✓';setTimeout(function(){btn.textContent=o},1400)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,function(){fb()});else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+}
+
+/* eventos */
+var app=$('#app');
+app.addEventListener('input',function(e){var el=e.target,ds=el.dataset;
+  if(ds.k){if(ds.k==='tiempo')dat.tiempo=el.value;else{dat.f[ds.k]=el.value;auto(el)}}
+  else if(ds.p)pac[ds.p]=el.value;
+  else if(ds.f!==undefined)dat.bx.fr[+ds.i][+ds.f]=el.value;
+  else if(ds.w==='praga')dat.w.praga[ds.i]=el.value;
+  else if(ds.l==='mm')dat.les[+ds.i].mm=el.value;
+  else return;
+  preview();});
+app.addEventListener('change',function(e){var el=e.target,ds=el.dataset;
+  if(ds.w&&ds.w!=='praga'){if(ds.w==='sescd')dat.w.sescd[+ds.i][+ds.j]=+el.value;else if(ds.i!==undefined)dat.w[ds.w][+ds.i]=+el.value;else dat.w[ds.w]=el.value}
+  else if(ds.t)dat.tests[ds.t]=el.value;
+  else if(ds.b){dat.bx.si=el.value==='SI';if(dat.bx.si&&!dat.bx.fr.length&&!dat.bx.auto)dat.bx.fr.push(['','']);abrir(cur.id);return}
+  else if(ds.l&&ds.l!=='mm')dat.les[+ds.i][ds.l]=el.value;
+  else return;
+  preview();});
+app.addEventListener('click',function(e){var el=e.target;
+  if(el.id==='copiar')copiar(textoPlano(cur,dat),el);
+  else if(el.id==='imprimir')window.print();
+  else if(el.id==='reset'){if(confirm('¿Volver al texto original de esta plantilla?'))abrir(cur.id,true)}
+  else if(el.id==='addfr'){dat.bx.fr.push(['','']);abrir(cur.id)}
+  else if(el.dataset.delf!==undefined){dat.bx.fr.splice(+el.dataset.delf,1);abrir(cur.id)}
+  else if(el.id==='addles'){var u=dat.les[dat.les.length-1];dat.les.push(u?Object.assign({},u,{mm:''}):{seg:'recto',mm:'',paris:'0-Is',car:'',tec:'asa fría',modo:'bloque',lecho:O.lecho[0]});abrir(cur.id)}
+  else if(el.dataset.del!==undefined){dat.les.splice(+el.dataset.del,1);abrir(cur.id)}
+  else if(el.dataset.cp!==undefined){copiar(secciones(cur,dat)[+el.dataset.cp][1],el)}
+});
+
+/* navegación */
+var side=$('#side'),sm=$('#selm'),h='<p class="ley">Plantillas editables: rellena, copia por campo o imprime.</p>';
+[['eda','Endoscopía digestiva alta'],['col','Colonoscopía']].forEach(function(g){
+  h+='<h6>'+g[1]+'</h6>';var og='<optgroup label="'+g[1]+'">';
+  D.plantillas.filter(function(p){return p.tipo===g[0]}).forEach(function(p){h+='<a href="#'+p.id+'" data-id="'+p.id+'">'+esc(p.n)+'</a>';og+='<option value="'+p.id+'">'+esc(p.n)+'</option>'});
+  sm.insertAdjacentHTML('beforeend',og+'</optgroup>')});
+h+='<h6>Cómo se redacta</h6><details class="reglas"><summary>Reglas de estilo</summary><ul><li>Voz impersonal en presente: «se avanza», «se observa», «se reseca».</li><li>Campos fijos y en el mismo orden; un hallazgo negativo se escribe («No», «Sin alteraciones»), nunca se deja en blanco.</li><li>Recorrido fijo: preparación → reparos cecales → íleon → segmentos de proximal a distal → recto → retroversión → canal anal.</li><li>Toda lesión: sitio, número, tamaño en mm, París, NICE/JNET, técnica, en bloque o fragmentada, lecho y hemostasia.</li><li>El diagnóstico es el resumen clínico que permite interpretar el examen; en EII lleva índices y biomarcadores.</li><li>La conclusión repite preparación y diagnóstico endoscópico y cierra con conducta o intervalo.</li></ul></details>';
+side.innerHTML=h;
+side.addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(a){e.preventDefault();abrir(a.dataset.id);window.scrollTo(0,0)}});
+sm.addEventListener('change',function(){abrir(sm.value)});
+window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if(tpl(id)&&id!==cur.id)abrir(id)});
+abrir(tpl(location.hash.slice(1))?location.hash.slice(1):(store.tpl||D.plantillas[0].id));
+
+/* tema */
+var KEY='endoscopia-tema',root=document.documentElement;
+try{var tm=localStorage.getItem(KEY);if(tm)root.setAttribute('data-theme',tm)}catch(e){}
+$('#tema').onclick=function(){var dk=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);var n=dk?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(KEY,n)}catch(e){}};
+})();
+</script>
+
+</body>
+</html>
