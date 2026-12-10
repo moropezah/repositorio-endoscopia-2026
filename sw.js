@@ -1,6 +1,6 @@
-/* Service worker · Repositorio Endoscopia 2026 · versión 2026-12-10a */
+/* Service worker · Repositorio Endoscopia 2026 · versión 2026-12-10b */
 const PREFIX='endoscopia-completa-';
-const CACHE=PREFIX+'2026-12-10a';
+const CACHE=PREFIX+'2026-12-10b';
 const FONTS='endoscopia-fonts-v1';
 const ASSETS=["./", "index.html", "guia-2026.html", "calc/", "calc/index.html", "quiz/", "quiz/index.html", "manifest.webmanifest", "buscador.js", "buscador.css", "buscador-indice.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 const FONT_CSS=["https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap"];

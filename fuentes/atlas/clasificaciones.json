@@ -2,6 +2,10 @@
  "actualizado": "diciembre 2026",
  "segmentos": [
   [
+   "pan",
+   "Panorama anatómico"
+  ],
+  [
    "gen",
    "Bases y sedación"
   ],
@@ -27,6 +31,76 @@
   ]
  ],
  "clasif": [
+  {
+   "id": "mapa",
+   "n": "Mapa de lesiones premalignas y malignas por segmento",
+   "seg": "pan",
+   "b": "b0",
+   "que": "Dónde mirar con más cuidado en cada segmento y qué lesión buscar.",
+   "h": [
+    "Punto",
+    "Segmento",
+    "Premaligna",
+    "Maligna",
+    "Dónde y cómo buscar"
+   ],
+   "r": [
+    [
+     "1",
+     "Esófago distal y unión EG",
+     "Barrett (Praga), displasia",
+     "Adenocarcinoma",
+     "Retroflexión y luz blanca + IEE a las 12–3 h, donde se concentra la displasia"
+    ],
+    [
+     "2",
+     "Esófago medio y proximal",
+     "Displasia escamosa (lesión no teñida con Lugol)",
+     "Carcinoma escamoso (JES / IPCL)",
+     "Alcohol, tabaco, cáusticos, acalasia, cáncer de cabeza y cuello: NBI o Lugol"
+    ],
+    [
+     "3",
+     "Antro e incisura",
+     "Atrofia y metaplasia intestinal (OLGA/OLGIM)",
+     "Adenocarcinoma tipo intestinal; incipiente tipo 0-IIc",
+     "Sydney; curvatura menor e incisura son sitios frecuentes de cáncer incipiente; MESDA-G"
+    ],
+    [
+     "4",
+     "Cuerpo y fondo",
+     "Gastritis atrófica autoinmune, atrofia extensa (≥ C3)",
+     "TNE gástrico tipo 1; cáncer difuso (Borrmann 4)",
+     "Pared rígida o poca distensión: sospechar linitis; nódulos múltiples &lt; 1 cm con atrofia: TNE"
+    ],
+    [
+     "5",
+     "Duodeno y papila",
+     "Adenoma duodenal y ampular (PAF: Spigelman)",
+     "Adenocarcinoma ampular",
+     "Visión lateral (duodenoscopio o cap) para la papila"
+    ],
+    [
+     "6",
+     "Colon derecho",
+     "Lesiones serradas sésiles, LST no granulares",
+     "Cáncer de intervalo (planos y serrados)",
+     "Retiro ≥ 8 min, segunda mirada en retroflexión o vista frontal del ciego, buena preparación"
+    ],
+    [
+     "7",
+     "Recto y sigmoides",
+     "Adenomas, LST granulares",
+     "Adenocarcinoma (mayor proporción distal)",
+     "Retroflexión en el recto; distensión adecuada; marcar distancia al margen anal"
+    ]
+   ],
+   "uso": "Úsalo como lista de chequeo mental de la exploración: en cada punto numerado hay un error de omisión frecuente.",
+   "ojo": "Esquema didáctico: no representa proporciones exactas ni la incidencia por segmento.",
+   "ref": "ESGE UGI performance measures 2025 · ACG/ASGE 2024–2025 · ACHED 2025 · MAPS III · ESGE 2023 (Barrett).",
+   "k": "anatomía segmentos premalignas malignas dónde buscar",
+   "svg": "<svg viewBox='0 0 470 540' style='max-height:620px' role='img' aria-label='Mapa anatómico de lesiones premalignas y malignas' font-family='var(--ff-b)'><g transform='translate(70,0)'><path d='M70 480 L70 360 C70 345 80 340 95 340 L300 352 C318 353 325 360 325 375 L325 450 C325 480 300 495 270 490 C240 485 220 470 205 492 L200 520' fill='none' stroke='var(--marino-2)' stroke-opacity='.55' stroke-width='22' stroke-linecap='round' stroke-linejoin='round'/><path d='M110 385 C140 365 170 400 200 380 C230 360 260 395 285 380 M115 420 C145 400 175 440 205 418 C235 398 262 430 288 415 M120 455 C150 438 175 470 205 452 C230 438 250 462 270 455' fill='none' stroke='var(--acento-2)' stroke-opacity='.55' stroke-width='10' stroke-linecap='round'/><path d='M141 18 L141 168 M159 18 L159 168' stroke='var(--fg-3)' stroke-width='2'/><rect x='141' y='18' width='18' height='150' fill='var(--panel)' stroke='none'/><path d='M141 18 L141 168 M159 18 L159 168' stroke='var(--fg-3)' stroke-width='2'/><path d='M141 168 C110 172 92 200 92 240 C92 298 138 330 200 322 C240 316 262 294 266 266 L282 258 C276 250 270 250 262 254 C250 272 224 286 198 282 C164 276 152 248 162 214 C168 194 168 180 159 168 Z' fill='var(--panel-2)' stroke='var(--fg-3)' stroke-width='2'/><path d='M280 256 C306 250 318 272 312 302 C306 326 282 336 262 334' fill='none' stroke='var(--fg-3)' stroke-width='12' stroke-linecap='round' stroke-opacity='.6'/><circle cx='150' cy='160' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='150' y='165' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>1</text><circle cx='150' cy='60' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='150' y='65' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>2</text><circle cx='215' cy='300' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='215' y='305' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>3</text><circle cx='128' cy='228' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='128' y='233' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>4</text><circle cx='308' cy='300' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='308' y='305' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>5</text><circle cx='70' cy='420' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='70' y='425' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>6</text><circle cx='205' cy='500' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/><text x='205' y='505' font-size='13' font-weight='700' text-anchor='middle' fill='var(--panel)'>7</text></g><text x='245' y='95' font-size='15' font-weight='700' text-anchor='start' fill='var(--marino)'>Esófago</text><text x='150' y='250' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>Estómago</text><text x='395' y='300' font-size='15' font-weight='700' text-anchor='start' fill='var(--marino)'>Duodeno</text><text x='230' y='470' font-size='15' font-weight='700' text-anchor='start' fill='var(--marino)'>Delgado</text><text x='125' y='370' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>Colon derecho</text><text x='405' y='430' font-size='15' font-weight='700' text-anchor='start' fill='var(--marino)'>Colon izq.</text><text x='290' y='528' font-size='15' font-weight='700' text-anchor='start' fill='var(--marino)'>Recto</text></svg>"
+  },
   {
    "id": "asa",
    "n": "ASA (estado físico)",
@@ -194,6 +268,116 @@
    "k": "preparación limpieza bbps"
   },
   {
+   "id": "iee",
+   "n": "Cromoendoscopia virtual (IEE) y con tinte: qué resalta cada una",
+   "seg": "gen",
+   "b": "b0",
+   "que": "Modos de realce de imagen por fabricante y tinciones clásicas: principio, qué hacen visible y para qué se usan.",
+   "h": [
+    "Técnica",
+    "Fabricante y principio",
+    "Qué resalta",
+    "Para qué sirve"
+   ],
+   "r": [
+    [
+     "NBI",
+     "Olympus · filtro óptico de banda estrecha (415 y 540 nm, picos de absorción de la hemoglobina)",
+     "Capilares superficiales en café, vasos submucosos en cian; patrón de superficie",
+     "Caracterizar: NICE y JNET (colon), IPCL/JES (esófago escamoso), Barrett (BING), VS de Yao/MESDA-G (estómago). Detección de carcinoma escamoso"
+    ],
+    [
+     "TXI modo 1",
+     "Olympus (EVIS X1) · procesamiento: textura + brillo + realce de color",
+     "Diferencias sutiles de color y relieve; aclara zonas oscuras",
+     "Detección: lesiones planas gástricas y colónicas, atrofia y metaplasia, gastritis por H. pylori, Barrett"
+    ],
+    [
+     "TXI modo 2",
+     "Olympus · textura + brillo, sin realce de color",
+     "Relieve con color cercano a la luz blanca",
+     "Reemplazo de la luz blanca en la exploración de rutina"
+    ],
+    [
+     "RDI",
+     "Olympus · tres longitudes (verde, ámbar, rojo)",
+     "Vasos profundos y el punto de sangrado",
+     "Hemostasia, disección submucosa (ESD), várices"
+    ],
+    [
+     "BLI",
+     "Fujifilm · luz azul de banda estrecha (láser o LED)",
+     "Equivalente a NBI: microvasculatura y superficie",
+     "Caracterización con acercamiento; JNET se aplica igual que con NBI"
+    ],
+    [
+     "BLI-bright",
+     "Fujifilm · BLI con más luz",
+     "Microvasculatura a media distancia",
+     "Detección y caracterización sin magnificación"
+    ],
+    [
+     "LCI",
+     "Fujifilm · amplía las diferencias entre rojo y blanco",
+     "Inflamación más roja; metaplasia intestinal lavanda; cáncer gástrico anaranjado sobre fondo violeta",
+     "Detección: H. pylori activo (enrojecimiento difuso), metaplasia, neoplasia gástrica, adenomas; actividad en colitis ulcerosa"
+    ],
+    [
+     "FICE",
+     "Fujifilm (procesadores antiguos) · reconstrucción espectral por software",
+     "Contraste según el canal elegido",
+     "Hoy desplazado por BLI y LCI"
+    ],
+    [
+     "i-scan 1 / 2 / 3",
+     "Pentax · procesamiento (realce de superficie, contraste y tono)",
+     "1: superficie; 2: superficie y vasos; 3: vasos",
+     "1 para detectar; 2 y 3 para caracterizar en colon y Barrett"
+    ],
+    [
+     "i-scan OE",
+     "Pentax · filtro óptico",
+     "Equivalente a NBI",
+     "Caracterización con acercamiento"
+    ],
+    [
+     "Lugol 1,5–3 %",
+     "Tinte de reacción: el yodo se une al glucógeno del epitelio escamoso normal",
+     "Displasia y carcinoma escamoso no se tiñen; «pink color sign» a los 2–3 min",
+     "Tamizaje de carcinoma escamoso en alto riesgo y delimitar márgenes; evitar en alergia al yodo"
+    ],
+    [
+     "Ácido acético 1,5–2,5 %",
+     "Tinte de reacción: blanqueamiento del epitelio",
+     "La neoplasia pierde antes el blanco (pérdida focal)",
+     "Barrett: dirigir biopsias (clasificación de Portsmouth)"
+    ],
+    [
+     "Índigo carmín 0,1–0,4 %",
+     "Tinte de contraste: se deposita en surcos, no se absorbe",
+     "Relieve, bordes y patrón de criptas",
+     "Delimitar lesiones; vigilancia en EII cuando no hay IEE"
+    ],
+    [
+     "Azul de metileno 0,5–1 %",
+     "Tinte absortivo: lo capta el epitelio intestinal",
+     "Metaplasia intestinal y criptas",
+     "Poco usado en vía alta; formulación oral MMX para detección de adenomas"
+    ],
+    [
+     "Cristal violeta 0,05 %",
+     "Tinte absortivo: tiñe el borde de las criptas",
+     "Patrón de criptas de Kudo (V<sub>I</sub> / V<sub>N</sub>) con magnificación",
+     "Predecir invasión submucosa profunda antes de resecar"
+    ]
+   ],
+   "uso": "Para buscar usa los modos brillantes que realzan color y textura (TXI-1, LCI, BLI-bright, i-scan 1); para decidir, acércate con banda estrecha (NBI, BLI, i-scan OE). En esófago escamoso de alto riesgo, Lugol sigue siendo el estándar.",
+   "ojo": "Las clasificaciones de magnificación (JNET, VS de Yao, IPCL) se validaron con NBI y se trasladan a BLI, no a TXI ni a LCI. El nombre del modo depende del procesador: revisa cuáles tiene tu sala.",
+   "ref": "Bisschops R et al. ESGE advanced imaging. Endoscopy 2019;51:1155-79 · ESGE UGI 2025 · MAPS III 2025 · ESGE 2023 (Barrett).",
+   "k": "cromoendoscopia nbi txi bli lci rdi fice i-scan lugol índigo carmín ácido acético azul de metileno cristal violeta olympus fujifilm pentax",
+   "svg": "<svg viewBox='0 0 600 280' role='img' aria-label='Cromoendoscopia: penetración de la luz y usos' font-family='var(--ff-b)'><rect x='20' y='70' width='250' height='80' fill='#f3d9cf' stroke='var(--fg-3)' stroke-width='1'/><rect x='20' y='150' width='250' height='90' fill='#ead7c4' stroke='var(--fg-3)' stroke-width='1'/><text x='85' y='135' font-size='9.5' font-weight='600' text-anchor='start' fill='var(--fg-2)'>mucosa</text><text x='85' y='166' font-size='9.5' font-weight='600' text-anchor='start' fill='var(--fg-2)'>submucosa</text><path d='M40 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M68 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M96 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M124 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M152 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M180 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M208 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M236 72 q7 16 14 0' fill='none' stroke='#8a4b2a' stroke-width='2'/><path d='M30 188 C90 172 150 205 260 182' fill='none' stroke='#2a8a96' stroke-width='5'/><path d='M30 222 C110 236 170 208 260 226' fill='none' stroke='#b03a2e' stroke-width='7' opacity='.75'/><line x1='70' y1='28' x2='70' y2='98' stroke='#3a4fd0' stroke-width='3'/><path d='M65 90 L70 98 L75 90' fill='#3a4fd0'/><text x='70' y='22' font-size='9.5' font-weight='700' text-anchor='middle' fill='#3a4fd0'>415 nm azul</text><line x1='150' y1='28' x2='150' y2='186' stroke='#2f9e5a' stroke-width='3'/><path d='M145 178 L150 186 L155 178' fill='#2f9e5a'/><text x='150' y='22' font-size='9.5' font-weight='700' text-anchor='middle' fill='#2f9e5a'>540 nm verde</text><line x1='225' y1='28' x2='225' y2='228' stroke='#c0392b' stroke-width='3'/><path d='M220 220 L225 228 L230 220' fill='#c0392b'/><text x='225' y='22' font-size='9.5' font-weight='700' text-anchor='middle' fill='#c0392b'>ámbar/rojo (RDI)</text><text x='145' y='258' font-size='9.5' font-weight='500' text-anchor='middle' fill='var(--fg-3)'>Capilares superficiales → café · vasos submucosos → cian</text><text x='145' y='272' font-size='9.5' font-weight='500' text-anchor='middle' fill='var(--fg-3)'>Más larga la onda, más profunda la penetración</text><rect x='300' y='22' width='285' height='108' rx='10' fill='var(--panel)' stroke='var(--line)'/><text x='314' y='42' font-size='12' font-weight='700' text-anchor='start' fill='var(--fg)'>Buscar (detección)</text><text x='314' y='57' font-size='9.5' font-weight='500' text-anchor='start' fill='var(--fg-3)'>Vista lejana, más luz, realce de color y textura</text><rect x='314' y='72' width='45' height='20' rx='10' fill='var(--marino)'/><text x='336.5' y='86' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>TXI-1</text><rect x='365' y='72' width='45' height='20' rx='10' fill='var(--marino)'/><text x='387.5' y='86' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>TXI-2</text><rect x='416' y='72' width='31' height='20' rx='10' fill='var(--acento)'/><text x='431.5' y='86' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>LCI</text><rect x='453' y='72' width='80' height='20' rx='10' fill='var(--acento)'/><text x='493.0' y='86' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>BLI-bright</text><rect x='314' y='98' width='66' height='20' rx='10' fill='#2f7d6b'/><text x='347.0' y='112' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>i-scan 1</text><rect x='386' y='98' width='45' height='20' rx='10' fill='#2f7d6b'/><text x='408.5' y='112' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>Lugol</text><rect x='300' y='142' width='285' height='108' rx='10' fill='var(--panel)' stroke='var(--line)'/><text x='314' y='162' font-size='12' font-weight='700' text-anchor='start' fill='var(--fg)'>Decidir (caracterización)</text><text x='314' y='177' font-size='9.5' font-weight='500' text-anchor='start' fill='var(--fg-3)'>Acercamiento o magnificación: vasos y superficie</text><rect x='314' y='192' width='31' height='20' rx='10' fill='var(--marino)'/><text x='329.5' y='206' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>NBI</text><rect x='351' y='192' width='31' height='20' rx='10' fill='var(--acento)'/><text x='366.5' y='206' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>BLI</text><rect x='388' y='192' width='73' height='20' rx='10' fill='#2f7d6b'/><text x='424.5' y='206' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>i-scan OE</text><rect x='467' y='192' width='80' height='20' rx='10' fill='#2f7d6b'/><text x='507.0' y='206' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>i-scan 2-3</text><rect x='314' y='218' width='115' height='20' rx='10' fill='#2f7d6b'/><text x='371.5' y='232' font-size='10' font-weight='700' text-anchor='middle' fill='#fff'>Cristal violeta</text><circle cx='310' cy='266' r='5' fill='var(--marino)'/><text x='319' y='270' font-size='10' font-weight='600' text-anchor='start' fill='var(--fg-2)'>Olympus</text><circle cx='405' cy='266' r='5' fill='var(--acento)'/><text x='414' y='270' font-size='10' font-weight='600' text-anchor='start' fill='var(--fg-2)'>Fujifilm</text><circle cx='500' cy='266' r='5' fill='#2f7d6b'/><text x='509' y='270' font-size='10' font-weight='600' text-anchor='start' fill='var(--fg-2)'>Pentax / tintes</text></svg>"
+  },
+  {
    "id": "la",
    "n": "Los Ángeles (esofagitis erosiva)",
    "seg": "eso",
@@ -265,6 +449,45 @@
    "svg": "<svg viewBox='0 0 300 190' role='img' aria-label='Esquema de Praga C y M' font-family='var(--ff-b)'><rect x='110' y='10' width='80' height='150' rx='10' fill='var(--panel-2)' stroke='var(--line-2)'/><rect x='110' y='100' width='80' height='60' fill='var(--acento)' fill-opacity='.55'/><path d='M150 100 L150 40 L172 40 L172 100 Z' fill='var(--acento)' fill-opacity='.55'/><path d='M100 160 H200' stroke='var(--marino)' stroke-width='3'/><text x='205' y='164' font-size='10' fill='var(--marino)'>unión EG (pliegues)</text><path d='M95 100 V160' stroke='var(--fg)' stroke-width='2'/><text x='40' y='134' font-size='12' font-weight='700' fill='var(--fg)'>C = 3</text><path d='M205 40 V160' stroke='var(--fg)' stroke-width='2' stroke-dasharray='4 3'/><text x='212' y='96' font-size='12' font-weight='700' fill='var(--fg)'>M = 6</text><text x='150' y='182' text-anchor='middle' font-size='10' fill='var(--fg-3)'>Informe: C3M6 · islotes no cuentan en M</text></svg>",
    "calc": "barrett",
    "k": "barrett metaplasia"
+  },
+  {
+   "id": "seattle",
+   "n": "Barrett: protocolo de Seattle con Praga",
+   "seg": "eso",
+   "b": "b2",
+   "que": "Cómo medir y biopsiar un Barrett en el mismo examen.",
+   "h": [
+    "Paso",
+    "Qué hacer"
+   ],
+   "r": [
+    [
+     "1. Reparos",
+     "Unión EG (extremo proximal de pliegues), unión escamocolumnar, pinzamiento diafragmático"
+    ],
+    [
+     "2. Praga",
+     "C (circunferencial) y M (máxima, incluidas lenguas) en cm desde la unión EG"
+    ],
+    [
+     "3. Inspección",
+     "Alta definición + IEE o ácido acético, ≥ 1 min por cm"
+    ],
+    [
+     "4. Dirigidas",
+     "Primero toda lesión visible (París), frasco aparte; si es focal, resección"
+    ],
+    [
+     "5. Seattle",
+     "4 cuadrantes cada 2 cm desde la unión hasta el borde proximal (cada 1 cm si hubo displasia)"
+    ]
+   ],
+   "uso": "Ejemplo del esquema: C3M7 = 4 niveles × 4 cuadrantes + dirigidas.",
+   "ojo": "Biopsiar con esofagitis activa sobrestima la displasia: tratar con IBP y repetir.",
+   "ref": "ESGE 2023 · ACG 2022 · Sharma P et al. Gastroenterology 2006.",
+   "calc": "barrett",
+   "k": "seattle barrett biopsias cuadrantes praga",
+   "svg": "<svg viewBox='0 0 460 302' role='img' aria-label='Barrett: Praga y protocolo de Seattle' font-family='var(--ff-b)'><rect x='130' y='20' width='110' height='262' rx='10' fill='var(--panel)' stroke='var(--line-2)'/><rect x='130' y='196' width='110' height='66' fill='var(--acento)' fill-opacity='.5'/><path d='M175 196 L175 108 L205 108 L205 196 Z' fill='var(--acento)' fill-opacity='.5'/><path d='M118 262 H252' stroke='var(--marino)' stroke-width='3'/><text x='256' y='266' font-size='10' font-weight='600' text-anchor='start' fill='var(--marino)'>unión EG (pliegues)</text><path d='M112 262 H120' stroke='var(--fg-3)'/><text x='108' y='266' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>0</text><path d='M112 240 H120' stroke='var(--fg-3)'/><text x='108' y='244' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>1</text><path d='M112 218 H120' stroke='var(--fg-3)'/><text x='108' y='222' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>2</text><path d='M112 196 H120' stroke='var(--fg-3)'/><text x='108' y='200' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>3</text><path d='M112 174 H120' stroke='var(--fg-3)'/><text x='108' y='178' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>4</text><path d='M112 152 H120' stroke='var(--fg-3)'/><text x='108' y='156' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>5</text><path d='M112 130 H120' stroke='var(--fg-3)'/><text x='108' y='134' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>6</text><path d='M112 108 H120' stroke='var(--fg-3)'/><text x='108' y='112' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>7</text><path d='M112 86 H120' stroke='var(--fg-3)'/><text x='108' y='90' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>8</text><text x='108' y='14' font-size='9' font-weight='500' text-anchor='end' fill='var(--fg-3)'>cm</text><path d='M126 244 H244' stroke='var(--fg)' stroke-width='1' stroke-dasharray='3 3'/><circle cx='150' cy='244' r='4.5' fill='var(--marino-2)'/><circle cx='170' cy='244' r='4.5' fill='var(--marino-2)'/><circle cx='200' cy='244' r='4.5' fill='var(--marino-2)'/><circle cx='220' cy='244' r='4.5' fill='var(--marino-2)'/><path d='M126 200 H244' stroke='var(--fg)' stroke-width='1' stroke-dasharray='3 3'/><circle cx='150' cy='200' r='4.5' fill='var(--marino-2)'/><circle cx='170' cy='200' r='4.5' fill='var(--marino-2)'/><circle cx='200' cy='200' r='4.5' fill='var(--marino-2)'/><circle cx='220' cy='200' r='4.5' fill='var(--marino-2)'/><path d='M126 156 H244' stroke='var(--fg)' stroke-width='1' stroke-dasharray='3 3'/><circle cx='182' cy='156' r='4.5' fill='var(--marino-2)'/><circle cx='198' cy='156' r='4.5' fill='var(--marino-2)'/><path d='M126 112 H244' stroke='var(--fg)' stroke-width='1' stroke-dasharray='3 3'/><circle cx='182' cy='112' r='4.5' fill='var(--marino-2)'/><circle cx='198' cy='112' r='4.5' fill='var(--marino-2)'/><path d='M222 218 l5 -11 l5 11 l-10 -7 h10 z' fill='var(--rojo)'/><text x='256' y='216' font-size='10' font-weight='600' text-anchor='start' fill='var(--rojo)'>lesión visible → biopsia dirigida</text><text x='256' y='229' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>o resección, frasco aparte</text><path d='M98 196 V262' stroke='var(--fg)' stroke-width='2'/><text x='60' y='229' font-size='11' font-weight='700' text-anchor='middle' fill='var(--fg)'>C = 3</text><path d='M250 108 V262' stroke='var(--fg)' stroke-width='1.5' stroke-dasharray='4 3'/><text x='256' y='122' font-size='11' font-weight='700' text-anchor='start' fill='var(--fg)'>M = 7 (lengüeta)</text><text x='256' y='170' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>nivel cada 2 cm</text><text x='256' y='183' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>(cada 1 cm si hubo displasia)</text><circle cx='410' cy='62' r='30' fill='var(--acento)' fill-opacity='.35' stroke='var(--fg-3)'/><circle cx='410' cy='40' r='5' fill='var(--marino-2)'/><circle cx='432' cy='62' r='5' fill='var(--marino-2)'/><circle cx='410' cy='84' r='5' fill='var(--marino-2)'/><circle cx='388' cy='62' r='5' fill='var(--marino-2)'/><text x='410' y='20' font-size='10' font-weight='600' text-anchor='middle' fill='var(--fg-2)'>4 cuadrantes por nivel</text><text x='190' y='296' font-size='10' font-weight='600' text-anchor='middle' fill='var(--fg-3)'>Informe: C3M7 · Seattle + dirigidas</text></svg>"
   },
   {
    "id": "hill",
@@ -585,7 +808,8 @@
    "ojo": "Requiere buena insuflación y limpieza.",
    "ref": "Kimura K, Takemoto T. Endoscopy 1969;1:87-97 · ACHED 2025.",
    "calc": "ached",
-   "k": "atrofia gástrica"
+   "k": "atrofia gástrica",
+   "svg": "<svg viewBox='0 0 600 320' role='img' aria-label='Kimura-Takemoto C1 a O3' font-family='var(--ff-b)'><defs><clipPath id='kt-clip'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z'/></clipPath></defs><g transform='translate(4,4) scale(.4)'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='4'/><polygon points='300,150 460,150 460,300 300,300' fill='var(--acento)' fill-opacity='.65' clip-path='url(#kt-clip)'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='none' stroke='var(--fg-3)' stroke-width='4'/><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='4'/></g><text x='96' y='136' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>C1</text><text x='102' y='136' font-size='11' font-weight='500' text-anchor='start' fill='var(--fg-3)'>cerrado</text><g transform='translate(204,4) scale(.4)'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='4'/><polygon points='290,300 250,230 222,170 238,150 460,150 460,300' fill='var(--acento)' fill-opacity='.65' clip-path='url(#kt-clip)'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='none' stroke='var(--fg-3)' stroke-width='4'/><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='4'/></g><text x='296' y='136' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>C2</text><text x='302' y='136' font-size='11' font-weight='500' text-anchor='start' fill='var(--fg-3)'>cerrado</text><g transform='translate(404,4) scale(.4)'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='4'/><polygon points='250,300 205,210 198,100 214,60 460,60 460,300' fill='var(--acento)' fill-opacity='.65' clip-path='url(#kt-clip)'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='none' stroke='var(--fg-3)' stroke-width='4'/><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='4'/></g><text x='496' y='136' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>C3</text><text x='502' y='136' font-size='11' font-weight='500' text-anchor='start' fill='var(--fg-3)'>cerrado</text><g transform='translate(4,154) scale(.4)'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='4'/><polygon points='205,300 182,190 186,60 200,20 460,20 460,300' fill='var(--acento)' fill-opacity='.65' clip-path='url(#kt-clip)'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='none' stroke='var(--fg-3)' stroke-width='4'/><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='4'/></g><text x='96' y='286' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>O1</text><text x='102' y='286' font-size='11' font-weight='500' text-anchor='start' fill='var(--fg-3)'>abierto</text><g transform='translate(204,154) scale(.4)'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='4'/><polygon points='165,300 148,170 160,60 180,20 460,20 460,300' fill='var(--acento)' fill-opacity='.65' clip-path='url(#kt-clip)'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='none' stroke='var(--fg-3)' stroke-width='4'/><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='4'/></g><text x='296' y='286' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>O2</text><text x='302' y='286' font-size='11' font-weight='500' text-anchor='start' fill='var(--fg-3)'>abierto</text><g transform='translate(404,154) scale(.4)'><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='4'/><polygon points='110,300 100,180 112,70 140,20 460,20 460,300' fill='var(--acento)' fill-opacity='.65' clip-path='url(#kt-clip)'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='none' stroke='var(--fg-3)' stroke-width='4'/><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='4'/></g><text x='496' y='286' font-size='15' font-weight='700' text-anchor='end' fill='var(--marino)'>O3</text><text x='502' y='286' font-size='11' font-weight='500' text-anchor='start' fill='var(--fg-3)'>abierto</text><text x='300' y='314' font-size='11' font-weight='600' text-anchor='middle' fill='var(--fg-2)'>sombreado = mucosa atrófica · ≥ C3 = alto riesgo</text></svg>"
   },
   {
    "id": "eggim",
@@ -687,6 +911,51 @@
    "k": "sydney atrofia metaplasia"
   },
   {
+   "id": "sydney",
+   "n": "Protocolo de Sydney (biopsias gástricas)",
+   "seg": "est",
+   "b": "b3",
+   "que": "Cinco biopsias estandarizadas para H. pylori y para estadificar atrofia y metaplasia (OLGA/OLGIM).",
+   "h": [
+    "Sitio",
+    "Ubicación",
+    "Frasco (MAPS III)"
+   ],
+   "r": [
+    [
+     "A1",
+     "Antro, curvatura menor, 2–3 cm del píloro",
+     "1"
+    ],
+    [
+     "A2",
+     "Antro, curvatura mayor, 2–3 cm del píloro",
+     "1"
+    ],
+    [
+     "IA",
+     "Incisura angular",
+     "1"
+    ],
+    [
+     "B1",
+     "Cuerpo, curvatura menor, ≈ 4 cm proximal a la incisura",
+     "2"
+    ],
+    [
+     "B2",
+     "Cuerpo, curvatura mayor, ≈ 8 cm del cardias",
+     "2"
+    ]
+   ],
+   "uso": "ACHED 2025: en toda EDA de personas ≥ 40 años (y antes con factores de riesgo). Lesiones visibles: biopsias dirigidas en frasco aparte.",
+   "ojo": "Sin frascos separados no se puede calcular OLGA/OLGIM. La incisura va con el antro.",
+   "ref": "Dixon MF et al. Am J Surg Pathol 1996;20:1161-81 · MAPS III 2025 · ACHED 2025.",
+   "calc": "ached",
+   "k": "sydney biopsias atrofia metaplasia frascos",
+   "svg": "<svg viewBox='0 0 460 300' role='img' aria-label='Protocolo de Sydney: sitios de biopsia' font-family='var(--ff-b)'><path d='M190 60 L192 10 L206 10 L207 60' fill='none' stroke='var(--fg-3)' stroke-width='2'/><path d='M190 60 C150 40 110 60 105 100 C100 160 120 230 190 255 C250 275 320 262 360 228 L392 196 L400 188 C392 178 386 178 380 182 C350 202 300 216 262 202 C226 190 210 150 212 92 C213 76 211 66 207 60 Z' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='2'/><path d='M394 194 C410 186 425 178 440 176' fill='none' stroke='var(--fg-3)' stroke-width='10' stroke-linecap='round' stroke-opacity='.5'/><path d='M262 202 L262 270' stroke='var(--line-2)' stroke-dasharray='4 4'/><text x='150' y='150' font-size='11' font-weight='500' text-anchor='middle' fill='var(--fg-3)'>cuerpo</text><text x='318' y='238' font-size='11' font-weight='500' text-anchor='middle' fill='var(--fg-3)'>antro</text><text x='400' y='214' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-3)'>píloro</text><text x='212' y='8' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-3)'>cardias</text><circle cx='345' cy='212' r='10' fill='var(--acento)'/><text x='345' y='216' font-size='9' font-weight='700' text-anchor='middle' fill='var(--panel)'>A1</text><text x='352' y='160' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>A1 · curvatura menor, 2–3 cm del píloro</text><circle cx='318' cy='254' r='10' fill='var(--acento)'/><text x='318' y='258' font-size='9' font-weight='700' text-anchor='middle' fill='var(--panel)'>A2</text><text x='330' y='290' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>A2 · curvatura mayor, 2–3 cm del píloro</text><circle cx='258' cy='214' r='10' fill='var(--acento)'/><text x='258' y='218' font-size='9' font-weight='700' text-anchor='middle' fill='var(--panel)'>IA</text><text x='250' y='262' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>IA · incisura angular</text><circle cx='200' cy='132' r='10' fill='var(--marino-2)'/><text x='200' y='136' font-size='9' font-weight='700' text-anchor='middle' fill='var(--panel)'>B1</text><text x='250' y='96' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>B1 · curvatura menor, ~4 cm sobre la incisura</text><circle cx='122' cy='172' r='10' fill='var(--marino-2)'/><text x='122' y='176' font-size='9' font-weight='700' text-anchor='middle' fill='var(--panel)'>B2</text><text x='10' y='214' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>B2 · curvatura mayor, ~8 cm del cardias</text><rect x='300' y='18' width='16' height='26' rx='3' fill='var(--acento)' fill-opacity='.85'/><rect x='298' y='14' width='20' height='6' rx='2' fill='var(--fg-3)'/><text x='324' y='29' font-size='11' font-weight='700' text-anchor='start' fill='var(--fg)'>Frasco 1</text><text x='324' y='42' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>A1 + A2 + IA</text><rect x='300' y='60' width='16' height='26' rx='3' fill='var(--marino-2)' fill-opacity='.85'/><rect x='298' y='56' width='20' height='6' rx='2' fill='var(--fg-3)'/><text x='324' y='71' font-size='11' font-weight='700' text-anchor='start' fill='var(--fg)'>Frasco 2</text><text x='324' y='84' font-size='10' font-weight='500' text-anchor='start' fill='var(--fg-2)'>B1 + B2</text></svg>"
+  },
+  {
    "id": "ached",
    "n": "Categorías de riesgo ACHED 2025",
    "seg": "est",
@@ -786,9 +1055,10 @@
     ]
    ],
    "uso": "El tipo 4 se subestima en la EDA: pared rígida, poca distensión; biopsias profundas o endosonografía.",
-   "ojo": "—",
+   "ojo": "Borrmann describe el cáncer avanzado; el incipiente se describe con París (tipo 0).",
    "ref": "Japanese Gastric Cancer Association, 15th ed.",
-   "k": "avanzado linitis"
+   "k": "avanzado linitis",
+   "svg": "<svg viewBox='0 0 600 176' role='img' aria-label='Clasificación de Borrmann' font-family='var(--ff-b)'><g transform='translate(5,0)'><rect x='0' y='90' width='140' height='38' fill='var(--panel-2)' stroke='var(--line-2)'/><path d='M0 90 H140' stroke='var(--fg-3)' stroke-width='2'/><path d='M20 90 C18 40 122 40 120 90 Z' fill='var(--acento)' fill-opacity='.85' stroke='var(--acento-2)'/></g><text x='75' y='166' font-size='10.5' font-weight='700' text-anchor='middle' fill='var(--marino)'>1 · polipoide</text><g transform='translate(155,0)'><rect x='0' y='90' width='140' height='38' fill='var(--panel-2)' stroke='var(--line-2)'/><path d='M0 90 H140' stroke='var(--fg-3)' stroke-width='2'/><path d='M14 90 C18 58 42 54 50 68 L56 104 L84 104 L90 68 C98 54 122 58 126 90 Z' fill='var(--acento)' fill-opacity='.85' stroke='var(--acento-2)'/></g><text x='225' y='166' font-size='10.5' font-weight='700' text-anchor='middle' fill='var(--marino)'>2 · ulcerado, bordes netos</text><g transform='translate(305,0)'><rect x='0' y='90' width='140' height='38' fill='var(--panel-2)' stroke='var(--line-2)'/><path d='M0 90 H140' stroke='var(--fg-3)' stroke-width='2'/><path d='M40 90 C60 118 100 122 128 104 L128 128 L30 128 Z' fill='var(--acento)' fill-opacity='.35'/><path d='M14 90 C20 62 42 58 50 72 L58 108 L88 108 L110 90 Z' fill='var(--acento)' fill-opacity='.85' stroke='var(--acento-2)'/></g><text x='375' y='166' font-size='10.5' font-weight='700' text-anchor='middle' fill='var(--marino)'>3 · ulcerado infiltrante</text><g transform='translate(455,0)'><rect x='0' y='78' width='140' height='68' fill='var(--panel-2)' stroke='var(--line-2)'/><path d='M0 78 H140' stroke='var(--fg-3)' stroke-width='2'/><rect x='0' y='78' width='140' height='68' fill='var(--acento)' fill-opacity='.4'/></g><text x='525' y='166' font-size='10.5' font-weight='700' text-anchor='middle' fill='var(--marino)'>4 · difuso (linitis)</text><text x='300' y='18' font-size='10' font-weight='500' text-anchor='middle' fill='var(--fg-3)'>Corte de la pared: mucosa arriba, muscular y serosa abajo</text></svg>"
   },
   {
    "id": "sakita",
@@ -1319,7 +1589,8 @@
    "uso": "NG-PD y nódulo grande: técnica en bloque.",
    "ojo": "—",
    "ref": "Kudo S et al. Gastrointest Endosc 2008;68:S3-47 · Burgess NG et al. Gastroenterology 2017;153:732-742.",
-   "k": "lst emr"
+   "k": "lst emr",
+   "svg": "<svg viewBox='0 0 600 164' role='img' aria-label='Subtipos de LST' font-family='var(--ff-b)'><ellipse cx='75' cy='62' rx='62' ry='38' fill='var(--acento)' fill-opacity='0.35' stroke='var(--acento-2)'/><circle cx='27' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='27' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='40' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='40' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='40' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='40' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='53' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='53' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='53' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='53' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='53' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='66' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='66' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='66' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='66' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='66' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='79' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='79' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='79' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='79' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='79' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='92' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='92' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='92' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='92' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='92' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='105' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='105' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='105' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='105' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='118' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='118' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='118' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><text x='75' y='122' font-size='13' font-weight='700' text-anchor='middle' fill='var(--marino)'>G-H</text><text x='75' y='137' font-size='9.5' font-weight='500' text-anchor='middle' fill='var(--fg-2)'>granular homogénea</text><text x='75' y='156' font-size='10' font-weight='700' text-anchor='middle' fill='var(--fg-2)'>invasión SM &lt; 1 %</text><ellipse cx='225' cy='62' rx='62' ry='38' fill='var(--acento)' fill-opacity='0.35' stroke='var(--acento-2)'/><circle cx='177' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='177' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='190' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='190' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='190' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='190' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='203' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='203' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='203' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='203' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='203' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='216' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='216' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='216' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='216' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='216' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='229' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='229' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='229' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='229' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='229' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='242' cy='36' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='242' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='242' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='242' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='242' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='255' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='255' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='255' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='255' cy='84' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='268' cy='48' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='268' cy='60' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='268' cy='72' r='4.2' fill='var(--acento)' fill-opacity='.85'/><circle cx='243' cy='58' r='15' fill='var(--acento-2)' stroke='var(--panel)' stroke-width='2'/><text x='225' y='122' font-size='13' font-weight='700' text-anchor='middle' fill='var(--marino)'>G-NM</text><text x='225' y='137' font-size='9.5' font-weight='500' text-anchor='middle' fill='var(--fg-2)'>granular nodular mixta</text><text x='225' y='156' font-size='10' font-weight='700' text-anchor='middle' fill='var(--rojo)'>invasión SM ≈ 7–10 %</text><ellipse cx='375' cy='62' rx='62' ry='38' fill='var(--acento)' fill-opacity='0.5' stroke='var(--acento-2)'/><text x='375' y='122' font-size='13' font-weight='700' text-anchor='middle' fill='var(--marino)'>NG-FE</text><text x='375' y='137' font-size='9.5' font-weight='500' text-anchor='middle' fill='var(--fg-2)'>no granular plana elevada</text><text x='375' y='156' font-size='10' font-weight='700' text-anchor='middle' fill='var(--fg-2)'>invasión SM ≈ 5 %</text><ellipse cx='525' cy='62' rx='62' ry='38' fill='var(--acento)' fill-opacity='0.5' stroke='var(--acento-2)'/><ellipse cx='525' cy='64' rx='30' ry='17' fill='var(--rojo)' fill-opacity='.35' stroke='var(--rojo)' stroke-dasharray='3 2'/><text x='525' y='122' font-size='13' font-weight='700' text-anchor='middle' fill='var(--marino)'>NG-PD</text><text x='525' y='137' font-size='9.5' font-weight='500' text-anchor='middle' fill='var(--fg-2)'>no granular seudodeprimida</text><text x='525' y='156' font-size='10' font-weight='700' text-anchor='middle' fill='var(--rojo)'>invasión SM ≈ 30 %</text></svg>"
   },
   {
    "id": "nice",
