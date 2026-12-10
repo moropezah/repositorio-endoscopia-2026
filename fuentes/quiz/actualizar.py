@@ -87,6 +87,9 @@ def main():
     html = (F / "plantilla.html").read_text(encoding="utf-8")
     datos = "\n".join(p.read_text(encoding="utf-8") for p in banco)
     html = html.replace("<!-- BANCO -->", "<script>\n" + datos + "\n</script>", 1)
+    import re as _re
+    qs = _re.findall(r"const (Q\d+)\s*=", datos)
+    html = _re.sub(r"const ALL=\[[^\]]*\]", "const ALL=[" + ",".join("..." + q for q in qs) + "]", html, count=1)
     html = html.replace("__N__", str(info["n"]))
     html = html.replace("__API__", cfg["api"]).replace("__TOKEN__", cfg["token"])
     html = html.replace("__TMAP__", json.dumps(TMAP, ensure_ascii=False))
