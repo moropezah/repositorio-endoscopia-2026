@@ -1390,6 +1390,275 @@ def yano():
     g.append(T(300, 172, 'Tipo 1: argón · tipo 2: clips · tipo 3: cirugía o embolización', 10, 'middle', 600, 'var(--fg-3)'))
     return f"<svg viewBox='0 0 600 182' role='img' aria-label='Yano-Yamamoto' {F}>" + ''.join(g) + "</svg>"
 
+# ---------- 48+. Tarjetas nuevas (temas de práctica) ----------
+def ueg():
+    g = []
+    # tubo esofágico visto de lado, distancias desde incisivos
+    def tubo(x0, titulo, z, pl, dia, nota, col, circ=None):
+        g.append(T(x0 + 70, 20, titulo, 12, 'middle', 700, 'var(--marino)'))
+        y = lambda cm: 40 + (cm - 34) * 34
+        g.append(f"<rect x='{x0+40}' y='{y(34)}' width='60' height='{y(42)-y(34)}' fill='#f3e2da' stroke='var(--fg-3)'/>")
+        if circ is None:
+            g.append(f"<rect x='{x0+40}' y='{y(z)}' width='60' height='{y(42)-y(z)}' fill='#e7907a'/>")
+        else:
+            g.append(f"<rect x='{x0+40}' y='{y(circ)}' width='60' height='{y(42)-y(circ)}' fill='#e7907a'/><rect x='{x0+64}' y='{y(z)}' width='16' height='{y(circ)-y(z)+2}' rx='4' fill='#e7907a'/>")
+            g.append(f"<path d='M{x0+118} {y(circ)} v {y(pl)-y(circ)}' stroke='var(--acento)' stroke-width='2'/>" + T(x0 + 122, (y(circ)+y(pl))/2 + 4, 'C2', 9, 'start', 700, 'var(--acento)'))
+            g.append(f"<path d='M{x0+138} {y(z)} v {y(pl)-y(z)}' stroke='var(--acento)' stroke-width='2'/>" + T(x0 + 142, (y(z)+y(pl))/2 + 4, 'M4', 9, 'start', 700, 'var(--acento)'))
+        g.append(f"<rect x='{x0+40}' y='{y(pl)}' width='60' height='{y(42)-y(pl)}' fill='#d76a58'/>")
+        for k in range(4):
+            g.append(f"<line x1='{x0+48+k*14}' y1='{y(pl)+4}' x2='{x0+48+k*14}' y2='{y(42)}' stroke='#b9503f' stroke-width='3'/>")
+        g.append(f"<line x1='{x0+30}' y1='{y(dia)}' x2='{x0+110}' y2='{y(dia)}' stroke='var(--marino)' stroke-width='4'/>")
+        for cm in range(34, 43, 2):
+            g.append(T(x0 + 34, y(cm) + 4, str(cm), 8.5, 'end', 500, 'var(--fg-3)'))
+        if z == pl == dia:
+            g.append(T(x0 + 114, y(z) + 4, 'Z = pliegues = diafragma', 8.5, 'start', 700, 'var(--marino)'))
+        else:
+            g.append(T(x0 + 104 if circ is None else x0 + 84, y(z) - 3 if circ else y(z) + 4, 'Z', 9, 'start', 700, 'var(--acento)'))
+            if pl == dia:
+                g.append(T(x0 + 114, y(pl) + 16, 'pliegues = diafragma', 8.5, 'start', 700, 'var(--marino)'))
+            else:
+                g.append(T(x0 + 104, y(pl) + 4, 'Z = pliegues' if z == pl else 'pliegues', 8.5, 'start', 700, '#b9503f'))
+                g.append(T(x0 + 114, y(dia) + 4, 'diafragma', 8.5, 'start', 700, 'var(--marino)'))
+        g.append(f"<rect x='{x0}' y='326' width='150' height='20' rx='10' fill='{col}'/>")
+        g.append(T(x0 + 75, 340, nota, 9.5, 'middle', 700, 'var(--panel)'))
+    tubo(10, 'Normal', 38, 38, 38, 'reparos al mismo nivel', '#2f7d5b')
+    tubo(210, 'Hernia hiatal 3 cm', 38, 38, 41, 'diafragma − pliegues', '#b7791f')
+    tubo(410, 'Barrett C2M4', 34.5, 38.5, 38.5, 'Z sobre los pliegues ≥ 1 cm', 'var(--rojo)', circ=36.5)
+    g.append(T(300, 368, 'Cm desde incisivos · la unión real es el extremo proximal de los pliegues gástricos · lengüetas &lt; 1 cm = Z irregular: no biopsiar', 9, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 378' role='img' aria-label='Unión esofagogástrica: reparos, hernia y Barrett' {F}>" + ''.join(g) + "</svg>"
+
+def ulcerahda():
+    g = [f"<path d='{ESO}' fill='none' stroke='var(--fg-3)' stroke-width='2'/>",
+         f"<path d='{STOM}' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='2'/>",
+         "<path d='M394 194 C410 186 425 178 440 176 C455 174 462 186 458 206 C454 230 440 250 420 262' fill='none' stroke='var(--fg-3)' stroke-width='18' stroke-linecap='round' stroke-opacity='.25'/>"]
+    # arterias
+    g.append("<path d='M230 20 C226 50 220 70 214 92' fill='none' stroke='#b3121b' stroke-width='4'/>")
+    g.append(T(236, 30, 'a. gástrica izquierda', 9.5, 'start', 700, '#b3121b'))
+    g.append("<path d='M470 150 C466 180 452 200 440 206' fill='none' stroke='#b3121b' stroke-width='4'/>")
+    g.append(T(474, 146, 'a. gastroduodenal', 9.5, 'start', 700, '#b3121b'))
+    for x, y, n in ((216, 98, '1'), (440, 200, '2'), (432, 182, '3'), (258, 214, '4')):
+        g.append(f"<circle cx='{x}' cy='{y}' r='11' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/>" + T(x, y + 4, n, 11, 'middle', 700, 'var(--panel)'))
+    leg = [('1', 'Curvatura menor alta', 'vaso grande: hemostasia difícil'), ('2', 'Bulbo, cara posterior', 'gastroduodenal: alto riesgo'),
+           ('3', 'Bulbo, cara anterior', 'sangra menos; riesgo de perforación'), ('4', 'Incisura y antro', 'lo más frecuente')]
+    for j, (n, a, b) in enumerate(leg):
+        y = 300 + j * 24
+        g.append(f"<circle cx='{20}' cy='{y}' r='8' fill='var(--acento)'/>" + T(20, y + 4, n, 9.5, 'middle', 700, 'var(--panel)'))
+        g.append(T(34, y + 4, a + ': ', 9.5, 'start', 700, 'var(--marino)'))
+        g.append(T(170, y + 4, b, 9.5, 'start', 500, 'var(--fg-2)'))
+    g.append(f"<rect x='360' y='296' width='230' height='76' rx='10' fill='var(--panel-2)' stroke='var(--line-2)'/>")
+    g.append(T(475, 316, 'Úlcera difícil', 11, 'middle', 700, 'var(--rojo)'))
+    for j, s in enumerate(('≥ 2 cm, cráter profundo', 'cara posterior o curvatura menor alta', 'considerar OTSC y avisar a radiología')):
+        g.append(T(475, 334 + j * 14, s, 9.5, 'middle', 600, 'var(--fg-2)'))
+    return f"<svg viewBox='0 0 600 388' role='img' aria-label='Úlcera sangrante: localización y vaso' {F}>" + ''.join(g) + "</svg>"
+
+def ulceragastrica():
+    import math
+    g = []
+    for i, (t, col) in enumerate((('Aspecto benigno', '#2f7d5b'), ('Aspecto maligno', 'var(--rojo)'))):
+        cx = 150 + i * 300; cy = 130; R = 95
+        g.append(T(cx, 22, t, 13, 'middle', 700, col))
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='#eab4a2' stroke='var(--fg-3)'/>")
+        for k in range(12):
+            a = k * math.pi / 6
+            if i == 0:
+                g.append(f"<line x1='{cx+34*math.cos(a):.1f}' y1='{cy+30*math.sin(a):.1f}' x2='{cx+(R-6)*math.cos(a):.1f}' y2='{cy+(R-6)*math.sin(a):.1f}' stroke='#d98c78' stroke-width='5' stroke-linecap='round'/>")
+            else:
+                r0 = 52 + (k % 3) * 8
+                g.append(f"<line x1='{cx+r0*math.cos(a):.1f}' y1='{cy+r0*math.sin(a):.1f}' x2='{cx+(R-6)*math.cos(a):.1f}' y2='{cy+(R-6)*math.sin(a):.1f}' stroke='#d98c78' stroke-width='5' stroke-linecap='round'/>")
+                if k % 3 == 0:
+                    g.append(f"<circle cx='{cx+r0*math.cos(a):.1f}' cy='{cy+r0*math.sin(a):.1f}' r='7' fill='#d98c78'/>")
+        if i == 0:
+            g.append(f"<ellipse cx='{cx}' cy='{cy}' rx='32' ry='28' fill='#f6efd8' stroke='#c98d7a' stroke-width='3'/>")
+        else:
+            pts = []
+            for k in range(18):
+                a = k * 2 * math.pi / 18; r = 40 + (8 if k % 2 else -4) + (k % 5)
+                pts.append(f"{cx+r*math.cos(a):.1f},{cy+r*math.sin(a):.1f}")
+            g.append(f"<polygon points='{' '.join(pts)}' fill='#c4685a' stroke='#8e3b30' stroke-width='3'/>")
+            g.append(f"<ellipse cx='{cx+4}' cy='{cy-2}' rx='26' ry='20' fill='#eadcc0'/>")
+            for dx, dy in ((-8, -4), (6, 6), (12, -8)):
+                g.append(f"<circle cx='{cx+dx}' cy='{cy+dy}' r='4' fill='#c79d8a'/>")
+    rows = [('Forma', 'redonda u oval', 'irregular'), ('Borde', 'liso, plano', 'sobreelevado, nodular'),
+            ('Fondo', 'fibrina lisa', 'irregular, nodular'), ('Pliegues', 'convergen hasta el borde', 'en maza, fusionados o cortados')]
+    for j, (a, b, c) in enumerate(rows):
+        y = 252 + j * 16
+        g.append(T(300, y, a, 9.5, 'middle', 700, 'var(--marino)'))
+        g.append(T(150, y, b, 9.5, 'middle', 600, 'var(--fg-2)'))
+        g.append(T(450, y, c, 9.5, 'middle', 600, 'var(--fg-2)'))
+    g.append(T(300, 330, 'Toda úlcera gástrica: biopsias del borde y control a las 8–12 semanas hasta la cicatriz', 9.5, 'middle', 700, 'var(--rojo)'))
+    return f"<svg viewBox='0 0 600 340' role='img' aria-label='Úlcera gástrica benigna frente a maligna' {F}>" + ''.join(g) + "</svg>"
+
+def _colon(g, ox, oy, s, segs):
+    """Marco colónico simplificado. segs: dict nombre -> color"""
+    P = {'recto': f"M{ox+60*s} {oy+150*s} L{ox+60*s} {oy+125*s}",
+         'sigma': f"M{ox+60*s} {oy+125*s} C{ox+60*s} {oy+108*s} {ox+82*s} {oy+112*s} {ox+92*s} {oy+100*s}",
+         'desc': f"M{ox+92*s} {oy+100*s} L{ox+92*s} {oy+22*s}",
+         'trans': f"M{ox+92*s} {oy+22*s} C{ox+70*s} {oy+40*s} {ox+30*s} {oy+40*s} {ox+10*s} {oy+22*s}",
+         'asc': f"M{ox+10*s} {oy+22*s} L{ox+10*s} {oy+100*s}",
+         'ciego': f"M{ox+10*s} {oy+100*s} L{ox+10*s} {oy+115*s}",
+         'ileon': f"M{ox+10*s} {oy+100*s} C{ox+24*s} {oy+104*s} {ox+34*s} {oy+96*s} {ox+44*s} {oy+92*s}"}
+    for k, d in P.items():
+        g.append(f"<path d='{d}' fill='none' stroke='var(--line-2)' stroke-width='{11*s:.1f}' stroke-linecap='round'/>")
+    for k, col in segs.items():
+        if isinstance(col, tuple):
+            col, dash = col
+        else:
+            dash = None
+        extra = f" stroke-dasharray='{dash}'" if dash else ''
+        g.append(f"<path d='{P[k]}' fill='none' stroke='{col}' stroke-width='{11*s:.1f}' stroke-linecap='round'{extra}/>")
+
+def colitis():
+    g = []
+    R = '#c0392b'
+    pan = [('E1 · proctitis', {'recto': R}), ('E2 · izquierda', {'recto': R, 'sigma': R, 'desc': R}),
+           ('E3 · extensa', {'recto': R, 'sigma': R, 'desc': R, 'trans': R, 'asc': R, 'ciego': R})]
+    g.append(T(300, 18, 'Colitis ulcerosa: extensión de Montreal (continua desde el recto)', 11.5, 'middle', 700, 'var(--marino)'))
+    for i, (t, sg) in enumerate(pan):
+        x = 40 + i * 190
+        _colon(g, x, 30, .9, sg)
+        g.append(T(x + 46, 180, t, 10.5, 'middle', 700, 'var(--marino)'))
+    g.append(T(240, 196, 'E2 llega hasta el ángulo esplénico; E3 lo supera', 9, 'middle', 600, 'var(--fg-3)'))
+    g.append("<line x1='10' y1='210' x2='590' y2='210' stroke='var(--line)'/>")
+    g.append(T(300, 230, 'Patrón por distribución', 11.5, 'middle', 700, 'var(--marino)'))
+    pat = [('Colitis ulcerosa', {'recto': R, 'sigma': R, 'desc': R}, 'continua, recto afectado, superficial'),
+           ('Crohn', {'ileon': R, 'asc': (R, '6 8'), 'trans': (R, '5 9'), 'sigma': (R, '4 10')}, 'salteada, íleon, recto respetado'),
+           ('Isquémica', {'desc': R}, 'segmentaria, ángulo esplénico, recto respetado'),
+           ('Infecciosa', {'recto': '#b7791f', 'sigma': '#b7791f', 'desc': '#b7791f', 'trans': '#b7791f'}, 'aguda; pseudomembranas = C. difficile')]
+    for i, (t, sg, d) in enumerate(pat):
+        x = 30 + i * 145
+        _colon(g, x, 240, .75, sg)
+        g.append(T(x + 38, 375, t, 10.5, 'middle', 700, 'var(--marino)'))
+        _wrap(g, x + 38, 390, d, 24, 8.8, 600)
+    g.append(T(300, 432, 'En todo brote: descartar C. difficile y CMV · biopsias de cada segmento en frascos separados, también la mucosa normal', 9, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 442' role='img' aria-label='Patrones de colitis y extensión de Montreal' {F}>" + ''.join(g) + "</svg>"
+
+def scenic():
+    g = []
+    MUC = '#e9b7a6'
+    tipos = [('Polipoide pediculada', 'pedi', 'resecar; seguir vigilancia'), ('Polipoide sésil', 'sesil', 'resecar; seguir vigilancia'),
+             ('No polipoide, borde nítido', 'nitido', 'resección endoscópica (EMR/ESD)'), ('No polipoide, borde mal definido', 'difuso', 'centro experto; evaluar colectomía'),
+             ('Displasia invisible', 'invis', 'repetir con cromo HD en centro experto')]
+    for i, (t, k, c) in enumerate(tipos):
+        x0 = 10 + i * 118; base = 110
+        g.append(f"<rect x='{x0}' y='{base}' width='106' height='14' fill='{MUC}'/><rect x='{x0}' y='{base+14}' width='106' height='10' fill='#f3e6c8'/>")
+        if k == 'pedi':
+            g.append(f"<rect x='{x0+48}' y='{base-36}' width='10' height='36' fill='{MUC}'/><circle cx='{x0+53}' cy='{base-46}' r='20' fill='#c96a5a'/>")
+        elif k == 'sesil':
+            g.append(f"<path d='M{x0+22} {base} C{x0+26} {base-50} {x0+80} {base-50} {x0+84} {base} Z' fill='#c96a5a'/>")
+        elif k == 'nitido':
+            g.append(f"<rect x='{x0+28}' y='{base-6}' width='50' height='8' rx='2' fill='#c96a5a'/>")
+            g.append(f"<path d='M{x0+28} {base-14} v 26 M{x0+78} {base-14} v 26' stroke='var(--marino)' stroke-dasharray='3 2'/>")
+        elif k == 'difuso':
+            g.append(f"<defs><linearGradient id='scg' x1='0' x2='1'><stop offset='0' stop-color='#c96a5a' stop-opacity='0'/><stop offset='.3' stop-color='#c96a5a'/><stop offset='.7' stop-color='#c96a5a'/><stop offset='1' stop-color='#c96a5a' stop-opacity='0'/></linearGradient></defs>")
+            g.append(f"<rect x='{x0+8}' y='{base-5}' width='90' height='7' fill='url(#scg)'/>")
+            g.append(T(x0 + 53, base - 16, '?', 14, 'middle', 700, 'var(--rojo)'))
+        else:
+            g.append(f"<circle cx='{x0+53}' cy='{base+18}' r='4' fill='#7b4a8f'/>")
+            g.append(T(x0 + 53, base - 14, 'solo en biopsia', 9, 'middle', 700, 'var(--fg-3)'))
+        _wrap(g, x0 + 53, 148, t, 18, 9.5, 700, 'var(--marino)')
+        _wrap(g, x0 + 53, 186, c, 20, 8.8, 600)
+    g.append(f"<rect x='10' y='226' width='580' height='22' rx='11' fill='var(--marino)'/>")
+    g.append(T(300, 241, 'Vigilar con colitis en remisión y buena preparación · cromoendoscopía (virtual o con tinte) en alta definición', 9.5, 'middle', 700, 'var(--panel)'))
+    g.append(T(300, 266, 'SCENIC: describir como un pólipo esporádico (París), agregando borde nítido o mal definido y si hay ulceración', 9, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 276' role='img' aria-label='SCENIC: displasia en EII' {F}>" + ''.join(g) + "</svg>"
+
+def fotodoc():
+    g = [T(150, 18, 'EDA: ≥ 10 imágenes (ESGE)', 12, 'middle', 700, 'var(--marino)')]
+    g.append(f"<g transform='translate(-40,40) scale(.62)'><path d='{ESO}' fill='none' stroke='var(--fg-3)' stroke-width='3'/><path d='M192 10 L190 -30 M206 10 L208 -30' stroke='var(--fg-3)' stroke-width='3'/><path d='{STOM}' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='3'/><path d='{DUO}' fill='none' stroke='var(--fg-3)' stroke-width='12' stroke-linecap='round' stroke-opacity='.5'/></g>")
+    est = [(80, 10, '1'), (80, 26, '2'), (82, 58, '3'), (62, 70, '4'), (36, 112, '5'), (52, 150, '6'), (100, 102, '7'), (108, 152, '8'), (162, 140, '9'), (192, 128, '10')]
+    for x, y, n in est:
+        g.append(f"<circle cx='{x}' cy='{y+34}' r='8' fill='var(--acento)' stroke='var(--panel)' stroke-width='1.5'/>" + T(x, y + 37.5, n, 8.5, 'middle', 700, 'var(--panel)'))
+    lst = ['esófago proximal', 'esófago distal', 'línea Z y diafragma', 'cardias (retroflexión)', 'fondo (retroflexión)', 'cuerpo, curvatura mayor',
+           'cuerpo, curvatura menor', 'incisura', 'antro y píloro', 'bulbo y segunda porción']
+    for j, s in enumerate(lst):
+        g.append(T(210 if j < 5 else 210, 0, '', 1))
+    for j, s in enumerate(lst):
+        x = 18 + (j // 5) * 140; y = 232 + (j % 5) * 15
+        g.append(T(x, y, f'{j+1}. {s}', 9, 'start', 600, 'var(--fg-2)'))
+    g.append(T(150, 316, 'Más imágenes si hay Barrett (1 por cm) o atrofia extensa', 9, 'middle', 600, 'var(--fg-3)'))
+    g.append(T(150, 330, 'Tiempo ≥ 7 min en la primera EDA', 9, 'middle', 700, 'var(--rojo)'))
+    g.append("<line x1='300' y1='10' x2='300' y2='336' stroke='var(--line)'/>")
+    g.append(T(450, 18, 'Colonoscopía: probar el ciego', 12, 'middle', 700, 'var(--marino)'))
+    _colon(g, 380, 30, 1.0, {})
+    pc = [(390, 145, 'A'), (395, 128, 'B'), (430, 122, 'C'), (440, 172, 'D')]
+    for x, y, n in pc:
+        g.append(f"<circle cx='{x}' cy='{y}' r='8' fill='var(--acento)' stroke='var(--panel)' stroke-width='1.5'/>" + T(x, y + 3.5, n, 8.5, 'middle', 700, 'var(--panel)'))
+    lc = ['A. orificio apendicular', 'B. válvula ileocecal', 'C. íleon terminal (si se intuba)', 'D. recto en retroflexión', 'más cada lesión, antes y después de resecar']
+    for j, s in enumerate(lc):
+        g.append(T(330, 226 + j * 15, s, 9, 'start', 600, 'var(--fg-2)'))
+    g.append(T(450, 316, 'Intubación cecal ≥ 95 % documentada', 9, 'middle', 600, 'var(--fg-3)'))
+    g.append(T(450, 330, 'Retiro ≥ 8 min (ACG/ASGE 2024)', 9, 'middle', 700, 'var(--rojo)'))
+    return f"<svg viewBox='0 0 600 340' role='img' aria-label='Fotodocumentación en EDA y colonoscopía' {F}>" + ''.join(g) + "</svg>"
+
+NUEVOS2 = {
+ 'ueg': ('hill', {"id": "ueg", "n": "Unión esofagogástrica: reparos, hernia hiatal y Barrett", "seg": "eso", "b": "b2",
+   "que": "Los tres reparos que se miden en cm desde los incisivos y cómo distinguir hernia, línea Z irregular y Barrett.",
+   "h": ["Reparo o hallazgo", "Cómo se define", "Qué informar"],
+   "r": [["Unión EG", "Extremo proximal de los pliegues gástricos (con insuflación mínima)", "cm desde incisivos"],
+         ["Línea Z", "Unión escamocolumnar: mucosa pálida frente a salmón", "cm; regular o irregular"],
+         ["Pinzamiento diafragmático", "Impronta del hiato; se acentúa al inspirar", "cm desde incisivos"],
+         ["Hernia hiatal", "Pliegues gástricos sobre el diafragma: distancia diafragma − unión EG", "Longitud axial en cm; Hill en retroflexión"],
+         ["Línea Z irregular", "Lengüetas salmón &lt; 1 cm sobre la unión EG", "No biopsiar de rutina"],
+         ["Barrett", "Mucosa columnar ≥ 1 cm sobre la unión EG", "Praga C y M; Seattle"]],
+   "uso": "Medir siempre los tres reparos; si coinciden, la unión es normal. La hernia se informa en cm y con Hill.",
+   "ojo": "Con mucha insuflación los pliegues se aplanan y la unión parece más baja: se sobrestima el Barrett.",
+   "ref": "Sharma P et al. Gastroenterology 2006 (Praga) · Shaheen NJ et al. ACG 2022 · Weusten BLAM et al. ESGE 2023 · Gyawali CP et al. Lyon 2.0, Gut 2024.",
+   "k": "unión esofagogástrica línea z hernia hiatal pinzamiento diafragmático barrett corto", "svg": ueg()}),
+ 'ulcerahda': ('forrest', {"id": "ulcerahda", "n": "Úlcera sangrante: localización, vaso y úlcera difícil", "seg": "duo", "b": "b4",
+   "que": "Dónde sangran las úlceras más peligrosas y qué vaso hay debajo.",
+   "h": ["Sitio", "Vaso", "Implicancia"],
+   "r": [["Bulbo duodenal, cara posterior", "Arteria gastroduodenal", "Alto riesgo de resangrado; hemostasia difícil"],
+         ["Curvatura menor alta", "Ramas de la gástrica izquierda", "Vaso de gran calibre"],
+         ["Bulbo, cara anterior", "Vasos pequeños", "Sangra menos; riesgo de perforación"],
+         ["Úlcera ≥ 2 cm o cráter profundo", "—", "Más resangrado: considerar OTSC y aviso precoz a radiología intervencionista"]],
+   "uso": "Úlcera difícil (grande, profunda, posterior): planificar el rescate antes de empezar. Hemostasia con dos métodos o clip mecánico; adrenalina nunca sola.",
+   "ojo": "Si no se encuentra el origen: revisar cardias en retroflexión, cuello de la hernia (Cameron), segunda porción y papila (hemobilia).",
+   "ref": "Gralnek IM et al. ESGE 2021 · Laine L et al. ACG 2021 · Barkun AN et al. Ann Intern Med 2019.",
+   "k": "úlcera sangrante gastroduodenal gástrica izquierda bulbo posterior otsc cameron dieulafoy", "svg": ulcerahda()}),
+ 'ulceragastrica': ('sakita', {"id": "ulceragastrica", "n": "Úlcera gástrica: aspecto benigno frente a maligno", "seg": "est", "b": "b3",
+   "que": "Rasgos que hacen sospechar cáncer en una úlcera gástrica.",
+   "h": ["Rasgo", "Benigna", "Maligna"],
+   "r": [["Forma", "Redonda u oval, regular", "Irregular"], ["Borde", "Liso, plano, bien definido", "Sobreelevado, nodular, mamelonado"],
+         ["Fondo", "Fibrina lisa y limpia", "Sucio, irregular, nodular"],
+         ["Pliegues", "Convergen regulares hasta el borde", "En maza, fusionados, cortados en seco"],
+         ["Mucosa vecina", "Normal o edematosa", "Rígida; línea de demarcación con IEE"]],
+   "uso": "Toda úlcera gástrica: biopsias del borde (al menos 4–6) y EDA de control a las 8–12 semanas con IBP hasta documentar la cicatriz.",
+   "ojo": "Un cáncer incipiente tipo 0-III o 0-IIc con úlcera puede cicatrizar con IBP: la cicatrización no descarta malignidad.",
+   "ref": "Banerjee S et al. ASGE 2010 · Sakita T, Miwa T 1973 · ACHED 2025.",
+   "k": "úlcera gástrica maligna benigna pliegues convergentes biopsia control", "svg": ulceragastrica()}),
+ 'colitis': ('mayo', {"id": "colitis", "n": "Patrones de colitis y extensión de Montreal", "seg": "col", "b": "b7",
+   "que": "Distribución que orienta a colitis ulcerosa, Crohn, isquemia o infección, y extensión de la colitis ulcerosa.",
+   "h": ["Patrón", "Distribución", "Pistas"],
+   "r": [["Colitis ulcerosa", "Continua desde el recto (E1 proctitis · E2 hasta ángulo esplénico · E3 más allá)", "Superficial, friable; parche cecal o ileítis por reflujo leve pueden verse"],
+         ["Crohn", "Salteada; íleon frecuente; recto a menudo respetado", "Aftas, úlceras longitudinales, empedrado, estenosis, perianal"],
+         ["Isquémica", "Segmentaria en zonas limítrofes (ángulo esplénico, unión rectosigmoidea)", "Inicio brusco, edad avanzada, mucosa violácea, signo de la banda única"],
+         ["Infecciosa", "Variable, aguda", "Pseudomembranas (C. difficile); úlceras en sacabocados (CMV); amebas en ciego"]],
+   "uso": "En todo brote, descartar C. difficile y, si es grave o refractario, CMV por biopsia. Biopsias de cada segmento, en frascos separados, incluida la mucosa de aspecto normal.",
+   "ojo": "Colitis aguda grave: solo rectosigmoidoscopia con poca insuflación; la colonoscopia completa aumenta el riesgo de perforación.",
+   "ref": "Satsangi J et al. Gut 2006 (Montreal) · Magro F et al. ECCO-ESGAR 2019 · Brandt LJ et al. ACG 2015 (isquemia).",
+   "k": "montreal extensión colitis ulcerosa crohn isquémica infecciosa difficile cmv", "svg": colitis()}),
+ 'scenic': ('mayo', {"id": "scenic", "n": "SCENIC: descripción y manejo de la displasia en EII", "seg": "col", "b": "b7",
+   "que": "Cómo describir la displasia en colitis y qué hacer según su aspecto.",
+   "h": ["Tipo", "Descripción", "Conducta"],
+   "r": [["Polipoide", "Pediculada o sésil (París 0-Ip, 0-Is)", "Resección endoscópica completa y seguir vigilancia"],
+         ["No polipoide, borde nítido", "0-IIa, IIb o IIc delimitada", "Resección endoscópica (EMR o ESD) si es completa"],
+         ["No polipoide, borde mal definido", "Sin límites claros", "Centro experto; discutir colectomía"],
+         ["Invisible", "Solo en biopsias aleatorias", "Repetir con cromoendoscopía de alta definición por experto"]],
+   "uso": "Vigilancia desde 8 años del inicio con colitis en remisión y buena preparación; con colangitis esclerosante, anual desde el diagnóstico.",
+   "ojo": "Los pseudopólipos múltiples dificultan la vigilancia: considerar intervalo corto.",
+   "ref": "Laine L et al. SCENIC. Gastroenterology 2015;148:639-51 · Gordon H et al. ECCO 2023 (cáncer en EII).",
+   "k": "scenic displasia eii vigilancia cromoendoscopía colitis", "svg": scenic()}),
+ 'fotodoc': ('iee', {"id": "fotodoc", "n": "Fotodocumentación: estaciones en EDA y colonoscopía", "seg": "gen", "b": "b0",
+   "que": "Imágenes mínimas que prueban que el examen fue completo.",
+   "h": ["Examen", "Imágenes mínimas", "Indicador"],
+   "r": [["EDA", "≥ 10: esófago proximal y distal, línea Z, cardias y fondo en retroflexión, cuerpo (curvatura mayor y menor), incisura, antro, duodeno", "≥ 90 % de los informes · tiempo ≥ 7 min"],
+         ["EDA con Barrett", "Una imagen por cm de Barrett más las lesiones", "≥ 1 min por cm de inspección"],
+         ["Colonoscopía", "Orificio apendicular, válvula ileocecal (o íleon), recto en retroflexión y cada lesión antes y después de resecar", "Intubación cecal ≥ 95 % · retiro ≥ 8 min"]],
+   "uso": "Mismas estaciones y mismo orden en todos los exámenes: facilita la auditoría y la comparación en la siguiente endoscopía.",
+   "ojo": "Una foto del ciego sin el orificio apendicular ni la válvula no prueba la intubación cecal.",
+   "ref": "Bisschops R et al. ESGE UGI performance measures. Endoscopy 2016;48:843-64 (actualización 2025) · Rex DK et al. ACG/ASGE 2024.",
+   "k": "fotodocumentación fotos estaciones calidad ciego tiempo de retiro", "svg": fotodoc()}),
+}
 # ---------- aplicar ----------
 segs = d['segmentos']
 if not any(s[0] == 'pan' for s in segs):
@@ -1406,6 +1675,8 @@ for _f in (forrest, hill, nice, haggitt, mayo, boston, zargar, sakita, spigelman
     idx[_f.__name__]['svg'] = _f()
 if not any(r[0]=='II-O' for r in idx['kudo']['r']):
     idx['kudo']['r'].insert(2, ['II-O', 'Abierto: criptas redondas dilatadas con moco', 'Lesión serrada sésil'])
+if not any(r[0].startswith('Tamaño (japonesa)') for r in idx['varices']['r']):
+    idx['varices']['r'].insert(1, ['Tamaño (japonesa)', 'F1 rectas y pequeñas · F2 tortuosas, &lt; 1/3 de la luz · F3 en rosario, &gt; 1/3 de la luz', 'F2–F3 equivalen a grandes; graduar con el esófago insuflado'])  # F1 rectas
 idx['bormann']['svg'] = borrmann()
 idx['bormann']['n'] = 'Borrmann (cáncer gástrico avanzado)'
 idx['bormann']['ojo'] = 'Borrmann describe el cáncer avanzado; el incipiente se describe con París (tipo 0).'
@@ -1470,7 +1741,7 @@ nuevos = {
    "ref": "Bisschops R et al. ESGE advanced imaging. Endoscopy 2019;51:1155-79 · ESGE UGI 2025 · MAPS III 2025 · ESGE 2023 (Barrett).",
    "k": "cromoendoscopia nbi txi bli lci rdi fice i-scan lugol índigo carmín ácido acético azul de metileno cristal violeta olympus fujifilm pentax", "svg": iee()},
 }
-lista = [c for c in d['clasif'] if c['id'] not in nuevos]
+lista = [c for c in d['clasif'] if c['id'] not in nuevos and c['id'] not in ('ueg','ulcerahda','ulceragastrica','colitis','scenic','fotodoc')]
 pos = {'mapa': 0}
 out = []
 for c in lista:
@@ -1483,6 +1754,13 @@ for c in lista:
         out.append(nuevos['iee'])
     if c['id'] == 'olga':
         out.append(nuevos['sydney'])
+# tarjetas nuevas: después del id indicado
+for _id, (_tras, _e) in NUEVOS2.items():
+    out = [c for c in out if c['id'] != _id]
+    _k = [c['id'] for c in out].index(_tras)
+    _desp = 1
+    while _k + _desp < len(out) and out[_k + _desp]['id'] in NUEVOS2: _desp += 1
+    out.insert(_k + _desp, _e)
 d['clasif'] = out
 P.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
 print(len(out), [c['id'] for c in out if c.get('svg')])
