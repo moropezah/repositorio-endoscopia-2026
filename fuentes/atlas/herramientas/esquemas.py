@@ -649,6 +649,747 @@ def boston():
     g.append(T(300, y + 48, 'Adecuada solo si cada segmento ≥ 2; un segmento en 0–1 obliga a repetir aunque el total sea ≥ 6', 9.5, 'middle', 600, 'var(--fg-3)'))
     return f"<svg viewBox='0 0 600 240' role='img' aria-label='Boston: limpieza por segmento' {F}>" + ''.join(g) + "</svg>"
 
+# ---------- 17. Zargar ----------
+def zargar():
+    import math, random
+    rnd = random.Random(4)
+    g = []
+    tipos = [('0', 'Normal', '#2f7d5b'), ('1', 'Edema, hiperemia', '#2f7d5b'), ('2a', 'Erosiones, úlceras superficiales', '#8a8a2a'),
+             ('2b', 'Úlceras profundas o circunferenciales', '#b7791f'), ('3a', 'Necrosis focal', '#b35a1f'),
+             ('3b', 'Necrosis extensa', 'var(--rojo)'), ('4', 'Perforación', '#6e0f14')]
+    pron = ['', '', 'estenosis rara', 'estenosis ≈ 70 %', 'estenosis frecuente', 'mortalidad alta', 'cirugía']
+    for i, (k, d, col) in enumerate(tipos):
+        cx = 44 + i * 85; cy = 70; R = 36
+        g.append(T(cx, 18, k, 15, 'middle', 700, 'var(--marino)'))
+        bg = '#f2c9ba' if i == 0 else '#e48f7c'
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='{bg}' stroke='var(--fg-3)'/>")
+        for a in range(6):
+            an = a * math.pi / 3
+            g.append(f"<line x1='{cx+9*math.cos(an):.1f}' y1='{cy+9*math.sin(an):.1f}' x2='{cx+(R-3)*math.cos(an):.1f}' y2='{cy+(R-3)*math.sin(an):.1f}' stroke='{'#e7b9a8' if i==0 else '#d36d5b'}' stroke-width='4' stroke-linecap='round'/>")
+        if i == 2:
+            for _ in range(5):
+                an = rnd.uniform(0, 6.28); r = rnd.uniform(14, 28)
+                g.append(f"<ellipse cx='{cx+r*math.cos(an):.1f}' cy='{cy+r*math.sin(an):.1f}' rx='4' ry='2.6' fill='#f7eedc' stroke='#b0303a' stroke-width='.8'/>")
+        if i == 3:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='22' fill='none' stroke='#f3ead2' stroke-width='9'/><circle cx='{cx}' cy='{cy}' r='22' fill='none' stroke='#b0303a' stroke-width='1' stroke-dasharray='3 3'/>")
+        if i == 4:
+            g.append(f"<path d='M{cx+6} {cy-26} q 18 4 20 18 q -2 12 -16 10 q -10 -12 -4 -28 Z' fill='#3d3a3a'/>")
+        if i == 5:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{R-2}' fill='#3d3a3a' opacity='.88'/>")
+            g.append(f"<path d='M{cx-30} {cy+12} q 12 -8 22 2' stroke='#e48f7c' stroke-width='4' fill='none'/>")
+        if i == 6:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{R-2}' fill='#3d3a3a' opacity='.88'/>")
+            g.append(f"<path d='M{cx+8} {cy-14} l 14 -6 l -4 14 l 12 4 l -18 8 Z' fill='#0d0d10' stroke='#f3ead2' stroke-width='1.5'/>")
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='7' fill='#2e1f1f'/>")
+        words = d.split(' '); line = ''; yy = cy + R + 18
+        for w in words:
+            if len(line + ' ' + w) > 15:
+                g.append(T(cx, yy, line.strip(), 9, 'middle', 600, 'var(--fg-2)')); yy += 11; line = ''
+            line += ' ' + w
+        g.append(T(cx, yy, line.strip(), 9, 'middle', 600, 'var(--fg-2)'))
+        g.append(f"<rect x='{cx-40}' y='170' width='80' height='6' rx='3' fill='{col}'/>")
+        if pron[i]: g.append(T(cx, 190, pron[i], 8.8, 'middle', 600, 'var(--fg-3)'))
+    g.append(T(44, 190, 'sin secuelas', 8.8, 'start', 600, 'var(--fg-3)'))
+    g.append(T(300, 216, 'EDA entre 12 y 48 h · 0–2a: alimentación precoz · ≥ 2b: estenosis probable, vigilar · 3b–4: evaluar cirugía', 9.5, 'middle', 600, 'var(--fg-2)'))
+    return f"<svg viewBox='0 0 600 226' role='img' aria-label='Zargar: lesión por cáusticos' {F}>" + ''.join(g) + "</svg>"
+
+# ---------- 18. Sakita-Miwa ----------
+def sakita():
+    import math
+    g = []
+    et = [('A1', 'Fibrina gruesa, borde edematoso'), ('A2', 'Borde definido, menos edema'),
+          ('H1', 'Epitelio rojo; fibrina menor'), ('H2', 'Casi cubierta'),
+          ('S1', 'Cicatriz roja'), ('S2', 'Cicatriz blanca')]
+    fases = [('Activa (A)', 'var(--rojo)', 0), ('Cicatrización (H)', '#b7791f', 2), ('Cicatriz (S)', '#2f7d5b', 4)]
+    for nombre, col, j in fases:
+        x0 = 8 + j * 98
+        g.append(f"<rect x='{x0}' y='8' width='190' height='22' rx='11' fill='{col}'/>")
+        g.append(T(x0 + 95, 23, nombre, 10.5, 'middle', 700, 'var(--panel)'))
+    for i, (k, d) in enumerate(et):
+        cx = 53 + i * 98; cy = 98; R = 44
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='#eab4a2' stroke='var(--fg-3)'/>")
+        if i >= 2:  # pliegues convergentes
+            for a in range(10):
+                an = a * math.pi / 5
+                r0 = (16, 10, 8, 8)[i - 2]
+                g.append(f"<line x1='{cx+r0*math.cos(an):.1f}' y1='{cy+r0*math.sin(an):.1f}' x2='{cx+(R-3)*math.cos(an):.1f}' y2='{cy+(R-3)*math.sin(an):.1f}' stroke='#d98c78' stroke-width='3.5' stroke-linecap='round'/>")
+        if i == 0:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='32' fill='#f0a08e'/>")
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='22' fill='#f6efd8' stroke='#e6d8b0' stroke-width='3'/>")
+        elif i == 1:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='22' fill='#f6efd8' stroke='#b04a3c' stroke-width='2'/>")
+        elif i == 2:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='18' fill='#d9473a'/><circle cx='{cx}' cy='{cy}' r='11' fill='#f6efd8'/>")
+        elif i == 3:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='11' fill='#d9473a'/><circle cx='{cx}' cy='{cy}' r='4' fill='#f6efd8'/>")
+        elif i == 4:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='10' fill='#d9473a'/>")
+        else:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='10' fill='#f7ede6' stroke='#e6c9bd'/>")
+        g.append(T(cx, cy + R + 20, k, 14, 'middle', 700, 'var(--marino)'))
+        _w2 = d.split(', ') if ', ' in d else d.split('; ')
+        for _j, _l in enumerate(_w2):
+            g.append(T(cx, cy + R + 34 + _j * 12, _l, 8.8, 'middle', 600, 'var(--fg-2)'))
+    g.append(T(300, 218, 'Pliegues convergentes y regulares hacia la cicatriz: benigno · pliegues cortados, en palillo o fusionados: sospechar cáncer', 9, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 228' role='img' aria-label='Sakita-Miwa: etapas de la úlcera' {F}>" + ''.join(g) + "</svg>"
+
+# ---------- 19. Spigelman ----------
+def spigelman():
+    g = []
+    filas = [('Número', ['1–4', '5–20', '&gt; 20']), ('Tamaño', ['1–4 mm', '5–10 mm', '&gt; 10 mm']),
+             ('Histología', ['tubular', 'tubulovellosa', 'vellosa']), ('Displasia', ['bajo grado', '—', 'alto grado'])]
+    cols = ['#f3e3c2', '#e7c58a', '#d9963f']
+    for j, p in enumerate((1, 2, 3)):
+        x = 130 + j * 150
+        g.append(f"<rect x='{x}' y='8' width='140' height='22' rx='11' fill='{cols[j]}'/>")
+        g.append(T(x + 70, 23, f'{p} punto' + ('s' if p > 1 else ''), 10.5, 'middle', 700, 'var(--marino)'))
+    for i, (v, vals) in enumerate(filas):
+        y = 40 + i * 34
+        g.append(T(14, y + 19, v, 11, 'start', 700, 'var(--marino)'))
+        for j, s in enumerate(vals):
+            x = 130 + j * 150
+            g.append(f"<rect x='{x}' y='{y}' width='140' height='28' rx='6' fill='var(--panel)' stroke='var(--line-2)'/>")
+            # iconos
+            if i == 0:
+                n = (2, 6, 14)[j]
+                for q in range(n):
+                    g.append(f"<circle cx='{x+10+(q%7)*8}' cy='{y+9+(q//7)*10}' r='3' fill='#b56a4a'/>")
+            elif i == 1:
+                r = (3, 6, 10)[j]
+                g.append(f"<circle cx='{x+18}' cy='{y+14}' r='{r}' fill='#b56a4a'/>")
+            elif i == 2:
+                n = (1, 3, 5)[j]
+                for q in range(n):
+                    g.append(f"<path d='M{x+8+q*6} {y+22} q 3 -14 6 0' fill='none' stroke='#b56a4a' stroke-width='2'/>")
+            elif j != 1:
+                g.append(f"<rect x='{x+8}' y='{y+8}' width='22' height='12' rx='3' fill='{'#e9c2b0' if j==0 else '#8e1f24'}'/>")
+            g.append(T(x + 132, y + 18, s, 10, 'end', 600, 'var(--fg-2)'))
+    # regla de estadios
+    y = 192
+    est = [('0', 0, 0, '5 años', '#2f7d5b'), ('I', 1, 4, '3–5 años', '#5f9a5a'), ('II', 5, 6, '3 años', '#b7a22f'),
+           ('III', 7, 8, '1–2 años', '#b7791f'), ('IV', 9, 12, 'resecar o cirugía', 'var(--rojo)')]
+    U = 44
+    for k, a, b, iv, col in est:
+        x0 = 20 + a * U; w = (b - a + 1) * U - 2
+        g.append(f"<rect x='{x0}' y='{y}' width='{w}' height='26' rx='6' fill='{col}'/>")
+        g.append(T(x0 + w / 2, y + 17, k if k == '0' else f'Estadio {k}', 10.5, 'middle', 700, 'var(--panel)'))
+        g.append(T(x0 + w / 2, y + 40, (f'{a}' if a == b else f'{a}–{b}') + ' pts', 9, 'middle', 600, 'var(--fg-3)'))
+        g.append(T(x0 + w / 2, y + 54, iv, 9.5, 'middle', 700, 'var(--fg-2)'))
+    g.append(T(300, 268, 'Suma de las 4 variables (4–12) · intervalo de vigilancia con duodenoscopio', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 278' role='img' aria-label='Spigelman: puntaje y estadio' {F}>" + ''.join(g) + "</svg>"
+
+# ---------- 20. Rutgeerts y SES-CD ----------
+def sescd():
+    import random
+    rnd = random.Random(8)
+    g = []
+    tipos = [('i0', 'Sin lesiones'), ('i1', '≤ 5 aftas'), ('i2a', 'Solo en la anastomosis'),
+             ('i2b', '&gt; 5 aftas, mucosa sana entre ellas'), ('i3', 'Ileítis aftosa difusa'), ('i4', 'Úlceras grandes, nódulos, estrechez')]
+    W, H = 88, 96
+    for i, (k, d) in enumerate(tipos):
+        x0 = 8 + i * 98; y0 = 10
+        cid = f'rc{i}'
+        g.append(f"<clipPath id='{cid}'><rect x='{x0}' y='{y0}' width='{W}' height='{H}' rx='10'/></clipPath>")
+        g.append(f"<g clip-path='url(#{cid})'>")
+        g.append(f"<rect x='{x0}' y='{y0}' width='{W}' height='{H}' fill='#f2c9ba'/>")
+        g.append(f"<rect x='{x0}' y='{y0}' width='26' height='{H}' fill='#e9d3c4'/>")  # colon
+        g.append(f"<line x1='{x0+26}' y1='{y0}' x2='{x0+26}' y2='{y0+H}' stroke='#8e5a4a' stroke-width='2' stroke-dasharray='5 3'/>")
+        def afta(x, y):
+            g.append(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='3.4' fill='#f7eedc' stroke='#c0392b' stroke-width='1.4'/>")
+        if k == 'i1':
+            for _ in range(3): afta(x0 + rnd.uniform(36, W - 8), y0 + rnd.uniform(10, H - 10))
+        elif k == 'i2a':
+            for yy in (20, 44, 70): g.append(f"<ellipse cx='{x0+26}' cy='{y0+yy}' rx='4' ry='9' fill='#f7eedc' stroke='#c0392b' stroke-width='1.4'/>")
+        elif k == 'i2b':
+            for _ in range(8): afta(x0 + rnd.uniform(36, W - 8), y0 + rnd.uniform(8, H - 8))
+        elif k == 'i3':
+            g.append(f"<rect x='{x0+27}' y='{y0}' width='{W}' height='{H}' fill='#e48f7c'/>")
+            for _ in range(20): afta(x0 + rnd.uniform(32, W - 4), y0 + rnd.uniform(4, H - 4))
+        elif k == 'i4':
+            g.append(f"<rect x='{x0+27}' y='{y0}' width='{W}' height='{H}' fill='#d76a58'/>")
+            g.append(f"<path d='M{x0+30} {y0+30} q 25 -14 50 0 q -25 10 -50 0 Z' fill='#f3ead2' stroke='#8e1f24' stroke-width='2'/>")
+            g.append(f"<path d='M{x0+34} {y0+70} q 22 -10 44 2 q -22 12 -44 -2 Z' fill='#f3ead2' stroke='#8e1f24' stroke-width='2'/>")
+            for xx, yy in ((50, 50), (70, 52), (60, 88)): g.append(f"<circle cx='{x0+xx}' cy='{y0+yy}' r='5' fill='#c25a48'/>")
+            g.append(f"<path d='M{x0+W} {y0} q -10 {H/2} 0 {H}' fill='#3d2626' opacity='.5'/>")
+        g.append("</g>")
+        g.append(f"<rect x='{x0}' y='{y0}' width='{W}' height='{H}' rx='10' fill='none' stroke='var(--fg-3)'/>")
+        rec = k in ('i2b', 'i3', 'i4')
+        g.append(T(x0 + W / 2, y0 + H + 18, k, 14, 'middle', 700, 'var(--rojo)' if rec else 'var(--marino)'))
+        words = d.split(' '); line = ''; yy = y0 + H + 32
+        for w in words:
+            if len(line + ' ' + w) > 17:
+                g.append(T(x0 + W / 2, yy, line.strip(), 8.8, 'middle', 600, 'var(--fg-2)')); yy += 11; line = ''
+            line += ' ' + w
+        g.append(T(x0 + W / 2, yy, line.strip(), 8.8, 'middle', 600, 'var(--fg-2)'))
+    g.append(T(12, 8 + 0, '', 8))
+    g.append(T(21, 100, 'colon', 7.5, 'middle', 600, 'var(--fg-3)'))
+    g.append(f"<rect x='302' y='168' width='290' height='18' rx='9' fill='var(--rojo)'/>")
+    g.append(T(447, 181, 'Recurrencia (≥ i2b): escalar tratamiento', 9.5, 'middle', 700, 'var(--panel)'))
+    g.append(T(8, 181, 'Línea punteada = anastomosis ileocólica', 9, 'start', 600, 'var(--fg-3)'))
+    # SES-CD escala
+    y = 210
+    g.append(T(8, y + 14, 'SES-CD', 12, 'start', 700, 'var(--marino)'))
+    seg = [('0–2', 'remisión', '#2f7d5b', 3), ('3–6', 'leve', '#8a8a2a', 4), ('7–15', 'moderado', '#b7791f', 9), ('≥ 16', 'grave', 'var(--rojo)', 6)]
+    x = 70; U = 23
+    for r, s, col, n in seg:
+        w = n * U - 3
+        g.append(f"<rect x='{x}' y='{y}' width='{w}' height='22' rx='6' fill='{col}'/>")
+        g.append(T(x + w / 2, y + 15, f'{r} · {s}', 9.5, 'middle', 700, 'var(--panel)'))
+        x += n * U
+    g.append(T(300, y + 40, 'SES-CD: tamaño de úlceras + superficie ulcerada + superficie afectada + estrechez (0–3 cada una) en 5 segmentos', 8.8, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 258' role='img' aria-label='Rutgeerts y SES-CD: Crohn' {F}>" + ''.join(g) + "</svg>"
+
+# ---------- 21+. Escalas de puntaje y esquemas restantes ----------
+VERDE, AMBAR, NARANJA, ROJO, GRIS = '#2f7d5b', '#b7a22f', '#b7791f', 'var(--rojo)', '#7d7d8c'
+
+def _wrap(g, x, y, s, n=18, size=9, w=600, fill='var(--fg-2)', lh=11, anchor='middle'):
+    words = s.split(' '); line = ''
+    for wd in words:
+        if line and len(line + ' ' + wd) > n:
+            g.append(T(x, y, line.strip(), size, anchor, w, fill)); y += lh; line = ''
+        line += ' ' + wd
+    g.append(T(x, y, line.strip(), size, anchor, w, fill))
+    return y
+
+def escala(aria, titulo, segs, nota, icon=None, H=146):
+    """segs: (rango, etiqueta, conducta, color, peso)"""
+    g = [T(300, 22, titulo, 13, 'middle', 700, 'var(--marino)')]
+    tot = sum(s[4] for s in segs); x = 20; W = 560
+    for r, lab, cond, col, p in segs:
+        w = W * p / tot
+        g.append(f"<rect x='{x+1:.1f}' y='44' width='{w-2:.1f}' height='40' rx='8' fill='{col}'/>")
+        g.append(T(x + w / 2, 62, r, 12, 'middle', 700, 'var(--panel)'))
+        g.append(T(x + w / 2, 77, lab, 9, 'middle', 600, 'var(--panel)'))
+        _wrap(g, x + w / 2, 102, cond, max(10, int(w / 6.2)), 9, 600)
+        x += w
+    g.append(T(300, H - 10, nota, 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 {H}' role='img' aria-label='{aria}' {F}>" + ''.join(g) + "</svg>"
+
+def asa():
+    return escala('ASA: clases de estado físico', 'Riesgo de la sedación según ASA',
+        [('I', 'sano', 'sedación habitual', VERDE, 1), ('II', 'leve', 'sedación habitual', '#5f9a5a', 1),
+         ('III', 'grave', 'más eventos; evaluar vía aérea', AMBAR, 1), ('IV', 'amenaza vital', 'anestesiólogo', NARANJA, 1),
+         ('V', 'moribundo', 'solo terapéutica salvadora', ROJO, 1), ('VI', 'donante', '—', GRIS, .7)],
+        'Sufijo E = urgencia · ASA III con vía aérea difícil (Mallampati III–IV, apnea): anestesiólogo')
+
+def aldrete():
+    g = [T(300, 20, 'Cinco ítems de 0 a 2 · alta de recuperación con ≥ 9', 12, 'middle', 700, 'var(--marino)')]
+    items = ['Actividad', 'Respiración', 'Circulación', 'Conciencia', 'SpO₂']
+    for i, it in enumerate(items):
+        x = 20 + i * 114
+        g.append(T(x + 50, 46, it, 10, 'middle', 700, 'var(--fg-2)'))
+        for j, col in enumerate((ROJO, AMBAR, VERDE)):
+            g.append(f"<rect x='{x+j*34}' y='54' width='30' height='26' rx='6' fill='{col}' opacity='{.35+.3*j}'/>")
+            g.append(T(x + j * 34 + 15, 72, str(j), 11, 'middle', 700, 'var(--panel)'))
+    for k in range(11):
+        x = 30 + k * 54; col = VERDE if k >= 9 else (AMBAR if k >= 7 else ROJO)
+        g.append(f"<circle cx='{x}' cy='112' r='13' fill='{col}'/>")
+        g.append(T(x, 116, str(k), 10.5, 'middle', 700, 'var(--panel)'))
+    g.append(f"<path d='M{30+9*54-18} 134 h {2*54+36}' stroke='{VERDE}' stroke-width='3'/>")
+    g.append(T(30 + 9.5 * 54, 150, 'alta de la sala', 9.5, 'middle', 700, VERDE))
+    g.append(T(30, 150, 'seguir observando', 9.5, 'start', 600, 'var(--fg-3)'))
+    g.append(T(300, 172, 'El alta a domicilio exige además acompañante e instrucciones escritas', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 182' role='img' aria-label='Aldrete modificado' {F}>" + ''.join(g) + "</svg>"
+
+def gbs():
+    return escala('Glasgow-Blatchford', 'Glasgow-Blatchford (0–23): quién necesita intervención',
+        [('0–1', 'muy bajo riesgo', 'alta y EDA ambulatoria', VERDE, 1.2), ('≥ 2', 'hospitalizar', 'EDA dentro de 24 h tras reanimar; mayor puntaje, mayor necesidad de transfusión o hemostasia', ROJO, 4)],
+        'Se calcula antes de la EDA con urea, Hb, PAS, FC, melena, síncope, hepatopatía e insuficiencia cardíaca')
+
+def rockall():
+    return escala('Rockall completo', 'Rockall completo (0–11): mortalidad y resangrado tras la EDA',
+        [('0–2', 'bajo', 'alta precoz si la hemostasia es segura', VERDE, 2), ('3–7', 'intermedio', 'hospitalizar', AMBAR, 4), ('≥ 8', 'alto', 'mortalidad elevada; monitorización estrecha', ROJO, 3)],
+        'Tres variables clínicas (edad, shock, comorbilidad) + dos endoscópicas (diagnóstico, estigmas)')
+
+def oakland():
+    return escala('Oakland', 'Oakland (0–35): alta segura en la hemorragia digestiva baja',
+        [('≤ 8', 'bajo riesgo', 'alta y colonoscopía ambulatoria', VERDE, 1.4), ('&gt; 8', 'hospitalizar', 'reanimar; angio-TC si inestable; colonoscopía en la hospitalización', ROJO, 3.6)],
+        'Pesa sobre todo la hemoglobina (hasta 22 puntos) y la PAS (hasta 5)')
+
+def lewis():
+    return escala('Lewis', 'Lewis en cápsula endoscópica',
+        [('&lt; 135', 'normal', 'inflamación no significativa', VERDE, 1), ('135–790', 'leve', 'inflamación leve', AMBAR, 1.5), ('≥ 790', 'moderada a grave', 'Crohn activo probable', ROJO, 1.5)],
+        'Calculado por el software: edema vellositario, úlceras (número, tamaño, distribución) y estenosis por tercil')
+
+def smsa():
+    return escala('SMSA', 'SMSA: dificultad de la polipectomía',
+        [('I', '4–5 pts', 'cualquier endoscopista', VERDE, 1), ('II', '6–9 pts', 'endoscopista entrenado', AMBAR, 1.2), ('III', '10–12 pts', 'experiencia en EMR', NARANJA, 1), ('IV', '&gt; 12 pts', 'experto o centro de referencia', ROJO, 1)],
+        'Tamaño (1–9) + morfología (1–3) + sitio (1–2) + acceso (1–3)')
+
+def mallampati():
+    g = []
+    for i, k in enumerate(('I', 'II', 'III', 'IV')):
+        cx = 75 + i * 150; cy = 92
+        g.append(T(cx, 20, 'Clase ' + k, 14, 'middle', 700, 'var(--marino)'))
+        g.append(f"<clipPath id='mp{i}'><ellipse cx='{cx}' cy='{cy}' rx='56' ry='50'/></clipPath>")
+        g.append(f"<ellipse cx='{cx}' cy='{cy}' rx='56' ry='50' fill='#6e2a2a'/><g clip-path='url(#mp{i})'>")
+        g.append(f"<path d='M{cx-48} {cy-22} Q{cx} {cy-58} {cx+48} {cy-22} L{cx+46} {cy-12} Q{cx} {cy-46} {cx-46} {cy-12} Z' fill='#f0c7bb'/>")  # paladar duro
+        if i <= 2:
+            g.append(f"<path d='M{cx-44} {cy-12} Q{cx} {cy-44} {cx+44} {cy-12} L{cx+40} {cy+4} Q{cx} {cy-26} {cx-40} {cy+4} Z' fill='#e9a89a'/>")  # paladar blando
+        if i <= 1:
+            g.append(f"<path d='M{cx-5} {cy-26} Q{cx} {cy+(10 if i==0 else 2)} {cx+5} {cy-26} Z' fill='#d9877a'/>")  # úvula
+            g.append(f"<circle cx='{cx}' cy='{cy+(4 if i==0 else -3)}' r='5' fill='#d9877a'/>")
+        if i == 0:
+            for s in (-1, 1):
+                g.append(f"<path d='M{cx+s*30} {cy-8} q {s*6} 20 {s*2} 36' fill='none' stroke='#d9877a' stroke-width='5' stroke-linecap='round'/>")
+        if i == 2:
+            g.append(f"<path d='M{cx-5} {cy-26} Q{cx} {cy-14} {cx+5} {cy-26} Z' fill='#d9877a'/>")
+        lengua = (cy + 22, cy + 10, cy - 6, cy - 24)[i]
+        g.append(f"<path d='M{cx-56} {cy+50} L{cx-56} {lengua+20} Q{cx} {lengua-18} {cx+56} {lengua+20} L{cx+56} {cy+50} Z' fill='#e07b72'/>")
+        g.append(f"<path d='M{cx} {lengua+4} L{cx} {cy+44}' stroke='#c35e57' stroke-width='2'/></g>")
+        g.append(f"<ellipse cx='{cx}' cy='{cy}' rx='56' ry='50' fill='none' stroke='#d79a8e' stroke-width='8'/>")
+        txt = ('paladar blando, úvula, pilares', 'paladar blando, úvula', 'base de la úvula', 'solo paladar duro')[i]
+        g.append(T(cx, 168, txt, 9.5, 'middle', 600, 'var(--fg-2)'))
+        col = VERDE if i < 2 else ROJO
+        g.append(f"<rect x='{cx-48}' y='176' width='96' height='18' rx='9' fill='{col}'/>")
+        g.append(T(cx, 189, 'vía aérea fácil' if i < 2 else 'vía aérea difícil', 9.5, 'middle', 700, 'var(--panel)'))
+    g.append(T(300, 214, 'Sentado, boca abierta al máximo, lengua afuera, sin fonar', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 224' role='img' aria-label='Mallampati modificado' {F}>" + ''.join(g) + "</svg>"
+
+def _lumen(g, cx, cy, R, bg='#f2c9ba', pl='#e7b9a8', n=8):
+    import math
+    g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='{bg}' stroke='var(--fg-3)'/>")
+    for k in range(n):
+        a = k * 2 * math.pi / n
+        g.append(f"<line x1='{cx+10*math.cos(a):.1f}' y1='{cy+10*math.sin(a):.1f}' x2='{cx+(R-3)*math.cos(a):.1f}' y2='{cy+(R-3)*math.sin(a):.1f}' stroke='{pl}' stroke-width='4' stroke-linecap='round'/>")
+
+def erefs():
+    import math, random
+    rnd = random.Random(2)
+    g = []
+    comp = [('E', 'Edema', 'pérdida del patrón vascular', '0–1'), ('R', 'Anillos', 'traquealización', '0–3'),
+            ('E', 'Exudados', 'placas blancas', '0–2'), ('F', 'Surcos', 'líneas longitudinales', '0–1'), ('S', 'Estenosis', 'calibre reducido', '0–1')]
+    for i, (L, n, d, p) in enumerate(comp):
+        cx = 60 + i * 120; cy = 96; R = 46
+        g.append(T(cx, 22, L, 20, 'middle', 700, 'var(--acento)'))
+        g.append(T(cx, 38, n, 11, 'middle', 700, 'var(--marino)'))
+        if i == 0:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='#efe0d8' stroke='var(--fg-3)'/>")
+        else:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='#f2c9ba' stroke='var(--fg-3)'/>")
+            for _ in range(4):
+                x = cx + rnd.uniform(-30, 30); y = cy + rnd.uniform(-30, 30)
+                g.append(f"<path d='M{x:.1f} {y:.1f} q 8 -4 16 2' stroke='#c46a6a' stroke-width='1' fill='none' opacity='.6'/>")
+        if i == 1:
+            for r in (40, 31, 22, 14):
+                g.append(f"<circle cx='{cx}' cy='{cy}' r='{r}' fill='none' stroke='#d48a78' stroke-width='3.5'/>")
+        if i == 2:
+            for _ in range(16):
+                a = rnd.uniform(0, 6.28); r = rnd.uniform(10, 40)
+                g.append(f"<circle cx='{cx+r*math.cos(a):.1f}' cy='{cy+r*math.sin(a):.1f}' r='{rnd.uniform(1.6,3):.1f}' fill='#fbf7ea'/>")
+        if i == 3:
+            for k in range(8):
+                a = k * math.pi / 4 + .2
+                g.append(f"<line x1='{cx+10*math.cos(a):.1f}' y1='{cy+10*math.sin(a):.1f}' x2='{cx+42*math.cos(a):.1f}' y2='{cy+42*math.sin(a):.1f}' stroke='#b9675a' stroke-width='1.6'/>")
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='{4 if i==4 else 8}' fill='#2e1f1f'/>")
+        if i == 4:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='16' fill='none' stroke='#d48a78' stroke-width='10'/>")
+        g.append(T(cx, cy + R + 18, d, 9, 'middle', 600, 'var(--fg-2)'))
+        g.append(T(cx, cy + R + 32, p + ' pts', 9, 'middle', 700, 'var(--fg-3)'))
+    g.append(T(300, 196, 'Inflamatorios (E, E, F) responden al tratamiento · fibróticos (R, S) indican remodelación: dilatar', 9.5, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 206' role='img' aria-label='EREFS' {F}>" + ''.join(g) + "</svg>"
+
+def kodsi():
+    import math, random
+    rnd = random.Random(6)
+    g = []
+    d = ['Pocas placas &lt; 2 mm', 'Múltiples placas &gt; 2 mm, edema', 'Confluentes lineales, úlcera', 'III + friabilidad y estrechez']
+    for i, k in enumerate(('I', 'II', 'III', 'IV')):
+        cx = 75 + i * 150; cy = 86; R = 52
+        g.append(T(cx, 20, 'Kodsi ' + k, 14, 'middle', 700, 'var(--marino)'))
+        _lumen(g, cx, cy, R, '#f2c9ba' if i < 2 else '#e8a291', '#e7b9a8' if i < 2 else '#d97f6c')
+        if i == 0:
+            for _ in range(5):
+                a = rnd.uniform(0, 6.28); r = rnd.uniform(18, 44)
+                g.append(f"<circle cx='{cx+r*math.cos(a):.1f}' cy='{cy+r*math.sin(a):.1f}' r='2' fill='#fbf7ea' stroke='#d8cfb8'/>")
+        elif i == 1:
+            for _ in range(16):
+                a = rnd.uniform(0, 6.28); r = rnd.uniform(16, 46)
+                g.append(f"<ellipse cx='{cx+r*math.cos(a):.1f}' cy='{cy+r*math.sin(a):.1f}' rx='4.5' ry='3.5' fill='#fbf7ea' stroke='#d8cfb8'/>")
+        else:
+            for k2 in range(6):
+                a = k2 * math.pi / 3 + .3
+                g.append(f"<line x1='{cx+14*math.cos(a):.1f}' y1='{cy+14*math.sin(a):.1f}' x2='{cx+48*math.cos(a):.1f}' y2='{cy+48*math.sin(a):.1f}' stroke='#fbf7ea' stroke-width='8' stroke-linecap='round'/>")
+            g.append(f"<ellipse cx='{cx+20}' cy='{cy+22}' rx='6' ry='4' fill='#b3121b' opacity='.8'/>")
+            if i == 3:
+                g.append(f"<circle cx='{cx}' cy='{cy}' r='20' fill='none' stroke='#c95a49' stroke-width='9'/>")
+                g.append(f"<path d='M{cx-30} {cy-10} q 4 10 -2 18' stroke='#b3121b' stroke-width='3' fill='none'/>")
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='{5 if i==3 else 8}' fill='#2e1f1f'/>")
+        _wrap(g, cx, cy + R + 20, d[i], 24, 9.5)
+    g.append(T(300, 196, 'Fluconazol oral · buscar inmunosupresión, diabetes o corticoides inhalados', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 206' role='img' aria-label='Kodsi: candidiasis esofágica' {F}>" + ''.join(g) + "</svg>"
+
+def varices():
+    import math
+    g = []
+    VAR = '#7f8fc4'
+    # tamaño
+    for i, (k, w) in enumerate((('Pequeñas &lt; 5 mm', 6), ('Grandes &gt; 5 mm', 14))):
+        cx = 62 + i * 128; cy = 90; R = 50
+        g.append(T(cx, 22, k, 11, 'middle', 700, 'var(--marino)'))
+        _lumen(g, cx, cy, R, '#f2c9ba', '#f2c9ba', 4)
+        for a in (0.4, 2.0, 3.6, 5.2):
+            g.append(f"<line x1='{cx+12*math.cos(a):.1f}' y1='{cy+12*math.sin(a):.1f}' x2='{cx+(R-4)*math.cos(a):.1f}' y2='{cy+(R-4)*math.sin(a):.1f}' stroke='{VAR}' stroke-width='{w}' stroke-linecap='round'/>")
+        if i == 1:
+            for a in (0.4, 3.6):
+                for r in (22, 32):
+                    g.append(f"<circle cx='{cx+r*math.cos(a):.1f}' cy='{cy+r*math.sin(a):.1f}' r='2.6' fill='#c0182a'/>")
+            g.append(f"<path d='M{cx+16*math.cos(2.0):.1f} {cy+16*math.sin(2.0):.1f} l -3 10 l 4 8' stroke='#c0182a' stroke-width='2' fill='none'/>")
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='8' fill='#2e1f1f'/>")
+    _wrap(g, 126, 160, 'Signos rojos: puntos rojo cereza, marcas en látigo, manchas hematoquísticas', 44, 9, 600, 'var(--rojo)')
+    _wrap(g, 126, 196, 'Grandes, o con signos rojos, o Child C: profilaxis', 44, 9, 600)
+    g.append("<line x1='258' y1='20' x2='258' y2='220' stroke='var(--line)'/>")
+    g.append("<g transform='translate(250,14) scale(.56)'>")
+    g.append(f"<path d='{ESO}' fill='none' stroke='var(--fg-3)' stroke-width='2'/><path d='{STOM}' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='2'/>")
+    g.append(f"<path d='M196 20 L196 60 M202 20 L202 60' stroke='{VAR}' stroke-width='5'/>")
+    g.append(f"<path d='M205 62 C215 110 230 160 258 198' fill='none' stroke='{VAR}' stroke-width='8' stroke-linecap='round'/>")
+    g.append(f"<path d='M190 62 C165 62 140 70 130 90' fill='none' stroke='#5566aa' stroke-width='8' stroke-linecap='round'/>")
+    g.append("<circle cx='150' cy='130' r='14' fill='#3b4b8f'/><circle cx='300' cy='238' r='9' fill='#3b4b8f'/>")
+    for x, y, n in ((238, 150, '1'), (122, 66, '2'), (150, 130, '3'), (300, 238, '4')):
+        g.append(f"<circle cx='{x}' cy='{y}' r='13' fill='var(--acento)' stroke='var(--panel)' stroke-width='2'/>" + T(x, y + 5, n, 14, 'middle', 700, 'var(--panel)'))
+    g.append("</g>")
+    leg = [('1', 'GOV1', 'curvatura menor', 'ligadura, como esofágicas'), ('2', 'GOV2', 'hacia el fondo', 'cianoacrilato, TIPS o BRTO'),
+           ('3', 'IGV1', 'fondo aislado', 'cianoacrilato; ver vena esplénica'), ('4', 'IGV2', 'ectópica gástrica', 'individualizar')]
+    for j, (n, k, d, c) in enumerate(leg):
+        y = 34 + j * 48
+        g.append(f"<circle cx='430' cy='{y}' r='9' fill='var(--acento)'/>" + T(430, y + 4, n, 10, 'middle', 700, 'var(--panel)'))
+        g.append(T(445, y + 4, k + ': ' + d, 9.5, 'start', 700, 'var(--marino)'))
+        g.append(T(445, y + 18, c, 8.8, 'start', 500, 'var(--fg-2)'))
+    return f"<svg viewBox='0 0 600 236' role='img' aria-label='Várices: tamaño, signos rojos y Sarin' {F}>" + ''.join(g) + "</svg>"
+
+def jes():
+    import random
+    rnd = random.Random(9)
+    g = []
+    tipos = [('A', 'IPCL normales', 'no neoplasia', VERDE), ('B1', 'Asas dilatadas, tortuosas', 'EP / LPM', AMBAR),
+             ('B2', 'Sin asa, en red', 'MM / SM1', NARANJA), ('B3', 'Muy gruesos (&gt; 60 µm)', 'SM2 o más', ROJO)]
+    S = 122
+    for i, (k, d, prof, col) in enumerate(tipos):
+        x0 = 12 + i * 148; y0 = 12; cid = f'jsc{i}'
+        g.append(f"<clipPath id='{cid}'><rect x='{x0}' y='{y0}' width='{S}' height='{S}' rx='10'/></clipPath>")
+        g.append(f"<rect x='{x0}' y='{y0}' width='{S}' height='{S}' rx='10' fill='#c7b38f' stroke='var(--fg-3)'/><g clip-path='url(#{cid})'>")
+        if i == 0:
+            for a in range(6):
+                for b in range(6):
+                    x = x0 + 10 + b * 20 + (a % 2) * 8; y = y0 + 12 + a * 20
+                    g.append(f"<path d='M{x} {y+5} q 3 -9 6 0' fill='none' stroke='#6e2a12' stroke-width='1.6'/>")
+        elif i == 1:
+            for a in range(5):
+                for b in range(5):
+                    x = x0 + 8 + b * 24 + rnd.uniform(-3, 3); y = y0 + 12 + a * 24
+                    g.append(f"<path d='M{x} {y+8} c -4 -12 10 -14 8 -4 c -2 6 8 6 6 -2' fill='none' stroke='#6e2a12' stroke-width='{rnd.uniform(2.2,3.4):.1f}'/>")
+        elif i == 2:
+            pts = [(x0 + rnd.uniform(0, S), y0 + rnd.uniform(0, S)) for _ in range(22)]
+            for a in range(len(pts) - 1):
+                g.append(f"<line x1='{pts[a][0]:.1f}' y1='{pts[a][1]:.1f}' x2='{pts[a+1][0]:.1f}' y2='{pts[a+1][1]:.1f}' stroke='#6e2a12' stroke-width='2.2'/>")
+        else:
+            for _ in range(4):
+                x = x0 + rnd.uniform(0, S); y = y0 + rnd.uniform(0, S)
+                g.append(f"<path d='M{x:.1f} {y:.1f} q {rnd.uniform(-30,30):.1f} {rnd.uniform(-30,30):.1f} {rnd.uniform(-50,50):.1f} {rnd.uniform(-50,50):.1f}' fill='none' stroke='#4a1608' stroke-width='7' stroke-linecap='round'/>")
+        g.append("</g>")
+        cx = x0 + S / 2
+        g.append(T(cx, y0 + S + 20, 'JES ' + k, 13, 'middle', 700, 'var(--marino)'))
+        g.append(T(cx, y0 + S + 34, d, 9, 'middle', 600, 'var(--fg-2)'))
+        g.append(f"<rect x='{cx-44}' y='{y0+S+42}' width='88' height='18' rx='9' fill='{col}'/>")
+        g.append(T(cx, y0 + S + 55, prof, 9.5, 'middle', 700, 'var(--panel)'))
+    g.append(T(300, 212, 'B1: ESD estándar · B2: indicación relativa · B3: estadificar (cirugía o quimiorradioterapia)', 9.5, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 222' role='img' aria-label='JES: asas capilares intrapapilares' {F}>" + ''.join(g) + "</svg>"
+
+def kyoto():
+    import math, random
+    rnd = random.Random(12)
+    g = []
+    it = [('Atrofia', '0–2'), ('Metaplasia intestinal', '0–2'), ('Pliegues engrosados', '0–1'), ('Nodularidad', '0–1'), ('Enrojecimiento difuso', '0–2')]
+    for i, (n, p) in enumerate(it):
+        cx = 60 + i * 120; cy = 62; R = 40
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='#efc3b2' stroke='var(--fg-3)'/>")
+        if i == 0:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{R-1}' fill='#efdfd4'/>")
+            for _ in range(6):
+                x = cx + rnd.uniform(-30, 25); y = cy + rnd.uniform(-28, 25)
+                g.append(f"<path d='M{x:.1f} {y:.1f} q 10 -8 20 2 q 6 6 12 0' fill='none' stroke='#8d5aa0' stroke-width='1.6'/>")
+        elif i == 1:
+            for _ in range(9):
+                x = cx + rnd.uniform(-28, 28); y = cy + rnd.uniform(-28, 28)
+                g.append(f"<ellipse cx='{x:.1f}' cy='{y:.1f}' rx='6' ry='4' fill='#e7e3f2' stroke='#b6a9d6'/>")
+        elif i == 2:
+            for k in range(4):
+                g.append(f"<path d='M{cx-34} {cy-24+k*16} q 34 10 68 0' fill='none' stroke='#d57e6b' stroke-width='9' stroke-linecap='round'/>")
+        elif i == 3:
+            for a in range(5):
+                for b in range(5):
+                    x = cx - 28 + b * 14; y = cy - 28 + a * 14
+                    if (x - cx) ** 2 + (y - cy) ** 2 < 36 ** 2:
+                        g.append(f"<circle cx='{x}' cy='{y}' r='5' fill='#f6dccf' stroke='#d9a18f'/>")
+        else:
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{R-1}' fill='#dd6f5c'/>")
+        g.append(T(cx, cy + R + 18, n, 9.5, 'middle', 700, 'var(--marino)'))
+        g.append(T(cx, cy + R + 31, p + ' pts', 9, 'middle', 600, 'var(--fg-3)'))
+    y = 150
+    for k in range(9):
+        x = 35 + k * 60; col = VERDE if k < 2 else (AMBAR if k < 4 else ROJO)
+        g.append(f"<rect x='{x}' y='{y}' width='56' height='24' rx='6' fill='{col}'/>")
+        g.append(T(x + 28, y + 16, str(k), 11, 'middle', 700, 'var(--panel)'))
+    g.append(T(35 + 3 * 60, y + 42, '≥ 2: sugiere H. pylori', 9.5, 'middle', 700, AMBAR))
+    g.append(T(35 + 6.5 * 60, y + 42, '≥ 4: mayor riesgo de cáncer gástrico', 9.5, 'middle', 700, 'var(--rojo)'))
+    return f"<svg viewBox='0 0 600 204' role='img' aria-label='Kyoto: puntaje de gastritis' {F}>" + ''.join(g) + "</svg>"
+
+def eggim():
+    g = [f"<path d='{ESO}' fill='none' stroke='var(--fg-3)' stroke-width='2'/>",
+         f"<path d='{STOM}' fill='var(--panel)' stroke='var(--fg-3)' stroke-width='2'/>",
+         f"<path d='{DUO}' fill='none' stroke='var(--fg-3)' stroke-width='10' stroke-linecap='round' stroke-opacity='.5'/>"]
+    pts = [(345, 212, 'antro menor', 0), (318, 254, 'antro mayor', 2), (258, 214, 'incisura', 2), (200, 132, 'cuerpo menor', 1), (122, 172, 'cuerpo mayor', 0)]
+    cols = {0: '#cfe3d6', 1: '#e7c58a', 2: '#c96a4a'}
+    for x, y, n, v in pts:
+        g.append(f"<circle cx='{x}' cy='{y}' r='17' fill='{cols[v]}' stroke='var(--fg-3)'/>")
+        g.append(T(x, y + 5, str(v), 13, 'middle', 700, 'var(--marino)'))
+    for x, y, n in ((292, 184, 'antro c. menor'), (330, 290, 'antro c. mayor'), (230, 250, 'incisura'), (225, 120, 'cuerpo c. menor'), (40, 210, 'cuerpo c. mayor')):
+        g.append(T(x, y, n, 10, 'start', 600, 'var(--fg-2)'))
+    # leyenda
+    for j, (v, s) in enumerate(((0, 'sin metaplasia'), (1, 'MI ≤ 30 % del área'), (2, 'MI &gt; 30 % del área'))):
+        y = 40 + j * 30
+        g.append(f"<circle cx='440' cy='{y}' r='11' fill='{cols[v]}' stroke='var(--fg-3)'/>")
+        g.append(T(440, y + 4, str(v), 11, 'middle', 700, 'var(--marino)'))
+        g.append(T(458, y + 4, s, 10, 'start', 600, 'var(--fg-2)'))
+    g.append(f"<rect x='420' y='112' width='170' height='50' rx='10' fill='var(--panel-2)' stroke='var(--line-2)'/>")
+    g.append(T(505, 132, 'Ejemplo: 0+2+2+1+0 = 5', 10, 'middle', 700, 'var(--marino)'))
+    g.append(T(505, 150, '&gt; 4 = alto riesgo', 10.5, 'middle', 700, 'var(--rojo)'))
+    g.append(T(505, 250, 'Equivale a OLGIM III–IV', 9.5, 'middle', 600, 'var(--fg-3)'))
+    g.append(T(505, 264, 'Se puntúa con IEE (NBI, LCI)', 9.5, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 300' role='img' aria-label='EGGIM: metaplasia por área' {F}>" + ''.join(g) + "</svg>"
+
+def olga():
+    g = []
+    M = [['0', 'I', 'II', 'II'], ['I', 'I', 'II', 'III'], ['II', 'II', 'III', 'IV'], ['III', 'III', 'IV', 'IV']]
+    col = {'0': '#cfe3d6', 'I': '#e6e0a8', 'II': '#e7c58a', 'III': '#d9863f', 'IV': '#b3121b'}
+    lab = ['sin', 'leve', 'moderada', 'grave']
+    x0, y0, C = 150, 50, 62
+    g.append(T(x0 + 2 * C, 24, 'Atrofia del cuerpo →', 11, 'middle', 700, 'var(--marino)'))
+    g.append(f"<text x='40' y='{y0+2*C}' font-size='11' font-weight='700' fill='var(--marino)' text-anchor='middle' transform='rotate(-90 40 {y0+2*C})'>Atrofia del antro (incl. incisura) →</text>")
+    for j in range(4):
+        g.append(T(x0 + j * C + C / 2, y0 - 6, lab[j], 9.5, 'middle', 600, 'var(--fg-2)'))
+        g.append(T(x0 - 8, y0 + j * C + C / 2 + 4, lab[j], 9.5, 'end', 600, 'var(--fg-2)'))
+        for k in range(4):
+            v = M[j][k]
+            g.append(f"<rect x='{x0+k*C+1}' y='{y0+j*C+1}' width='{C-2}' height='{C-2}' rx='6' fill='{col[v]}'/>")
+            g.append(T(x0 + k * C + C / 2, y0 + j * C + C / 2 + 6, v, 16, 'middle', 700, 'var(--panel)' if v in ('III', 'IV') else 'var(--marino)'))
+    x = 430
+    g.append(T(x, 70, 'Conducta (ACHED 2025)', 11, 'start', 700, 'var(--marino)'))
+    for i, (s, c, t) in enumerate((('0–I', '#cfe3d6', 'sin vigilancia'), ('II', '#e7c58a', 'EDA cada 4 años'), ('III–IV', '#b3121b', 'EDA cada 2 años'))):
+        y = 92 + i * 34
+        g.append(f"<rect x='{x}' y='{y}' width='56' height='24' rx='6' fill='{c}'/>")
+        g.append(T(x + 28, y + 16, s, 11, 'middle', 700, 'var(--marino)' if i < 2 else 'var(--panel)'))
+        g.append(T(x + 64, y + 16, t, 10, 'start', 600, 'var(--fg-2)'))
+    g.append(T(x, 214, 'OLGIM: misma matriz', 9.5, 'start', 600, 'var(--fg-3)'))
+    g.append(T(x, 228, 'con metaplasia intestinal', 9.5, 'start', 600, 'var(--fg-3)'))
+    g.append(T(x, 248, 'Requiere Sydney en', 9.5, 'start', 600, 'var(--fg-3)'))
+    g.append(T(x, 262, 'frascos separados', 9.5, 'start', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 310' role='img' aria-label='OLGA: matriz de estadificación' {F}>" + ''.join(g) + "</svg>"
+
+def _caja(g, x, y, w, h, titulo, lineas, col, sub=None):
+    g.append(f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='12' fill='var(--panel)' stroke='{col}' stroke-width='2'/>")
+    g.append(f"<rect x='{x}' y='{y}' width='{w}' height='26' rx='12' fill='{col}'/><rect x='{x}' y='{y+14}' width='{w}' height='12' fill='{col}'/>")
+    g.append(T(x + w / 2, y + 18, titulo, 11, 'middle', 700, 'var(--panel)'))
+    yy = y + 44
+    for l in lineas:
+        yy = _wrap(g, x + w / 2, yy, l, int(w / 5.6), 9.5, 600) + 15
+    return yy
+
+def ached():
+    g = []
+    cats = [('1 · Bajo', VERDE, ['Sin H. pylori actual ni pasado', 'Sin atrofia, metaplasia ni familiar'], 'Sin vigilancia'),
+            ('2 · Reversible', AMBAR, ['H. pylori sin atrofia ni metaplasia'], 'Erradicar y confirmar'),
+            ('3 · Persistente', ROJO, ['Atrofia o metaplasia con o sin H. pylori'], 'Vigilar el subgrupo de mayor riesgo')]
+    for i, (t, c, l, cond) in enumerate(cats):
+        x = 14 + i * 196
+        _caja(g, x, 14, 180, 86, t, l, c)
+        g.append(f"<path d='M{x+90} 102 v 16' stroke='{c}' stroke-width='2.5'/><path d='M{x+84} 114 l 6 8 l 6 -8' fill='{c}'/>")
+        g.append(f"<rect x='{x}' y='124' width='180' height='26' rx='13' fill='{c}'/>")
+        g.append(T(x + 90, 141, cond, 9.5, 'middle', 700, 'var(--panel)'))
+    g.append(T(404, 172, 'OLGA/OLGIM II: cada 4 años', 9.5, 'middle', 600, 'var(--fg-2)'))
+    g.append(T(404, 186, 'III–IV, Kimura C3 o más, EGGIM &gt; 4: cada 2 años', 9.5, 'middle', 600, 'var(--fg-2)'))
+    g.append(T(110, 172, 'Toda EDA en adultos es tamizaje', 9.5, 'middle', 600, 'var(--fg-3)'))
+    g.append(T(110, 186, 'oportunista: Sydney desde 40 años', 9.5, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 196' role='img' aria-label='ACHED 2025: categorías de riesgo' {F}>" + ''.join(g) + "</svg>"
+
+def _rombo(g, cx, cy, w, h, s, col='var(--marino)'):
+    g.append(f"<path d='M{cx} {cy-h/2} L{cx+w/2} {cy} L{cx} {cy+h/2} L{cx-w/2} {cy} Z' fill='var(--panel)' stroke='{col}' stroke-width='2'/>")
+    _wrap(g, cx, cy - 2, s, int(w / 8), 9.5, 700, 'var(--marino)')
+
+def _flecha(g, x1, y1, x2, y2, lab='', col='var(--fg-3)'):
+    g.append(f"<line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='{col}' stroke-width='2' marker-end='url(#fl)'/>")
+    if lab: g.append(T((x1 + x2) / 2 + 6, (y1 + y2) / 2 - 4, lab, 9.5, 'start', 700, col))
+
+_DEF = "<defs><marker id='fl' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='var(--fg-3)'/></marker></defs>"
+
+def _resultado(g, x, y, w, s, col):
+    g.append(f"<rect x='{x}' y='{y}' width='{w}' height='30' rx='15' fill='{col}'/>")
+    g.append(T(x + w / 2, y + 19, s, 10, 'middle', 700, 'var(--panel)'))
+
+def mesda():
+    g = [_DEF]
+    _rombo(g, 130, 60, 200, 84, '¿Línea de demarcación?')
+    _flecha(g, 30, 60, 30, 150, 'no'); _resultado(g, 0, 152, 130, 'No cáncer', VERDE)
+    _flecha(g, 230, 60, 290, 60, 'sí')
+    _rombo(g, 400, 60, 220, 84, '¿Vasos (V) o superficie (S) irregulares?')
+    _flecha(g, 400, 102, 400, 150, 'sí'); _resultado(g, 320, 152, 160, 'Cáncer: biopsia, ESD', ROJO)
+    _flecha(g, 510, 60, 560, 60); _flecha(g, 560, 60, 560, 150, 'no'); _resultado(g, 490, 152, 106, 'No cáncer', VERDE)
+    g.append(T(300, 210, 'VS de Yao: «present» o «absent» en vasos y superficie · se aplica con NBI o BLI y magnificación', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 220' role='img' aria-label='MESDA-G: algoritmo' {F}>" + ''.join(g) + "</svg>"
+
+def wasp():
+    g = [_DEF]
+    _caja(g, 10, 14, 170, 150, 'Paso 1 · NICE', ['¿Rasgos NICE 1 o NICE 2?'], 'var(--marino)')
+    _flecha(g, 182, 60, 210, 60)
+    _caja(g, 212, 14, 196, 150, 'Paso 2 · SSL si ≥ 2', ['superficie en nube', 'bordes indefinidos', 'forma irregular', 'puntos oscuros en criptas'], NARANJA)
+    _flecha(g, 410, 60, 438, 60)
+    _caja(g, 440, 14, 150, 150, 'Paso 3 · Displasia', ['rasgo adenomatoso dentro de una SSL'], ROJO)
+    g.append(T(515, 140, 'resección en bloque', 9.5, 'middle', 700, 'var(--rojo)'))
+    g.append(T(300, 196, 'WASP: NICE + criterios de SSL de Hazewinkel · útil en colon derecho', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 206' role='img' aria-label='WASP' {F}>" + ''.join(g) + "</svg>"
+
+def gastropatia():
+    import random
+    rnd = random.Random(15)
+    g = []
+    S = 160
+    t = [('Portal leve', 'mosaico «piel de serpiente»; fondo y cuerpo', 'betabloqueador'),
+         ('Portal grave', 'manchas rojas sobre el mosaico, sangrado difuso', 'betabloqueador; TIPS'),
+         ('Ectasia vascular antral', 'bandas rojas radiales hacia el píloro', 'argón, banda o radiofrecuencia')]
+    for i, (n, d, tx) in enumerate(t):
+        x0 = 20 + i * 196; y0 = 12; cid = f'gp{i}'
+        g.append(f"<clipPath id='{cid}'><rect x='{x0}' y='{y0}' width='{S}' height='{S-30}' rx='12'/></clipPath>")
+        g.append(f"<rect x='{x0}' y='{y0}' width='{S}' height='{S-30}' rx='12' fill='#f1c3b3' stroke='var(--fg-3)'/><g clip-path='url(#{cid})'>")
+        if i < 2:
+            for a in range(8):
+                for b in range(10):
+                    x = x0 + b * 18 + (a % 2) * 9; y = y0 + a * 18
+                    g.append(f"<rect x='{x}' y='{y}' width='15' height='15' rx='4' fill='#e8a796' stroke='#f8e6dc' stroke-width='2'/>")
+            if i == 1:
+                for _ in range(14):
+                    g.append(f"<circle cx='{x0+rnd.uniform(6,S-6):.1f}' cy='{y0+rnd.uniform(6,S-36):.1f}' r='{rnd.uniform(3,6):.1f}' fill='#c0182a'/>")
+        else:
+            cx = x0 + S / 2; cy = y0 + 65
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='9' fill='#2e1f1f'/>")
+            import math
+            for k in range(8):
+                a = k * math.pi / 4
+                g.append(f"<line x1='{cx+16*math.cos(a):.1f}' y1='{cy+16*math.sin(a):.1f}' x2='{cx+90*math.cos(a):.1f}' y2='{cy+90*math.sin(a):.1f}' stroke='#c0182a' stroke-width='7' stroke-dasharray='5 3' stroke-linecap='round'/>")
+        g.append("</g>")
+        cx = x0 + S / 2
+        g.append(T(cx, y0 + S - 2, n, 12, 'middle', 700, 'var(--marino)'))
+        _wrap(g, cx, y0 + S + 13, d, 30, 9, 600)
+        col = AMBAR if i < 2 else VERDE
+        g.append(f"<rect x='{cx-70}' y='{y0+S+34}' width='140' height='18' rx='9' fill='{col}'/>")
+        g.append(T(cx, y0 + S + 47, tx, 9, 'middle', 700, 'var(--panel)'))
+    g.append(T(300, 250, 'La gastropatía portal no responde a terapia endoscópica; la ectasia vascular antral sí', 9.5, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 260' role='img' aria-label='Gastropatía portal y ectasia vascular antral' {F}>" + ''.join(g) + "</svg>"
+
+def tnegastrico():
+    g = []
+    t = [('Tipo 1', '70–80 %', ['gastritis atrófica autoinmune', 'gastrina alta', 'múltiples, &lt; 1 cm'], 'vigilar o resecar', VERDE, 'multi'),
+         ('Tipo 2', '5 %', ['Zollinger-Ellison', 'en MEN1', 'múltiples'], 'tratar gastrinoma', AMBAR, 'multi2'),
+         ('Tipo 3', '15–20 %', ['esporádico', 'gastrina normal', 'único, &gt; 1–2 cm'], 'como adenocarcinoma', ROJO, 'uno')]
+    for i, (n, f, l, c, col, k) in enumerate(t):
+        x = 14 + i * 196
+        g.append(f"<g transform='translate({x+10},4) scale(.36)'><path d='{STOM}' fill='#f3d6ca' stroke='var(--fg-3)' stroke-width='3'/></g>")
+        if k.startswith('multi'):
+            for px, py in ((50, 40), (62, 58), (44, 66), (74, 44), (56, 82)):
+                g.append(f"<circle cx='{x+10+px}' cy='{py+4}' r='4' fill='#7b4a8f'/>")
+        else:
+            g.append(f"<circle cx='{x+10+96}' cy='86' r='11' fill='#7b4a8f'/>")
+        if k == 'multi2':
+            g.append(f"<circle cx='{x+155}' cy='82' r='7' fill='#b3121b'/>")
+            g.append(T(x + 155, 100, 'gastrinoma', 8, 'middle', 600, 'var(--rojo)'))
+        g.append(T(x + 90, 124, n, 13, 'middle', 700, 'var(--marino)'))
+        g.append(T(x + 140, 22, f, 11, 'start', 700, col))
+        for j, s in enumerate(l):
+            g.append(T(x + 90, 142 + j * 13, s, 9.5, 'middle', 600, 'var(--fg-2)'))
+        g.append(f"<rect x='{x+10}' y='186' width='160' height='20' rx='10' fill='{col}'/>")
+        g.append(T(x + 90, 200, c, 9.5, 'middle', 700, 'var(--panel)'))
+    g.append(T(300, 226, 'Pedir gastrina, pH gástrico y Ki-67 · biopsiar también la mucosa de fondo', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 236' role='img' aria-label='Tumores neuroendocrinos gástricos' {F}>" + ''.join(g) + "</svg>"
+
+def marsh():
+    import random
+    rnd = random.Random(1)
+    g = []
+    t = [('0', 'normal', 1.0, 0, 1.0), ('1', 'LIE &gt; 25/100', 1.0, 9, 1.0), ('2', '+ criptas hiperplásicas', 1.0, 9, 1.6),
+         ('3a', 'atrofia parcial', .6, 10, 1.7), ('3b', 'atrofia subtotal', .3, 11, 1.8), ('3c', 'atrofia total', 0, 12, 1.9)]
+    for i, (k, d, vh, lie, cr) in enumerate(t):
+        x0 = 10 + i * 98; base = 110; W = 88
+        g.append(f"<rect x='{x0}' y='{base}' width='{W}' height='60' fill='#f3e3d4' stroke='var(--fg-3)' stroke-width='.8'/>")
+        for c in range(3):  # criptas
+            cx = x0 + 14 + c * 30
+            g.append(f"<rect x='{cx-5}' y='{base}' width='10' height='{20*cr:.0f}' rx='5' fill='#c98fb0'/>")
+        if vh > 0:
+            for v in range(3):
+                vx = x0 + 6 + v * 29
+                h = 70 * vh
+                g.append(f"<path d='M{vx} {base} L{vx} {base-h+10} Q{vx+9} {base-h-4} {vx+18} {base-h+10} L{vx+18} {base} Z' fill='#e9b3a3' stroke='#c97f70'/>")
+        else:
+            g.append(f"<path d='M{x0} {base} L{x0+W} {base}' stroke='#c97f70' stroke-width='3'/>")
+        for _ in range(lie):
+            vx = x0 + rnd.uniform(6, W - 6)
+            yy = base - rnd.uniform(4, 60 * max(vh, .1))
+            g.append(f"<circle cx='{vx:.1f}' cy='{yy:.1f}' r='2.2' fill='#3b2a6b'/>")
+        g.append(T(x0 + W / 2, 22, 'Marsh ' + k, 12, 'middle', 700, 'var(--marino)'))
+        _wrap(g, x0 + W / 2, 190, d, 16, 9, 600)
+    g.append(T(300, 228, 'Puntos = linfocitos intraepiteliales · ≥ 4 biopsias de duodeno distal + 1–2 del bulbo, con gluten', 9.5, 'middle', 500, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 238' role='img' aria-label='Marsh-Oberhuber' {F}>" + ''.join(g) + "</svg>"
+
+def saurin():
+    g = []
+    cols = [('P0', 'Sin potencial', VERDE, ['venas', 'linfangiectasia', 'nódulo sin rotura'], 'no tratar'),
+            ('P1', 'Incierto', AMBAR, ['manchas rojas', 'erosiones pequeñas'], 'individualizar'),
+            ('P2', 'Alto', ROJO, ['angiectasias', 'úlceras grandes', 'tumores', 'várices'], 'enteroscopia terapéutica')]
+    for i, (k, n, col, l, c) in enumerate(cols):
+        x = 14 + i * 196
+        _caja(g, x, 14, 180, 180, f'{k} · {n}', [], col)
+        for j, s in enumerate(l):
+            y = 64 + j * 30
+            cx = x + 30
+            if s in ('venas', 'várices'):
+                g.append(f"<path d='M{cx-12} {y} q 6 -8 12 0 t 12 0' fill='none' stroke='#5566aa' stroke-width='4'/>")
+            elif s == 'linfangiectasia':
+                for q in range(4): g.append(f"<circle cx='{cx-9+q*6}' cy='{y}' r='2.5' fill='#fbf7ea' stroke='#d8cfb8'/>")
+            elif s in ('nódulo sin rotura', 'tumores'):
+                g.append(f"<circle cx='{cx}' cy='{y}' r='{7 if s=='tumores' else 6}' fill='{'#a0525a' if s=='tumores' else '#efc7b8'}' stroke='var(--fg-3)'/>")
+            elif s == 'manchas rojas':
+                g.append(f"<circle cx='{cx}' cy='{y}' r='4' fill='#e07060'/>")
+            elif s.startswith('erosion'):
+                g.append(f"<ellipse cx='{cx}' cy='{y}' rx='5' ry='3' fill='#fbf7ea' stroke='#c0392b'/>")
+            elif s == 'angiectasias':
+                g.append(f"<circle cx='{cx}' cy='{y}' r='4' fill='#c0182a'/><path d='M{cx-9} {y} h18 M{cx} {y-9} v18' stroke='#c0182a' stroke-width='1.5'/>")
+            elif s.startswith('úlceras'):
+                g.append(f"<ellipse cx='{cx}' cy='{y}' rx='10' ry='6' fill='#fbf7ea' stroke='#8e1f24' stroke-width='2'/>")
+            g.append(T(cx + 20, y + 4, s, 10, 'start', 600, 'var(--fg-2)'))
+        g.append(f"<rect x='{x+10}' y='170' width='160' height='18' rx='9' fill='{col}'/>")
+        g.append(T(x + 90, 183, c, 9.5, 'middle', 700, 'var(--panel)'))
+    return f"<svg viewBox='0 0 600 204' role='img' aria-label='Saurin: potencial de sangrado' {F}>" + ''.join(g) + "</svg>"
+
+def yano():
+    g = []
+    t = [('1a', 'punto &lt; 1 mm', 'angiectasia'), ('1b', 'mancha de pocos mm', 'angiectasia'), ('2a', 'punto pulsátil', 'Dieulafoy'),
+         ('2b', 'protrusión pulsátil', 'Dieulafoy'), ('3', 'pulsátil + vena dilatada', 'MAV'), ('4', 'no clasificable', '—')]
+    for i, (k, d, l) in enumerate(t):
+        cx = 50 + i * 100; cy = 70
+        g.append(f"<circle cx='{cx}' cy='{cy}' r='38' fill='#f2c9ba' stroke='var(--fg-3)'/>")
+        if k == '1a': g.append(f"<circle cx='{cx}' cy='{cy}' r='2.5' fill='#c0182a'/><circle cx='{cx}' cy='{cy}' r='6' fill='#e07060' opacity='.35'/>")
+        if k == '1b': g.append(f"<circle cx='{cx}' cy='{cy}' r='12' fill='#d6402f' opacity='.9'/><path d='M{cx-18} {cy} h36 M{cx} {cy-18} v36' stroke='#d6402f' stroke-width='1.5'/>")
+        if k in ('2a', '2b', '3'):
+            r = 3 if k == '2a' else 8
+            for rr in (r + 6, r + 12):
+                g.append(f"<circle cx='{cx}' cy='{cy}' r='{rr}' fill='none' stroke='#c0182a' stroke-width='1' stroke-dasharray='2 3'/>")
+            g.append(f"<circle cx='{cx}' cy='{cy}' r='{r}' fill='#b3121b'/>")
+        if k == '3': g.append(f"<path d='M{cx-34} {cy+16} q 16 -12 26 -10' fill='none' stroke='#5566aa' stroke-width='6' stroke-linecap='round'/>")
+        if k == '4': g.append(T(cx, cy + 6, '?', 20, 'middle', 700, 'var(--fg-3)'))
+        g.append(T(cx, 22, 'Tipo ' + k, 12, 'middle', 700, 'var(--marino)'))
+        g.append(T(cx, cy + 56, d, 9, 'middle', 600, 'var(--fg-2)'))
+        g.append(T(cx, cy + 70, l, 9.5, 'middle', 700, 'var(--acento)'))
+    g.append(T(300, 172, 'Tipo 1: argón · tipo 2: clips · tipo 3: cirugía o embolización', 10, 'middle', 600, 'var(--fg-3)'))
+    return f"<svg viewBox='0 0 600 182' role='img' aria-label='Yano-Yamamoto' {F}>" + ''.join(g) + "</svg>"
+
 # ---------- aplicar ----------
 segs = d['segmentos']
 if not any(s[0] == 'pan' for s in segs):
@@ -659,7 +1400,9 @@ idx['lst']['svg'] = lst()
 idx['la']['svg'] = losangeles()
 idx['kudo']['svg'] = kudo()
 idx['jnet']['svg'] = jnet()
-for _f in (forrest, hill, nice, haggitt, mayo, boston):
+for _f in (forrest, hill, nice, haggitt, mayo, boston, zargar, sakita, spigelman, sescd,
+           asa, aldrete, gbs, rockall, oakland, lewis, smsa, mallampati, erefs, kodsi, varices, jes,
+           kyoto, eggim, olga, ached, mesda, wasp, gastropatia, tnegastrico, marsh, saurin, yano):
     idx[_f.__name__]['svg'] = _f()
 if not any(r[0]=='II-O' for r in idx['kudo']['r']):
     idx['kudo']['r'].insert(2, ['II-O', 'Abierto: criptas redondas dilatadas con moco', 'Lesión serrada sésil'])
