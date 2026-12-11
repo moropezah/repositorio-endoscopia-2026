@@ -46,6 +46,14 @@ button.x{border:1px solid var(--line-2);background:var(--bg);color:var(--fg-3);b
 button.x:hover{color:var(--rojo);border-color:var(--rojo)}
 button.mas{margin-top:10px;border:1px dashed var(--line-2);background:none;color:var(--marino-2);border-radius:99px;padding:5px 12px;font:600 .8rem var(--ff-b);cursor:pointer}
 .campo{margin:0 0 14px}
+.fgr{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fgr .fg{border:1px solid var(--line-2);background:var(--panel);color:var(--fg-2);border-radius:99px;padding:5px 12px;font:600 .8rem var(--ff-b);cursor:pointer}
+.fgr .fg.on{background:var(--marino);border-color:var(--marino);color:#fff}
+.fls{display:flex;flex-direction:column;gap:6px}
+.fls .fra{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:8px 11px;font:inherit;font-size:.88rem;line-height:1.45;cursor:pointer}
+.fls .fra:hover{border-color:var(--acento)}
+.fls .fra.ok{border-color:#2f7d5b;background:rgba(47,125,91,.08)}
+@media print{.fras{display:none!important}}
 .campo>label{display:block;font-size:.78rem;font-weight:700;color:var(--fg-2);margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em}
 .campo textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.92rem;line-height:1.5;resize:vertical;overflow:hidden}
 .campo textarea:focus,.campo input:focus,.wg select:focus{outline:2px solid var(--marino-2);outline-offset:1px}

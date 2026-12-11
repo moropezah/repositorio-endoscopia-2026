@@ -26,6 +26,76 @@ base: {
     w: ["boston"]
   }
 },
+frases: {
+  eda: [
+    ["Esófago", "eso", [
+      "Mucosa esofágica de aspecto normal en toda su extensión, con patrón vascular conservado.",
+      "Línea Z regular a [XX] cm de la arcada dentaria, coincidente con el fin de los pliegues gástricos.",
+      "Línea Z irregular con lengüetas menores de 1 cm sobre el fin de los pliegues gástricos (no se biopsia).",
+      "Hernia hiatal por deslizamiento de [X] cm: fin de pliegues gástricos a [XX] cm e impronta hiatal a [XX] cm.",
+      "Anillos concéntricos fijos, surcos longitudinales y exudados blanquecinos (EREFS E[X] R[X] E[X] F[X] S[X]).",
+      "Placas blanquecinas adherentes que no se desprenden con el lavado, compatibles con candidiasis (Kodsi [X]).",
+      "Lesión plana de [XX] mm a [XX] cm de la arcada dentaria, que con NBI se observa como área café bien delimitada; con Lugol, área no teñida.",
+      "Estenosis [concéntrica / excéntrica] a [XX] cm, de mucosa [lisa / irregular], [franqueable / infranqueable] con el endoscopio de [X] mm."]],
+    ["Estómago", "est", [
+      "Lumen sin contenido; se lava con simeticona y se logran paredes limpias.",
+      "Mucosa de fondo, cuerpo, ángulo y antro de aspecto normal; se observan vénulas colectoras (RAC) en la curvatura menor del cuerpo.",
+      "Mucosa con enrojecimiento difuso, pérdida de RAC y pliegues engrosados en el cuerpo, sugerente de infección activa por H. pylori.",
+      "Mucosa pálida con vasos submucosos visibles; borde atrófico en [C2 / C3 / O1 / O2 / O3] de Kimura-Takemoto.",
+      "Placas blanquecinas planas en antro que con NBI muestran cresta azul clara (light blue crest), sugerentes de metaplasia intestinal.",
+      "Pólipos sésiles de [X–X] mm, lisos y del color de la mucosa en fondo y cuerpo, compatibles con pólipos de glándulas fúndicas.",
+      "Úlcera de [XX] mm en [ubicación], de bordes regulares y fondo de fibrina limpia, con pliegues que convergen hasta su borde (Sakita [A1 / A2 / H1]).",
+      "Lesión [0-IIc / 0-IIa] de [XX] mm en [ubicación], con línea de demarcación y patrón microvascular irregular con NBI (MESDA-G positivo).",
+      "Lesión subepitelial de [XX] mm en [ubicación], cubierta por mucosa normal, [firme / blanda (signo del cojín)], [sin / con] umbilicación."]],
+    ["Duodeno", "duo", [
+      "Bulbo y segunda porción de aspecto normal; papila mayor de aspecto normal.",
+      "Bajo inmersión con agua, vellosidades de aspecto normal.",
+      "Pliegues festoneados, patrón en mosaico y disminución de pliegues en segunda porción, sugerentes de enteropatía.",
+      "Úlcera de [XX] mm en cara [anterior / posterior] del bulbo, {FORREST}.",
+      "Deformidad bulbar cicatricial que [permite / no permite] el paso del endoscopio."]],
+    ["Conclusión y plan", "concl", [
+      "Endoscopía digestiva alta sin lesiones.",
+      "Se sugiere control con resultado de biopsias.",
+      "Se sugiere erradicación de H. pylori y confirmación con test de aire espirado o antígeno fecal (sin IBP por 2 semanas).",
+      "Se sugiere IBP en dosis doble por 8 semanas y nueva EDA para documentar cicatrización.",
+      "Se sugiere vigilancia endoscópica en [X] años según categoría de riesgo ACHED 2025.",
+      "Se sugiere estudio de extensión y evaluación en comité oncológico."]],
+    ["Examen incompleto", "concl", [
+      "Examen incompleto por [restos alimentarios / sangre / intolerancia]; no se descartan lesiones en [segmento].",
+      "Se sugiere repetir con [ayuno prolongado y dieta líquida previa / sedación profunda / eritromicina previa]."]]
+  ],
+  col: [
+    ["Colon", "proc", [
+      "Mucosa de todo el colon de aspecto normal, con patrón vascular conservado.",
+      "Divertículos de boca amplia en sigmoides, sin signos inflamatorios.",
+      "Lesión de [XX] mm en [segmento], París [0-Is / 0-IIa], de superficie [regular], NICE [2]: adenoma probable.",
+      "Lesión plana de [XX] mm en colon derecho, cubierta por capa de moco, de bordes mal definidos y superficie en nube, con puntos oscuros en las criptas: lesión serrada sésil probable.",
+      "LST [granular homogénea / granular nodular mixta / no granular elevada / no granular pseudodeprimida] de [XX] mm en [segmento].",
+      "Lesión que no se eleva con la inyección submucosa (signo de no elevación positivo).",
+      "Angiectasias planas de [X] mm en [ciego / colon ascendente], sin sangrado activo.",
+      "Pseudopólipos inflamatorios en [segmento], sin lesiones sospechosas.",
+      "Estenosis [regular / irregular] a [XX] cm del margen anal, [franqueable / infranqueable]; se toman biopsias y se tatúa."]],
+    ["Resección", "pol", [
+      "Se reseca con asa fría en bloque; lecho sin restos ni sangrado (sin signo de diana).",
+      "Inyección submucosa con [solución salina / gelofusina con índigo carmín] y mucosectomía con asa caliente en [bloque / X fragmentos]; bordes tratados con [punta de asa / argón].",
+      "Se cierra el defecto con [X] clips.",
+      "Se tatúa con tinta en [X] puntos, 3 cm distal a la lesión.",
+      "Se recupera la pieza para estudio histológico."]],
+    ["Recto y canal anal", "ca", [
+      "Retroversión en recto sin lesiones.",
+      "Hemorroides internas grado [I / II / III], sin estigmas de sangrado.",
+      "Fisura anal en [comisura posterior]."]],
+    ["Conclusión y plan", "concl", [
+      "Colonoscopía completa hasta ciego e íleon distal, con preparación adecuada, sin lesiones.",
+      "Se sugiere control de tamizaje en 10 años.",
+      "Se sugiere control con resultado de histología para definir el intervalo de vigilancia (USMSTF 2020 / ESGE 2020).",
+      "Se sugiere control del sitio de mucosectomía en 6 meses.",
+      "Se sugiere repetir colonoscopía con preparación intensificada dentro de 1 año."]],
+    ["Examen incompleto", "concl", [
+      "Colonoscopía incompleta hasta [segmento] por [causa]; no se descartan lesiones proximales.",
+      "Se sugiere colonografía por TC para completar el estudio del colon."]]
+  ]
+},
 plantillas: [
 /* ======================= ENDOSCOPÍA DIGESTIVA ALTA ======================= */
 {id:"eda-sydney", tipo:"eda", n:"EDA normal con Sydney", d:"Tamizaje o dispepsia, con estadificación de riesgo gástrico.",

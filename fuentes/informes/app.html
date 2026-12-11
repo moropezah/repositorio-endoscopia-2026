@@ -161,6 +161,24 @@ function fHTML(t,d){
   h+='<div class="campo"><label>Conclusión</label><textarea data-k="concl" rows="3">'+esc(d.f.concl)+'</textarea></div></div>';
   return h;
 }
+function fraHTML(t){
+  var F=(D.frases||{})[t.tipo];if(!F)return '';
+  var g=Math.min(fsel[t.tipo]||0,F.length-1);
+  var h='<div class="card fras"><h3>Banco de frases</h3><p class="hint">Toca una frase: se inserta donde quedó el cursor del último campo que editaste o, si no, en el campo sugerido. Los <span class="ph">[corchetes]</span> quedan por completar.</p><div class="fgr">';
+  F.forEach(function(x,i){h+='<button type="button" class="fg'+(i===g?' on':'')+'" data-fg="'+i+'">'+esc(x[0])+'</button>'});
+  h+='</div><div class="fls">';
+  F[g][2].forEach(function(f,i){h+='<button type="button" class="fra" data-fr="'+i+'">'+marcar(f)+'</button>'});
+  return h+'</div></div>';
+}
+function insertar(t,txt,campo){
+  var usa=lastTA&&document.body.contains(lastTA),ta=usa?lastTA:document.querySelector('#app textarea[data-k="'+campo+'"]');
+  if(!ta){return false}
+  var k=ta.dataset.k,v=ta.value,a=usa?ta.selectionStart:v.length,b=usa?ta.selectionEnd:v.length;
+  var pre=v.slice(0,a),pos=v.slice(b),sep=!pre||/[\s\n]$/.test(pre)?'':(k==='concl'?'\n':' ');
+  ta.value=pre+sep+txt+pos;dat.f[k]=ta.value;auto(ta);
+  var c=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(c,c)}catch(e){}
+  lastTA=ta;preview();return true;
+}
 function marcar(v){return esc(v).replace(/\[[^\]\n]*\]/g,function(m){return '<span class="ph">'+m+'</span>'}).replace(/\{[A-Z_]+\}/g,function(m){return '<span class="tk">'+m+'</span>'})}
 function preview(){
   var t=cur,d=dat,S=secciones(t,d),pend=0;
@@ -184,7 +202,7 @@ function abrir(id,reset){
   var h='<h1>'+esc(cur.n)+'</h1><p class="desc">'+esc(cur.d)+' Rellena, revisa la vista previa y copia o imprime.</p>';
   if(cur.nota)h+='<div class="nota"><b>Ojo al informar:</b> '+esc(cur.nota)+'</div>';
   h+='<div class="card pcard"><div class="grid4"><div class="f"><label>Paciente</label><input type="text" data-p="nombre" value="'+esc(pac.nombre)+'"></div><div class="f"><label>Edad</label><input type="text" data-p="edad" value="'+esc(pac.edad)+'"></div><div class="f"><label>Fecha</label><input type="text" data-p="fecha" value="'+esc(pac.fecha)+'"></div><div class="f"><label>Endoscopista</label><input type="text" data-p="medico" value="'+esc(pac.medico)+'"></div></div><p class="hint">Estos datos no se guardan: desaparecen al cerrar la página.</p></div>';
-  h+=wHTML(cur,dat)+(widgets(cur).indexOf('boston')>=0?'<p class="warn" id="bwarn"></p>':'')+fHTML(cur,dat);
+  h+=wHTML(cur,dat)+(widgets(cur).indexOf('boston')>=0?'<p class="warn" id="bwarn"></p>':'')+fHTML(cur,dat)+fraHTML(cur);
   h+='<div class="bar"><button type="button" class="pri" id="copiar">Copiar informe</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="reset">Restablecer plantilla</button><span class="pend" id="pend"></span></div>';
   h+='<article class="hoja" id="hoja"></article>';
   $('#app').innerHTML=h;
@@ -199,7 +217,8 @@ function copiar(txt,btn){
 }
 
 /* eventos */
-var app=$('#app');
+var app=$('#app'),lastTA=null,fsel={};
+app.addEventListener('focusin',function(e){if(e.target.matches('textarea[data-k]'))lastTA=e.target});
 app.addEventListener('input',function(e){var el=e.target,ds=el.dataset;
   if(ds.k){if(ds.k==='tiempo')dat.tiempo=el.value;else{dat.f[ds.k]=el.value;auto(el)}}
   else if(ds.p)pac[ds.p]=el.value;
@@ -224,6 +243,9 @@ app.addEventListener('click',function(e){var el=e.target;
   else if(el.id==='addles'){var u=dat.les[dat.les.length-1];dat.les.push(u?Object.assign({},u,{mm:''}):{seg:'recto',mm:'',paris:'0-Is',car:'',tec:'asa fría',modo:'bloque',lecho:O.lecho[0]});abrir(cur.id)}
   else if(el.dataset.del!==undefined){dat.les.splice(+el.dataset.del,1);abrir(cur.id)}
   else if(el.dataset.cp!==undefined){copiar(secciones(cur,dat)[+el.dataset.cp][1],el)}
+  else if(el.closest('[data-fg]')){fsel[cur.tipo]=+el.closest('[data-fg]').dataset.fg;var cd=$('.fras');if(cd)cd.outerHTML=fraHTML(cur)}
+  else if(el.closest('[data-fr]')){var F=D.frases[cur.tipo][Math.min(fsel[cur.tipo]||0,D.frases[cur.tipo].length-1)],b=el.closest('[data-fr]'),tx=F[2][+b.dataset.fr];
+    if(!insertar(cur,tx,F[1]))copiar(tx,b);else{b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},900)}}
 });
 
 /* navegación */

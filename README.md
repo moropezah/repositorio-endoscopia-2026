@@ -14,7 +14,7 @@ Paleta índigo `#2b2a6b` y azafrán `#b7791f`; tipografía Newsreader (títulos)
 | 02 · Consulta rápida (`index.html#rapida`) | 18 tarjetas: antitrombóticos, ayuno y GLP-1, dosis de sedación, preparación, simeticona, Boston, Los Ángeles/Lyon, Barrett, EoE, várices, ACHED 2025, HDA, cápsula, técnica de polipectomía, intervalos, EII, HDB, calidad |
 | 03 · Atlas de clasificaciones (`index.html#atlas`) | 51 tarjetas por segmento (todas con esquema propio), con tabla, uso clínico, trampas, referencia, esquemas propios en las 51 (mapa por segmento, escalas de puntaje con umbrales, patrones de superficie y vasos, algoritmos) y enlaces a la guía y a la calculadora |
 | 04 · Calculadoras (`calc/`) | Sedación por peso, edad y ASA; plan de preparación; Boston; Aldrete; antitrombóticos; Barrett; ACHED 2025 vs MAPS III; Glasgow-Blatchford; Rockall; Spigelman; post-polipectomía USMSTF/ESGE; SMSA; Oakland |
-| 05 · Informes (`informes/`) | 17 plantillas de informe (6 de EDA, 11 de colonoscopía) con selectores de scores, vista previa, copiar por campo e imprimir |
+| 05 · Informes (`informes/`) | 17 plantillas de informe (6 de EDA, 11 de colonoscopía) con selectores de scores, banco de frases por órgano, vista previa, copiar por campo e imprimir |
 | 06 · Quiz (`quiz/`) | 125 casos clínicos con explicación de cada distractor, modo estudio y examen, flashcards, progreso y exportación |
 
 ### Bloques de la guía
